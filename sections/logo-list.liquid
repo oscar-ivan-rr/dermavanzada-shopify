@@ -1,0 +1,479 @@
+{{ 'styles-component-logo-list.css' | asset_url | stylesheet_tag }}
+
+{% capture logos %}
+  {%- for block in section.blocks -%}
+    <li class="logo-list__item" {{ block.shopify_attributes }} style="opacity: {{ section.settings.logos_opacity | times: 0.01 }};">
+      {%- if block.settings.link_url -%}
+        <a href="{{ block.settings.link_url }}" class="display--block">
+      {%- else -%}
+        <div>
+      {%- endif -%}
+        {%- if block.settings.image -%}
+          {% capture image_styles %}max-width: {{ section.settings.image_max_width }}px;{% endcapture %}
+          {% capture image_sizes %}{{- section.settings.image_max_width | times: 1.5 -}}px{% endcapture %}
+          {{ block.settings.image | image_url: width: 850 | image_tag:
+            loading: 'lazy',
+            sizes: image_sizes,
+            widths: '275, 550, 700, 850',
+            class: 'align--block-center',
+            style: image_styles
+          }}
+        {%- else %}
+          <div style="{{ image_styles }}">
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg element--full-width element--full-height align--block-center' }}
+          </div>
+        {%- endif -%}
+      {%- if block.settings.link_url -%}
+        </a>
+      {%- else -%}
+        </div>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{% endcapture %}
+
+{%- if section.settings.enable_marquee -%}
+  {%- liquid 
+    assign marquee_speed = section.settings.marquee_speed | times: 20
+  -%}
+
+  {% style %}
+    .logo-list--{{ section.id }}.marquee {
+      --marquee-speed: {{ marquee_speed }}s;
+      --marquee-gap: {{ section.settings.marquee_gap }}px;
+    }
+  {% endstyle %}
+  <script src="{{ 'full-width-element.js' | asset_url }}" async></script>
+{%- endif -%}
+
+<div class="color--underneath-{{ section.settings.background_color_scheme }}">
+  {%- if section.settings.edge_style contains "top" -%}
+    <div class="element--edge-wrapper">
+      <div class="element--{{ section.settings.edge_style }} color--bg-{{ section.settings.color_scheme }}"></div>
+    </div>
+  {%- endif -%}
+  <div class="color--bg-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+    <div class="container--page">
+      {%- unless section.settings.heading == blank -%}
+        <h2 class="type--heading title--{{ section.settings.heading_size }} align--text-center container--page">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {%- endunless -%}
+      {%- unless section.settings.text == blank -%}
+        <div class="container--copy-max-width rte copy--{{ section.settings.text_size }} space--mt--small align--text-center align--block-center space--viewport-sides">
+          {{ section.settings.text }}
+        </div>
+      {%- endunless -%}
+    </div>
+
+    {%- if section.settings.enable_marquee -%}
+      <div class="{% unless section.settings.heading == blank and section.settings.text == blank %}space--mt--large{% endunless %}">
+        <full-width-element class="logo-list--{{ section.id }} marquee marquee--pause-on-hover {% if section.settings.marquee_scroll_direction == 'left' %}marquee--reverse{% endif %}" id="logo-list--{{ section.id }}">
+          <ul class="marquee__content list--unstyled">
+            {{ logos }}
+            {{ logos }}
+            {{ logos }}
+            {{ logos }}
+          </ul>
+          <ul class="marquee__content list--unstyled" aria-hidden="true">
+            {{ logos }}
+            {{ logos }}
+            {{ logos }}
+            {{ logos }}
+          </ul>
+        </full-width-element>
+      </div>
+    {%- else -%}
+      <div class="container--page">
+        <ul class="logo-list {% unless section.settings.heading == blank and section.settings.text == blank %}space--mt--large{% endunless %} list--unstyled">
+          {{ logos }}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.edge_style contains 'bottom' -%}
+    <div class="element--edge-wrapper">
+      <div class="element--{{ section.settings.edge_style }} color--bg-{{ section.settings.color_scheme }}"></div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:logo_list.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "large",
+          "label": "t:heading.settings.heading_size.option_large"
+        },
+        {
+          "value": "medium",
+          "label": "t:heading.settings.heading_size.option_medium"
+        },
+        {
+          "value": "small",
+          "label": "t:heading.settings.heading_size.option_small"
+        }
+      ],
+      "default": "large",
+      "label": "t:heading.settings.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:text.label"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "large",
+          "label": "t:text.settings.text_size.option_large"
+        },
+        {
+          "value": "medium",
+          "label": "t:text.settings.text_size.option_medium"
+        },
+        {
+          "value": "small",
+          "label": "t:text.settings.text_size.option_small"
+        }
+      ],
+      "default": "medium",
+      "label": "t:text.settings.text_size.label"
+    },
+    {
+      "type": "range",
+      "id": "image_max_width",
+      "min": 50,
+      "max": 700,
+      "step": 25,
+      "unit": "px",
+      "label": "t:image.settings.max_width.label",
+      "default": 200
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:color_scheme.option_default"
+        },
+        {
+          "value": "inverse",
+          "label": "t:color_scheme.option_inverse"
+        },
+        {
+          "value": "primary",
+          "label": "t:color_scheme.option_accent_1"
+        },
+        {
+          "value": "secondary",
+          "label": "t:color_scheme.option_accent_2"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:color_scheme.option_accent_3"
+        },
+        {
+          "value": "quaternary",
+          "label": "t:color_scheme.option_accent_4"
+        },
+        {
+          "value": "quinary",
+          "label": "t:color_scheme.option_accent_5"
+        },
+        {
+          "value": "senary",
+          "label": "t:color_scheme.option_accent_6"
+        }
+      ],
+      "default": "default",
+      "label": "t:color_scheme.label"
+    },
+    {
+      "type": "range",
+      "id": "logos_opacity",
+      "min": 25,
+      "max": 100,
+      "unit": "%",
+      "step": 5,
+      "default": 70,
+      "label": "t:logo_list.settings.logos_opacity.label"
+    },
+    {
+      "type": "header",
+      "content": "t:marquee.header"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_marquee",
+      "default": false,
+      "label": "t:marquee.settings.enable_marquee.label"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "label": "t:marquee.settings.marquee_speed.label",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "marquee_gap",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "label": "t:marquee.settings.marquee_gap.label"
+    },
+    {
+      "type": "select",
+      "id": "marquee_scroll_direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:marquee.settings.scroll_direction.option_left"
+        },
+        {
+          "value": "right",
+          "label": "t:marquee.settings.scroll_direction.option_right"
+        }
+      ],
+      "default": "right",
+      "label": "t:marquee.settings.scroll_direction.label"
+    },
+    {
+      "type": "header",
+      "content": "t:borders.name"
+    },
+    {
+      "type": "select",
+      "id": "edge_style",
+      "options": [
+        {
+          "value": "edge-solid-angle-top-up",
+          "label": "t:borders.settings.border_style.option_angled_up_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-angle-top-down",
+          "label": "t:borders.settings.border_style.option_angled_down_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-waves-angle-top-up",
+          "label": "t:borders.settings.border_style.option_waves_angled_up_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-waves-angle-top-down",
+          "label": "t:borders.settings.border_style.option_waves_angled_down_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-even-waves-top-1",
+          "label": "t:borders.settings.border_style.option_even_waves_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-even-waves-top-1-reverse",
+          "label": "t:borders.settings.border_style.option_even_waves_reverse_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-uneven-waves-top-1",
+          "label": "t:borders.settings.border_style.option_uneven_waves_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-uneven-waves-top-1-reverse",
+          "label": "t:borders.settings.border_style.option_uneven_waves_reverse_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-angle-bottom-up",
+          "label": "t:borders.settings.border_style.option_angled_up_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-angle-bottom-down",
+          "label": "t:borders.settings.border_style.option_angled_down_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-waves-angle-bottom-up",
+          "label": "t:borders.settings.border_style.option_waves_angled_up_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-waves-angle-bottom-down",
+          "label": "t:borders.settings.border_style.option_waves_angled_down_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-even-waves-bottom-1",
+          "label": "t:borders.settings.border_style.option_even_waves_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-even-waves-bottom-1-reverse",
+          "label": "t:borders.settings.border_style.option_even_waves_reverse_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-uneven-waves-bottom-1",
+          "label": "t:borders.settings.border_style.option_uneven_waves_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-uneven-waves-bottom-1-reverse",
+          "label": "t:borders.settings.border_style.option_uneven_waves_reverse_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-center-point-bottom",
+          "label": "t:borders.settings.border_style.option_center_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-center-pinch-bottom",
+          "label": "t:borders.settings.border_style.option_pinch_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "none",
+          "label": "t:borders.settings.border_style.option_none"
+        }
+      ],
+      "default": "none",
+      "label": "t:borders.settings.border_style.label"
+    },
+    {
+      "type": "select",
+      "id": "background_color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:color_scheme.option_default"
+        },
+        {
+          "value": "inverse",
+          "label": "t:color_scheme.option_inverse"
+        },
+        {
+          "value": "primary",
+          "label": "t:color_scheme.option_accent_1"
+        },
+        {
+          "value": "secondary",
+          "label": "t:color_scheme.option_accent_2"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:color_scheme.option_accent_3"
+        },
+        {
+          "value": "quaternary",
+          "label": "t:color_scheme.option_accent_4"
+        },
+        {
+          "value": "quinary",
+          "label": "t:color_scheme.option_accent_5"
+        },
+        {
+          "value": "senary",
+          "label": "t:color_scheme.option_accent_6"
+        },
+        {
+          "value": "site-header-bg",
+          "label": "t:color_scheme.option_header_bg"
+        },
+        {
+          "value": "site-footer-bg",
+          "label": "t:color_scheme.option_footer_bg"
+        }
+      ],
+      "default": "default",
+      "label": "t:borders.settings.background_color_scheme.label",
+      "info": "t:borders.settings.background_color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "t:spacing.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "t:spacing.settings.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:image.label"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "t:icon_list.settings.link_url.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:logo_list.name",
+      "blocks": [
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

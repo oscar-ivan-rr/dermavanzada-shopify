@@ -1,0 +1,53 @@
+{% comment %}
+    Renders a dropdown menu for the header
+
+    Accepts:
+    - link: {Object} Link object from header menu
+    -title_bold: {Boolean} Whether the mega menu title should be bold
+    - title_font: {String} Font family of the mega menu title
+    - title_size: {String} Font size of the mega menu title
+
+    Usage:
+    {%- render 'header-dropdown-menu', link: link, title_bold: section.settings.dropdown_menu_bold_links, title_font: section.settings.dropdown_menu_font, title_size: section.settings.dropdown_menu_text_size -%}
+{% endcomment %}
+
+<div class="site-header__dropdown-menu motion-reduce" data-animated-details-target>
+  <ul class="list--unstyled align--text-left site-header__dropdown-menu-list" tabindex="-1">
+    {%- for childlink in link.links -%}
+      <li class="site-header__dropdown-menu-list-item">
+        {%- if childlink.links == blank -%}
+          <a href="{{ childlink.url }}" class="site-header__dropdown-menu-link type--{{ title_font }} copy--{{ title_size }} {% if title_bold %}copy--bold{% endif %}" {% if childlink.current %}aria-current="page"{% endif %}>
+            {{ childlink.title | escape }}
+          </a>
+        {%- else -%}
+          <details>
+            <summary class="site-header__dropdown-menu-link type--{{ title_font }} copy--{{ title_size }} {% if title_bold %}copy--bold{% endif %}">
+              <span>
+                {{ childlink.title | escape }}
+              </span>
+              <span class="icon--to-open motion-reduce">
+                {%- render 'icons', icon: 'plus', size: '1rem' -%}
+              </span>
+            </summary>
+            <ul class="list--unstyled motion-reduce">
+              {%- for grandchildlink in childlink.links -%}
+                <li>
+                  <a href="{{ grandchildlink.url }}" class="site-header__dropdown-menu-link" {% if grandchildlink.current %}aria-current="page"{% endif %}>
+                    {{ grandchildlink.title | escape }}
+                  </a>
+                </li>
+              {%- endfor -%}
+              {%- unless childlink.url == "#" -%}
+                <li>
+                  <a class="site-header__dropdown-menu-link" href="{{ childlink.url }}" {% if link.current %} aria-current="page"{% endif %}>
+                    {{ 'header.see_all' | t }}
+                  </a>
+                </li>
+              {%- endunless -%}
+            </ul>
+          </details>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>

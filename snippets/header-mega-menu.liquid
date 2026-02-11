@@ -1,0 +1,134 @@
+{% comment %}
+    Renders a mega menu for the header
+
+    Accepts:
+    - grid_column_size: {Integer} Column size in percentage unit of how wide each column of links should be
+    - link: {Object} Link object from header menu
+    -mega_menu: {Object} Mega menu block object
+    -title_bold: {Boolean} Whether the mega menu title should be bold
+    - title_font: {String} Font family of the mega menu title
+    - title_size: {String} Font size of the mega menu title
+
+    Usage:
+    {%- render 'header-mega-menu', grid_column_size: block.settings.grid_column_size, link: link, mega_menu: block, title_bold: section.settings.mega_menu_title_bold, title_font: section.settings.mega_menu_title_font, title_size: section.settings.mega_menu_title_size -%}
+{% endcomment %}
+{%- liquid
+  if mega_menu.settings.promo_1_image != blank
+    assign has_promo = true
+    assign promos_section_fr_width = mega_menu.settings.promos_section_width
+    assign menu_section_fr_width = 100 | minus: promos_section_fr_width
+
+    if mega_menu.settings.promo_2_image != blank
+    assign promos_image_sizes = mega_menu.settings.promos_section_width | divided_by: 2 | append: 'vw'
+  else
+    assign promos_image_sizes = mega_menu.settings.promos_section_width | append: 'vw'
+  endif
+  else
+    assign has_promo = false
+  endif
+-%}
+
+<style>
+  .site-header__mega-menu--{{ mega_menu.id }} .site-header__mega-menu-list {
+    grid-template-columns: repeat(auto-fit,minmax(0,{{ grid_column_size }}%));
+  }
+
+  .site-header__mega-menu--{{ mega_menu.id }} .site-header__mega-menu-container {
+    display: grid;
+    gap: var(--space-grid-gap);
+    max-width: {{ mega_menu.settings.menu_max_width }}px;
+    margin-left: auto;
+    margin-right: auto;
+    {% if mega_menu.settings.promos_position == 'right' %}
+        grid-template-columns: minmax(0, {{ menu_section_fr_width }}fr) minmax(0, {{ promos_section_fr_width }}fr);
+      }
+    {% else %}
+        grid-template-columns: minmax(0, {{ promos_section_fr_width }}fr) minmax(0, {{ menu_section_fr_width }}fr);
+      }
+
+      .site-header__mega-menu-promos {
+        grid-column: 1 / 2;
+        grid-row: 1 / -1;
+      }
+
+      .site-header__mega-menu-list {
+        grid-column: 2 / 3;
+        grid-row: 1 / -1;
+      }
+    {% endif %}
+</style>
+<div class="site-header__mega-menu site-header__mega-menu--{{ mega_menu.id }} block--mega-menu motion-reduce" {{ mega_menu.shopify_attributes }} data-animated-details-target>
+  <div class="site-header__mega-menu-container">
+    <ul class="list--unstyled align--text-{{ mega_menu.settings.menu_text_alignment }} site-header__mega-menu-list {% unless has_promo %}container--page{% endunless %}" tabindex="-1">
+      {%- for childlink in link.links -%}
+        <li class="site-header__mega-menu-list-item">
+          {%- if childlink.links == blank -%}
+            <a href="{{ childlink.url }}" class="site-header__mega-menu-link type--{{ title_font }} copy--{{ title_size }} {% if title_bold %}copy--bold{% endif %}" {% if childlink.current %}aria-current="page"{% endif %}>
+              {{ childlink.title | escape }}
+            </a>
+          {%- else -%}
+            <div>
+              {%- if childlink.url == '#' -%}
+                <span class="site-header__mega-menu-title type--{{ title_font }} copy--{{ title_size }} {% if title_bold %}copy--bold{% endif %}">
+                  {{ childlink.title | escape }}
+                </span>
+              {%- else -%}
+                <a href="{{ childlink.url }}" class="site-header__mega-menu-link site-header__mega-menu-title type--{{ title_font }} copy--{{ title_size }} {% if title_bold %}copy--bold{% endif %}" {% if childlink.current %}aria-current="page"{% endif %}>
+                  {{ childlink.title | escape }}
+                </a>
+              {%- endif -%}
+              <ul class="list--unstyled">
+                {%- for grandchildlink in childlink.links -%}
+                  <li class="space--mt--small">
+                    <a href="{{ grandchildlink.url }}" class="site-header__mega-menu-link" {% if grandchildlink.current %}aria-current="page"{% endif %}>
+                      {{ grandchildlink.title | escape }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if has_promo -%}
+      <div class="site-header__mega-menu-promos">
+        {%- if mega_menu.settings.promo_1_link -%}
+          <a href="{{ mega_menu.settings.promo_1_link }}" class="site-header__mega-menu-link display--block link--with-arrow motion-reduce">
+        {%- else -%}
+          <div>
+        {%- endif -%}
+          <div class="site-header__mega-menu-image-container">
+            <div class="element--shape-container element--{{ mega_menu.settings.promos_image_shape }} element--aspect-ratio-{{ mega_menu.settings.promos_image_shape }} fade-in-image">
+              {{ mega_menu.settings.promo_1_image | image_url: width: 850 | image_tag:
+                loading: 'lazy',
+                sizes: promos_image_sizes,
+                widths: '550, 700, 850, 1000',
+                class: 'object-fit__image--cover'
+              }}
+            </div>
+            <div class="align--text-center space--mt--small">
+              {%- if mega_menu.settings.promo_1_title -%}
+                <h3 class="type--{{ title_font }} copy--{{ title_size }} {% if title_bold %}copy--bold{% endif %}">
+                  {{ mega_menu.settings.promo_1_title }}
+                </h3>
+              {%- endif -%}
+              {%- if mega_menu.settings.promo_1_text -%}
+                <span class="space--mt--xsmall display--block">
+                  {{ mega_menu.settings.promo_1_text }}
+                  {%- if mega_menu.settings.promo_1_link -%}
+                    {%- render 'icons', icon: 'arrow', size: '0.95em', class: 'link__arrow' -%}
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- if mega_menu.settings.promo_1_link -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

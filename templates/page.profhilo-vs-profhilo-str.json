@@ -1,0 +1,259 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_yNECFH": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:video.name",
+      "settings": {
+        "full_width": true,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "enable_video_looping": true,
+        "hosted_video": "shopify://files/videos/Meso Ox y Bica Ox.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Profhilo vs. Profhilo Structura",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>¿Cuál es la diferencia y cuál es ideal para ti?</strong></p><p>Profhilo y Profhilo Structura son dos innovadoras soluciones creadas cada uno con diferentes objetivos y alcances distintos. Aquí te contamos las diferencias principales para que junto con nuestro Staff de Dermatólogas, elijan  el tratamiento ideal para tí.</p><h3><strong>PROFHILO: Hidratación profunda y mejora de la calidad de la piel</strong></h3><p><strong>¿Qué es?<br/></strong><br/>Es un tratamiento de bioestimulación cutánea que no rellena ni da volumen. Su principal función es hidratar intensamente, mejorar la elasticidad, suaviza líneas finas y rejuvenecer la piel desde dentro.</p><p><strong>Ideal para:</strong></p><p>Piel deshidratada, opaca o con pérdida de luminosidad.</p><p>Primeros signos de envejecimiento: flacidez leve, líneas finas.</p><p>Áreas como rostro, cuello, escote y manos.</p><p>Personas que buscan prevenir el envejecimiento de forma natural.</p><p><strong>Beneficios clave:</strong></p><p>Estimula la producción de colágeno y elastina.</p><p>Mejora visiblemente la textura, tonicidad y frescura de la piel.</p><p>Resultados naturales, sin cambiar la forma del rostro.</p><p>Tratamiento rápido, sin tiempo de inactividad.</p><p><strong>Protocolo:</strong><br/><br/>2 sesiones con 1 mes de diferencia. Resultados visibles desde las primeras semanas y duración de 6 a 9 meses.</p><h3><strong>PROFHILO STRUCTURA: Restauración del volumen y firmeza facial</strong></h3><p><strong>¿Qué es?<br/></strong><br/>Una versión avanzada de Profhilo enfocada en bioremodelación profunda. No solo mejora la calidad de la piel, sino que actúa directamente en la estructura facial, ayudando a restaurar el volumen perdido por el envejecimiento.</p><p><strong>Ideal para:</strong></p><p>Personas con pérdida moderada o avanzada de volumen facial.</p><p>Flacidez más pronunciada, especialmente en el tercio medio e inferior del rostro.</p><p>Quienes desean una acción regenerativa y de soporte más duradera.</p><p>Tratamientos complementarios a otras técnicas estéticas sin perder naturalidad.</p><p><strong>Beneficios clave:</strong></p><p>Estimula la regeneración del tejido adiposo facial (grasa subcutánea).</p><p>Mejora la firmeza, densidad y soporte de la piel.</p><p>Aumenta el volumen natural sin recurrir a rellenos volumizadores tradicionales.</p><p>Efecto lifting suave, sin alterar la expresión.</p><p><strong>Protocolo:</strong><br/><br/>2 sesiones con un mes de diferencia + 1 sesión de mantenimiento cada 12 meses. Resultados progresivos y duraderos.</p><h3><strong>Conclusión</strong></h3><p>Tanto Profhilo como Profhilo Structura son tratamientos revolucionarios que trabajan desde el interior para restaurar la juventud de tu piel. La elección depende de tus objetivos: si buscas hidratación y luminosidad, Profhilo es ideal; si necesitas restaurar firmeza y volumen, Profhilo Structura ofrece una solución más profunda y regenerativa.</p><p>¿Dudas sobre cuál es mejor para ti? </p><p><strong>Agenda una consulta con la Dra. Gaby Romero, Dra. Ana Isabel Macías o Dra. Maria José Zorrilla</strong>  </p><p><strong>Clinica DermAvanzada</strong> y te ayudarán a encontrar el tratamiento que mejor se adapte a tu piel. </p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "services_flowww_AyfrNC": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_RPCYeC": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "",
+            "doctor_1_flowww_id": "",
+            "doctor_2_name": "",
+            "doctor_2_flowww_id": "",
+            "doctor_3_name": "",
+            "doctor_3_flowww_id": "",
+            "doctor_4_name": "",
+            "doctor_4_flowww_id": "",
+            "doctor_5_name": "",
+            "doctor_5_flowww_id": "",
+            "doctor_6_name": "",
+            "doctor_6_flowww_id": "",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_RPCYeC"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "button_alignment": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "video_yNECFH",
+    "sp_image_standalone_qBHHaY",
+    "rich_text_rDdtqx",
+    "services_flowww_AyfrNC"
+  ]
+}

@@ -1,0 +1,102 @@
+{% comment %}
+    Renders buy buttons in a product template
+
+    Accepts:
+    - add_to_cart_label: {String} Label for the add to cart button based on what cart name is chosen in the store settings.
+    - form: {Object} Form object.
+    - gift_card_recipient_feature_active: {Boolean} Whether the gift card recipient feature is active.
+    - product: {Object} Product Liquid object
+    - product_available: {Boolean} Whether the product is available for purchase.
+    - product_form_id: {String} The unique id of the product form to connect the the buy buttons to the other form elements on the page.
+    - section_id: {String} Section id.
+    - show_dynamic_checkout: {Boolean} Displays dynamic checkout buttons for Shop Pay, Amazon Pay, etc.
+    - show_pickup: Show options for pickup in store if enabled in the store settings.
+    - show_quantity_selector: {Boolean} Whether to show the quantity selector.
+
+    Usage:
+    {%- render 'product-buy-buttons', product: product, product_form_id: product_form_id, section_id: section.id, show_dynamic_checkout: block.settings.show_dynamic_checkout, show_pickup: section.settings.show_pickup, show_quantity_selector: show_quantity_selector -%}
+{% endcomment %}
+
+{%- liquid
+  if product.selected_or_first_available_variant.quantity_rule.max != null
+    assign max_quantity = product.selected_or_first_available_variant.quantity_rule.max
+  else
+    assign max_quantity = false
+  endif
+
+  assign cart_qty = cart | item_count_for_variant: product.selected_or_first_available_variant.id  
+-%}
+
+<div class="featured-product__buy-buttons no-js-hidden">
+  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+  <div data-error-message-wrapper role="alert" hidden class="featured-product__error-message space--mb--small">
+    {%- render 'icons', icon: 'error', class: 'form-message__icon space--mr--xsmall' -%}
+    <span data-error-message class="form-message"></span>
+  </div>
+  <div class="bundle-app-placeholder"></div>
+  <div class="subscription-app-placeholder"></div>
+  <div class="featured-product__buy-buttons-actions">
+    {%- if show_quantity_selector -%}
+      <label class="featured-product__quantity-label space--mb--xsmall" for="Quantity-{{ section_id }}">
+        {{ 'products.product.quantity.label' | t }}
+      </label>
+    {%- endif -%}
+      <div class="featured-product__add-to-cart-container">
+        {%- if show_quantity_selector -%}
+          <quantity-input class="quantity-selector element--full-width quantity-selector--auto-width">
+            <button class="quantity-selector__button js-quantity-selector-button-minus" name="minus" {% unless product_available %}disabled{% endunless %} data-quantity-action-element>
+              <span class="display--hidden">
+                {{ 'products.product.quantity.decrease' | t: product: product.title | escape }}
+              </span>
+              {%- render 'icons', icon: 'minus' -%}
+            </button>
+            <input class="quantity-selector__input"
+              type="number"
+              name="quantity"
+              id="Quantity-{{ section_id }}"
+              data-cart-quantity="{{ cart_qty }}"
+              data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+              min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+              {% if max_quantity %}
+                data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+                max="{{ max_quantity }}"
+              {% endif %}
+              step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
+              value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+              form="{{ section_id }}"
+              aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+              {% unless product_available %} disabled{% endunless %}
+              data-quantity-action-element
+            >
+            <button class="quantity-selector__button js-quantity-selector-button-plus" name="plus" {% if max_quantity <= cart_qty or product_available == false %}disabled{% endif %} data-quantity-action-element>
+              <span class="display--hidden">
+                {{ 'products.product.quantity.increase' | t: product: product.title | escape }}
+              </span>
+              {%- render 'icons', icon: 'plus' -%}
+            </button>
+          </quantity-input>
+        {%- endif -%}
+        <button
+          type="submit"
+          data-submit-button
+          class="featured-product__add-to-cart-button element--full-width {% if show_quantity_selector %}featured-product__add-to-cart-button--with-quantity{% endif %}"
+        {% unless product_available %} disabled{% endunless %}
+        >
+          <span class="featured-product__add-to-cart-button-text space--mr--xsmall" data-submit-button-text>
+            {%- if product_available -%}
+              {{ add_to_cart_label }}
+            {%- elsif product.available == false and product.tags contains 'coming-soon' -%}
+                {{ 'products.product.coming_soon' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </span>
+        </button>
+      </div>
+    {%- if show_dynamic_checkout -%}
+      <div class="featured-product__dynamic-checkout space--mt--small">
+        {{ form | payment_button }}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

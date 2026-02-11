@@ -1,0 +1,211 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "sp_image_standalone_WeTHVK": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/dermatitis.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 1080,
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 1080,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": false,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_L9zzMJ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_V46PqM": {
+          "type": "heading",
+          "settings": {
+            "heading": "Dermatitis atopica",
+            "heading_size": "large"
+          }
+        },
+        "text_kGJDRb": {
+          "type": "text",
+          "settings": {
+            "text": "<p>La dermatitis es una inflamación de la piel que provoca enrojecimiento, picazón, descamación o formación de ampollas. Existen varios tipos, como la dermatitis atópica, de contacto o seborréica entre otros.  Es una enfermedad crónica que puede presentarse en brotes. El manejo adecuado incluye identificar y evitar los desencadenantes, además de tratamientos médicos que alivian la inflamación y restauran la barrera cutánea.</p><p>En <strong>Clínica DermAvanzada</strong>, tu salud dermatológica está en manos expertas. </p><p><strong>Agenda tu consulta</strong> con la <strong>Dra. Gaby Romero</strong>, la <strong>Dra. María José Zorrilla</strong> o la <strong>Dra. Ana Isabel Macías</strong>, no esperes más para cuidar tu piel.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_V46PqM",
+        "text_kGJDRb"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "image_with_text_dTJicp": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_3LmKrj": {
+          "type": "heading",
+          "settings": {
+            "heading": "Dermatitis atopica",
+            "heading_size": "large"
+          }
+        },
+        "text_tw7DT7": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p>La dermatitis es una inflamación de la piel que provoca enrojecimiento, picazón, descamación o formación de ampollas. Existen varios tipos, como la dermatitis atópica, de contacto o seborréica entre otros.  Es una enfermedad crónica que puede presentarse en brotes. El manejo adecuado incluye identificar y evitar los desencadenantes, además de tratamientos médicos que alivian la inflamación y restauran la barrera cutánea.</p><p>En <strong>Clínica DermAvanzada</strong>, tu salud dermatológica está en manos expertas.</p><p><strong>Agenda tu consulta</strong> con la <strong>Dra. Gaby Romero</strong>, la <strong>Dra. María José Zorrilla</strong> o la <strong>Dra. Ana Isabel Macías</strong>, no esperes más para cuidar tu piel.</p>",
+            "text": "<p>La dermatitis es una inflamación de la piel que provoca enrojecimiento, picazón, descamación o formación de ampollas. Existen varios tipos, como la dermatitis atópica, de contacto o seborréica entre otros.  Es una enfermedad crónica que puede presentarse en brotes. El manejo adecuado incluye identificar y evitar los desencadenantes, además de tratamientos médicos que alivian la inflamación y restauran la barrera cutánea.</p><p>En <strong>Clínica DermAvanzada</strong>, tu salud dermatológica está en manos expertas.</p><p><strong>Agenda tu consulta</strong> con la <strong>Dra. Gaby Romero</strong>, la <strong>Dra. María José Zorrilla</strong> o la <strong>Dra. Ana Isabel Macías</strong>, no esperes más para cuidar tu piel.</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3LmKrj",
+        "text_tw7DT7"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "image": "shopify://shop_images/dermatitis.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 50
+      }
+    },
+    "services_flowww_KE43MA": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_GT6Ddn": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "",
+            "doctor_1_flowww_id": "",
+            "doctor_2_name": "",
+            "doctor_2_flowww_id": "",
+            "doctor_3_name": "",
+            "doctor_3_flowww_id": "",
+            "doctor_4_name": "",
+            "doctor_4_flowww_id": "",
+            "doctor_5_name": "",
+            "doctor_5_flowww_id": "",
+            "doctor_6_name": "",
+            "doctor_6_flowww_id": "",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_GT6Ddn"
+      ],
+      "disabled": true,
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#111111",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "right",
+        "fab_vertical": "bottom",
+        "fab_bottom": 18,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp_image_standalone_WeTHVK",
+    "rich_text_L9zzMJ",
+    "image_with_text_dTJicp",
+    "services_flowww_KE43MA"
+  ]
+}

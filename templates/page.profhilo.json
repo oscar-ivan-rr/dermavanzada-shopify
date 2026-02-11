@@ -1,0 +1,277 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p>Texto corto.</p>",
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_yNECFH": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:video.name",
+      "settings": {
+        "full_width": true,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "enable_video_looping": true,
+        "hosted_video": "shopify://files/videos/Meso Ox y Bica Ox.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Profhilo",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Un diamante en el anillo de tu rutina estética</strong></p><p>Profhilo, un tratamiento revolucionario que marca un antes y un después en el abordaje del envejecimiento cutáneo. Considerado un verdadero “diamante en el anillo” dentro de la dermatología cosmética, <strong>Profhilo </strong>es mucho más que ácido hialurónico: es una solución de biorremodelación facial única que estimula de manera natural los procesos regenerativos de la piel desde el interior.</p><p><strong>¿Qué hace único a Profhilo?</strong></p><p>Profhilo utiliza ácido hialurónico 100% puro, en una de las concentraciones más altas del mercado, pero sin aditivos químicos. Actúa profundamente en las tres capas principales de la piel para bioestimular:</p><p>4 tipos de colágeno</p><p>Elastina</p><p>Hidratación natural de la piel</p><p>El resultado es un efecto reafirmante, tensor y lifting, sin alterar las expresiones faciales ni cambiar los rasgos naturales.</p><p><strong>¿Cuáles son sus beneficios?</strong></p><p>Mejora visible y progresiva de la calidad de la piel.</p><p>Reducción de la flacidez y líneas finas.</p><p>Aumento de la luminosidad, firmeza e hidratación cutánea.</p><p>Procedimiento rápido, eficaz y prácticamente indoloro.</p><p>Sin tiempos prolongados de recuperación: ideal para quienes buscan resultados sin alterar su rutina diaria.</p><p><strong>¿Para quién está indicado?</strong></p><p><strong>Profhilo </strong>es ideal para hombres y mujeres que desean combatir los signos del envejecimiento de forma natural, sin recurrir a cirugías ni modificar sus facciones. Puede aplicarse en rostro y  cuello.</p><p>Descubre en <strong>Clìnica DermAvanzada</strong> cómo <strong>Profhilo </strong>puede ayudarte a revelar tu mejor versión con resultados naturales, duraderos y progresivos. Tu belleza natural, ahora potenciada desde el interior. <strong>Agenda la cita para tu aplicación con la Dra. Gaby Romero, la Dra. María José Zorrilla o con la Dra. Ana Isabel Macías. </strong></p><p><strong>Requiere anestesia:</strong> No </p><p><strong>Duración del procedimiento: </strong>15 minutos </p><p><strong>Con qué frecuencia se recomienda realizar:</strong> 2 aplicaciones con 30 días de diferencia entre cada aplicación</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "services_flowww_WeKQgj": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_ACAqTR": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "Profhilo Dra. Ana Isabel Macías",
+            "doctor_1_flowww_id": "2628",
+            "doctor_2_name": "Profhilo Dra. Gaby Romero",
+            "doctor_2_flowww_id": "2096",
+            "doctor_3_name": "Profhilo Dra. María José Zorrilla",
+            "doctor_3_flowww_id": "2552",
+            "doctor_4_name": "Profhilo Structura Dra. Ana Isabel Macías",
+            "doctor_4_flowww_id": "2728",
+            "doctor_5_name": "Profhilo Structura Dra. Gaby Romero",
+            "doctor_5_flowww_id": "2678",
+            "doctor_6_name": "Profhilo Structura Dra. María José Zorrilla",
+            "doctor_6_flowww_id": "2729",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_ACAqTR"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#111111",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "right",
+        "fab_vertical": "bottom",
+        "fab_bottom": 18,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "video_yNECFH",
+    "sp_image_standalone_qBHHaY",
+    "rich_text_rDdtqx",
+    "services_flowww_WeKQgj"
+  ]
+}

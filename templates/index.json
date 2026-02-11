@@ -1,0 +1,1264 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sp_image_standalone_ipFizz": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 0,
+        "mobile_section_padding_top_bottom": 0,
+        "section_padding_left_right": 0,
+        "mobile_section_padding_left_right": 0,
+        "container_background_color": "",
+        "container_max_width": 2000,
+        "container_padding_top_bottom": 0,
+        "mobile_container_padding_top_bottom": 0,
+        "container_padding_left_right": 0,
+        "mobile_container_padding_left_right": 0,
+        "element_spacing": 0,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/Dras.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 1600,
+        "mobile_image": "shopify://shop_images/Dras.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 1600,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "slideshow_AfGN9r": {
+      "type": "slideshow",
+      "blocks": {
+        "full_width_fQ97NV": {
+          "type": "full_width",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Dras.jpg",
+            "image_mobile": "shopify://shop_images/Dras.jpg",
+            "overlay_on": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 10,
+            "banner_box_width_desktop": 50,
+            "text_box_position": "bottom-left",
+            "text_box_adjustment_desktop": 0,
+            "text_alignment_desktop": "left",
+            "text_box_position_mobile": "bottom-left",
+            "text_box_adjustment_mobile": 0,
+            "text_alignment_mobile": "left",
+            "transparent_bg_text_color": "#ffffff",
+            "transparent_bg_text_color_contrast": "#000000",
+            "heading": "Heading",
+            "heading_size": "large",
+            "subheading": "Subheading",
+            "subheading_size": "medium",
+            "subheading_bold": false,
+            "text": "Give customers details about the content in this section.",
+            "text_size": "medium",
+            "text_bold": false,
+            "link_text": "",
+            "link_url": "",
+            "button_label_1": "",
+            "button_link_1": "",
+            "button_label_2": "",
+            "button_link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "full_width_fQ97NV"
+      ],
+      "disabled": true,
+      "name": "t:slideshow.name",
+      "settings": {
+        "first_section": false,
+        "slideshow_height_desktop": 85,
+        "slideshow_height_mobile": 85,
+        "autoplay_speed": 5,
+        "transition_style": "slide",
+        "transition_speed": 1,
+        "slideshow_navigation": "dots",
+        "navigation_color": "#ffffff",
+        "edge_style": "edge-angle-bottom-down",
+        "background_color_scheme_top": "default",
+        "background_color_scheme_bottom": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "smi_image_hero_1_2_QEpJJa": {
+      "type": "smi-image-hero-1-2",
+      "blocks": {
+        "color_wmaxwd": {
+          "type": "color",
+          "settings": {
+            "background_color": "#d8c3a8",
+            "background_gradient_color": "",
+            "text_color": "#ffffff",
+            "subtext_color": "#ffffff",
+            "solid_background_button_color": "#de8b5f",
+            "solid_button_label_color": "#1c1f24",
+            "outline_button_color": "#ffffff",
+            "shadow_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "color_wmaxwd"
+      ],
+      "name": "✧Image hero 1-2",
+      "settings": {
+        "container_full_width": false,
+        "image": "shopify://shop_images/Dras.jpg",
+        "mobile_image_optional": "shopify://shop_images/Dras.jpg",
+        "hero_height": "adapt_to_image",
+        "subheading": "",
+        "heading": "Dermavanzada",
+        "heading_size": "smi-h2",
+        "description": "<p>Agenda tu cita dermatológica</p>",
+        "first_button_label": "Agenda aquí",
+        "first_button_link": "",
+        "first_button_style": "solid_arrow",
+        "second_button_label": "",
+        "second_button_link": "",
+        "second_button_style": "outline",
+        "desktop_content_position": "end_center",
+        "mobile_content_position": "center",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "content_max_width": 540,
+        "content_background_opacity": 0,
+        "color_scheme": "scheme_4",
+        "image_overlay": "linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1) 100%)"
+      }
+    },
+    "image_banner_3teGJR": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_mt8Ccj": {
+          "type": "heading",
+          "settings": {
+            "heading": "Dermavanzada",
+            "heading_size": "large"
+          }
+        },
+        "text_J8zU9B": {
+          "type": "text",
+          "settings": {
+            "text": "Agenda tu cita dermatológica",
+            "text_size": "medium",
+            "text_bold": false
+          }
+        },
+        "buttons_TaP6Fe": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Agenda aqui",
+            "button_link_1": "shopify://pages/consulta-dermatologica",
+            "button_label_2": "",
+            "button_link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_mt8Ccj",
+        "text_J8zU9B",
+        "buttons_TaP6Fe"
+      ],
+      "disabled": true,
+      "name": "t:image_banner.name",
+      "settings": {
+        "first_section": false,
+        "image_desktop": "shopify://shop_images/Dras.jpg",
+        "banner_height_desktop": 100,
+        "image_mobile": "shopify://shop_images/Dras.jpg",
+        "banner_height_mobile": 20,
+        "show_content_box": true,
+        "text_animation": "none",
+        "text_box_position_desktop": "bottom-left",
+        "text_box_adjustment_desktop": 0,
+        "banner_box_width_desktop": 50,
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "content_box_shape": "half-arch",
+        "text_box_position_mobile": 140,
+        "transparent_bg_text_color": "#ffffff",
+        "transparent_bg_text_color_contrast": "#000000",
+        "overlay_on": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 10,
+        "edge_style": "edge-angle-bottom-down",
+        "background_color_scheme_top": "default",
+        "background_color_scheme_bottom": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "hero_slider_text_CryeyV": {
+      "type": "hero-slider-text",
+      "disabled": true,
+      "name": "Hero: Slider + Texto",
+      "settings": {}
+    },
+    "rich_text_AMWFeT": {
+      "type": "rich-text",
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "smi_collection_list_1_6_gyb3nn": {
+      "type": "smi-collection-list-1-6",
+      "blocks": {
+        "collection_b7dWDp": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/inyectables.jpg",
+            "subheading": "",
+            "heading": "Tratamientos inyectables",
+            "description": "",
+            "link": "shopify://pages/tratamientos-inyectables",
+            "button_label": "Conoce más",
+            "button_style": "solid_arrow"
+          }
+        },
+        "collection_r77AV7": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/faciales.jpg",
+            "subheading": "",
+            "heading": "Tratamientos faciales",
+            "description": "",
+            "link": "shopify://pages/tratamientos-faciales",
+            "button_label": "Conoce más",
+            "button_style": "solid_arrow"
+          }
+        },
+        "collection_WCQXkd": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/capilar.jpg",
+            "subheading": "",
+            "heading": "Tratamientos capilares",
+            "description": "",
+            "link": "shopify://pages/tratamientos-capilares",
+            "button_label": "Conoce más",
+            "button_style": "solid_arrow"
+          }
+        },
+        "collection_4pBT6Y": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/piel_enfermedad.jpg",
+            "subheading": "",
+            "heading": "Enfermedades generales de la piel",
+            "description": "",
+            "link": "shopify://pages/enfermedades-generales-de-la-piel",
+            "button_label": "Conoce más",
+            "button_style": "solid_arrow"
+          }
+        },
+        "collection_RmBBex": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/corporal.jpg",
+            "subheading": "",
+            "heading": "Tratamientos corporales",
+            "description": "",
+            "link": "",
+            "button_label": "Conoce más",
+            "button_style": "solid_arrow"
+          }
+        },
+        "collection_KhhrEQ": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Tecnologias_avanzadaslaser.jpg",
+            "subheading": "",
+            "heading": "Tecnologías Avanzadas Láser",
+            "description": "",
+            "link": "shopify://pages/tecnologias-avanzadas-laser",
+            "button_label": "Conoce más",
+            "button_style": "solid_arrow"
+          }
+        },
+        "color_TVnYCi": {
+          "type": "color",
+          "settings": {
+            "background_color": "#ffffff",
+            "background_gradient_color": "",
+            "text_color": "#000000",
+            "subtext_color": "#000000",
+            "solid_background_button_color": "#de8b5f",
+            "solid_button_label_color": "#1c1f24",
+            "outline_button_color": "#000000",
+            "shadow_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "collection_b7dWDp",
+        "collection_r77AV7",
+        "collection_WCQXkd",
+        "collection_4pBT6Y",
+        "collection_RmBBex",
+        "collection_KhhrEQ",
+        "color_TVnYCi"
+      ],
+      "name": "✧Collection list 1-6",
+      "settings": {
+        "container_full_width": true,
+        "sub_heading": "",
+        "heading": "Colecciones",
+        "heading_size": "smi-h1",
+        "description": "",
+        "heading_alignment": "center",
+        "content_alignment": "left",
+        "content_heading_size": "smi-h5",
+        "media_ratio": "3/2",
+        "media_shape": "default",
+        "arrow_style": "arr-circle-style-1",
+        "sticky_page_dot_style": "line-style-4",
+        "auto_rotate_slides": false,
+        "change_slides_every": 2,
+        "number_of_columns_on_desktop": "3",
+        "number_of_columns_on_mobile": "1",
+        "slider_overflow": false,
+        "color_scheme": "scheme_1",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "shop_the_look_QdMz33": {
+      "type": "shop-the-look",
+      "blocks": {
+        "hotspot_JtA7B9": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Botox",
+            "content": "",
+            "link": "shopify://pages/botox",
+            "open_in_new_tab": false,
+            "x": 45,
+            "y": 29,
+            "x_m": 43,
+            "y_m": 22,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_GJ4nih": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Botox",
+            "content": "",
+            "link": "shopify://pages/botox",
+            "open_in_new_tab": false,
+            "x": 47,
+            "y": 39,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_Dg6nbY": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Radiesse",
+            "content": "",
+            "link": "shopify://pages/radiesse",
+            "open_in_new_tab": false,
+            "x": 49,
+            "y": 46,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_eyz9yY": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Sculptra",
+            "content": "",
+            "link": "shopify://pages/sculptra",
+            "open_in_new_tab": false,
+            "x": 52,
+            "y": 58,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_MBCUxT": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Ácido Hialurónico en Ojeras",
+            "content": "",
+            "link": "shopify://pages/acido-hialuronico-en-ojeras",
+            "open_in_new_tab": false,
+            "x": 42,
+            "y": 43,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_nrLfbV": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Ácido Hialurónico en Ojeras",
+            "content": "",
+            "link": "shopify://pages/acido-hialuronico-en-ojeras",
+            "open_in_new_tab": false,
+            "x": 36,
+            "y": 52,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_izVCR3": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Ácido Hialurónico en Ojeras",
+            "content": "",
+            "link": "shopify://pages/acido-hialuronico-en-ojeras",
+            "open_in_new_tab": false,
+            "x": 34,
+            "y": 61,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_yNMGEc": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Radiesse",
+            "content": "",
+            "link": "shopify://pages/radiesse",
+            "open_in_new_tab": false,
+            "x": 49,
+            "y": 67,
+            "x_m": 49,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_JtA7B9",
+        "hotspot_GJ4nih",
+        "hotspot_Dg6nbY",
+        "hotspot_eyz9yY",
+        "hotspot_MBCUxT",
+        "hotspot_nrLfbV",
+        "hotspot_izVCR3",
+        "hotspot_yNMGEc"
+      ],
+      "name": "Shop the Look – Servicios",
+      "settings": {
+        "image_desktop": "shopify://shop_images/cara_hombre-100.jpg",
+        "image_mobile": "shopify://shop_images/cara_hombre.jpg",
+        "image_alt": "",
+        "layout": "image-left",
+        "badge": "",
+        "heading": "Dermatología y estética también para hombres",
+        "subheading": "<p>En DermAvanzada sabemos que el cuidado de la piel y la imagen no tiene género. Cada vez más hombres buscan soluciones para mantener una piel sana, mejorar su apariencia y sentirse seguros consigo mismos. Beneficiate de nuestros procedimientos. </p>",
+        "button_label": "Ver tratamientos corporales",
+        "button_url": "",
+        "show_tooltips": true,
+        "tooltip_cta_label": "Ver tratamiento",
+        "media_height_desktop": 900,
+        "media_height_mobile": 360,
+        "panel_bg": "#d8c3a8",
+        "panel_text": "#121416",
+        "color_scheme": "",
+        "dot_size": 14,
+        "dot_style": "ring",
+        "dot_color": "#ffffff"
+      }
+    },
+    "rich_text_QqUdPN": {
+      "type": "rich-text",
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "shop_the_look_Q7Aw3U": {
+      "type": "shop-the-look",
+      "blocks": {
+        "hotspot_NMEyDX": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Botox",
+            "content": "",
+            "link": "shopify://pages/botox",
+            "open_in_new_tab": false,
+            "x": 54,
+            "y": 21,
+            "x_m": 52,
+            "y_m": 13,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_pzTxdt": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Botox",
+            "content": "",
+            "link": "shopify://pages/botox",
+            "open_in_new_tab": false,
+            "x": 34,
+            "y": 35,
+            "x_m": 32,
+            "y_m": 22,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_GJXVfV": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Acido Hialuronico",
+            "content": "",
+            "link": "shopify://pages/relleno-de-labios-con-acido-hialuronico",
+            "open_in_new_tab": false,
+            "x": 40,
+            "y": 50,
+            "x_m": 40,
+            "y_m": 31,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_Wagtw3": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Sculpra",
+            "content": "",
+            "link": "shopify://pages/sculptra",
+            "open_in_new_tab": false,
+            "x": 37,
+            "y": 57,
+            "x_m": 38,
+            "y_m": 37,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_RmQEXg": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Radiesse",
+            "content": "",
+            "link": "shopify://pages/radiesse",
+            "open_in_new_tab": false,
+            "x": 38,
+            "y": 62,
+            "x_m": 41,
+            "y_m": 40,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_RkJ7hk": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Ellansé",
+            "content": "",
+            "link": "shopify://pages/ellanse",
+            "open_in_new_tab": false,
+            "x": 60,
+            "y": 60,
+            "x_m": 33,
+            "y_m": 33,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_Wqxrw9": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Hilos",
+            "content": "",
+            "link": "shopify://pages/hilos-tensores",
+            "open_in_new_tab": false,
+            "x": 61,
+            "y": 44,
+            "x_m": 63,
+            "y_m": 29,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_iG4qd3": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Profhilo",
+            "content": "",
+            "link": "shopify://pages/profhilo",
+            "open_in_new_tab": false,
+            "x": 64,
+            "y": 48,
+            "x_m": 63,
+            "y_m": 33,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_ckLqEL": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Relleno de Labios con Ácido Hialurónico",
+            "content": "",
+            "link": "shopify://pages/relleno-de-labios-con-acido-hialuronico",
+            "open_in_new_tab": false,
+            "x": 50,
+            "y": 57,
+            "x_m": 50,
+            "y_m": 37,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_4m6RpF": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Radiesse",
+            "content": "",
+            "link": "shopify://pages/radiesse",
+            "open_in_new_tab": false,
+            "x": 56,
+            "y": 72,
+            "x_m": 53,
+            "y_m": 48,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_Gp4pYT": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Sculptra",
+            "content": "",
+            "link": "shopify://pages/sculptra",
+            "open_in_new_tab": false,
+            "x": 56,
+            "y": 77,
+            "x_m": 54,
+            "y_m": 52,
+            "dot_color_override": ""
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_NMEyDX",
+        "hotspot_pzTxdt",
+        "hotspot_GJXVfV",
+        "hotspot_Wagtw3",
+        "hotspot_RmQEXg",
+        "hotspot_RkJ7hk",
+        "hotspot_Wqxrw9",
+        "hotspot_iG4qd3",
+        "hotspot_ckLqEL",
+        "hotspot_4m6RpF",
+        "hotspot_Gp4pYT"
+      ],
+      "name": "Shop the Look – Servicios",
+      "settings": {
+        "image_desktop": "shopify://shop_images/cara-100.jpg",
+        "image_mobile": "shopify://shop_images/cara-100.jpg",
+        "image_alt": "",
+        "layout": "image-right",
+        "badge": "",
+        "heading": "Ciencia y estética en armonía",
+        "subheading": "<p>Con tecnología de vanguardia y la experiencia de nuestras dermatólogas, logramos resultados naturales para realzar tu belleza, siempre priorizando tu esencia.</p>",
+        "button_label": "",
+        "button_url": "shopify://pages/tratamientos-faciales",
+        "show_tooltips": false,
+        "tooltip_cta_label": "Ver tratamientos",
+        "media_height_desktop": 900,
+        "media_height_mobile": 360,
+        "panel_bg": "#d8c3a8",
+        "panel_text": "#121416",
+        "color_scheme": "",
+        "dot_size": 14,
+        "dot_style": "ring",
+        "dot_color": "#ffffff"
+      }
+    },
+    "rich_text_f6aeAn": {
+      "type": "rich-text",
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "shop_the_look_gPXeEe": {
+      "type": "shop-the-look",
+      "blocks": {
+        "hotspot_PrWdBL": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Scarlet",
+            "content": "",
+            "link": "shopify://pages/scarlet-s",
+            "open_in_new_tab": false,
+            "x": 51,
+            "y": 28,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_RDQkD4": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Ultherapy",
+            "content": "",
+            "link": "shopify://pages/ultherapy",
+            "open_in_new_tab": false,
+            "x": 50,
+            "y": 24,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_6EfkNL": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Botox para Sudoración Excesiva",
+            "content": "",
+            "link": "shopify://pages/botox-para-sudoracion-excesiva",
+            "open_in_new_tab": false,
+            "x": 60,
+            "y": 29,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_jcnEmp": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Enzimas",
+            "content": "",
+            "link": "shopify://pages/enzimas",
+            "open_in_new_tab": false,
+            "x": 60,
+            "y": 46,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_TYbTjF": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Radiesse",
+            "content": "",
+            "link": "shopify://pages/radiesse",
+            "open_in_new_tab": false,
+            "x": 55,
+            "y": 46,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_7FNm48": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Sculpt",
+            "content": "",
+            "link": "shopify://pages/sculpt",
+            "open_in_new_tab": false,
+            "x": 55,
+            "y": 49,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_kyF3xt": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Radiesse manos",
+            "content": "",
+            "link": "shopify://pages/radiesse",
+            "open_in_new_tab": false,
+            "x": 53,
+            "y": 55,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_DKGU4r": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Radiesse gluteos",
+            "content": "",
+            "link": "shopify://pages/radiesse",
+            "open_in_new_tab": false,
+            "x": 45,
+            "y": 62,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        },
+        "hotspot_9XVUfE": {
+          "type": "hotspot",
+          "settings": {
+            "badge_block": "",
+            "title": "Sculpt gluteos",
+            "content": "",
+            "link": "shopify://pages/sculpt",
+            "open_in_new_tab": false,
+            "x": 45,
+            "y": 66,
+            "x_m": 54,
+            "y_m": 42,
+            "dot_color_override": ""
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_PrWdBL",
+        "hotspot_RDQkD4",
+        "hotspot_6EfkNL",
+        "hotspot_jcnEmp",
+        "hotspot_TYbTjF",
+        "hotspot_7FNm48",
+        "hotspot_kyF3xt",
+        "hotspot_DKGU4r",
+        "hotspot_9XVUfE"
+      ],
+      "name": "Shop the Look – Servicios",
+      "settings": {
+        "image_desktop": "shopify://shop_images/cuerpo-100.jpg",
+        "image_mobile": "shopify://shop_images/cuerpo-100.jpg",
+        "image_alt": "",
+        "layout": "image-left",
+        "badge": "",
+        "heading": "Contorno y confianza en armonía",
+        "subheading": "<p>En DermAvanzada cuidamos tu cuerpo con protocolos médicos y tecnología avanzada que moldean, reafirman y revitalizan, siempre de forma segura y natural.</p>",
+        "button_label": "",
+        "button_url": "",
+        "show_tooltips": true,
+        "tooltip_cta_label": "Ver tratamiento",
+        "media_height_desktop": 900,
+        "media_height_mobile": 360,
+        "panel_bg": "#d8c3a8",
+        "panel_text": "#121416",
+        "color_scheme": "",
+        "dot_size": 14,
+        "dot_style": "ring",
+        "dot_color": "#ffffff"
+      }
+    },
+    "image_with_text_j9DzPM": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_ByFykG": {
+          "type": "heading",
+          "settings": {
+            "heading": "Botox",
+            "heading_size": "large"
+          }
+        },
+        "text_WgwBCF": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p>Texto corto.</p>",
+            "text": "",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_ByFykG",
+        "text_WgwBCF"
+      ],
+      "disabled": true,
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "image": "shopify://shop_images/Botox.jpg",
+        "layout": "text-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": false,
+        "shape": "landscape",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "smi_testimonial_1_2_NiUCgD": {
+      "type": "smi-testimonial-1-2",
+      "blocks": {
+        "testimonial_block_rbFDKQ": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Anteriormente había estado en consulta en otras clínicas, donde después de meses el tratamiento no me solucionaba lo que buscaba, fue aquí que con un par de consultas mis síntomas desaparecieron al mes y ahora puedo seguir por mi cuenta!<br/><br/>La Dra Gaby es súper experta y tiene un gran trato con el paciente, la recomiendo totalmente.</p>",
+            "author_name": "Juan José Torres",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_dKedjd": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Mi mami es una pacientita que se estresa y se pone ansiosa por las agujas y anestesias, y gracias a la paciencia y amabilidad de la Dra. Majo y del personal, mi mamá quedo encantada con el procedimiento. 🫶🏻<br/><br/>🙏🏼 Muy lindas y profesionales todo el equipo de Dermavanzada, muchas gracias!</p>",
+            "author_name": "María Genoveva García Dávila",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_eWcUeH": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Tengo muchos años de ser paciente de la Dra. Gaby Romero, al igual que mi mamá y mi hija y el trato siempre ha sido Excelente al igual que el de todo su personal, ya que son muy amables y te explican super bien todo el procedimiento que te van a realizar, y los resultados se ven en poco tiempo, muy recomendada la clínica y sobre todo la Dra Gaby Romero.</p>",
+            "author_name": "Loreleily Salez",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_7jFrTb": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Excelente atención! Las Doctoras tiene un trato muy cálido con sus pacientes.<br/>Son sumamente profesionales, se toman el tiempo para valorar y dar un tratamiento eficaz.</p>",
+            "author_name": "Sandra Pedroza",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_jAQNck": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Me encantó el trato! Me atendió la dra Ana Isabel y me gustó mucho como me explicó todo. Llevo mucho tiempo siendo paciente de la clínica y siempre tengo la mejor experiencia 🤩</p>",
+            "author_name": "tessy leon",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_4Ky8xh": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Yo he tenido magnífica atención siempre, llevo 15 años atendiendone con la Dra Gaby y es una excelente Dra. A lo largo de estos 15 años no tengo queja alguna siempre me han tratado muy bien, y lo principal he estado muy contenta y satisfecha con todos los tratamientos que me he realizado ...alta mente recomendable</p>",
+            "author_name": "Lucia Vazquez",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_9BxdNY": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Excelente atención, servicio y la Dra. Gabriela Romero Vázquez es referente de calidad, después de atenderme con muchos dermatólogos es la única con la que he visto resultados satisfactorios. GRACIAS.</p>",
+            "author_name": "Lorena Mendoza",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_HbBfpg": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Muy buena clínica la verdad la recomiendo, la doctora Gabriela súper buena persona y todo su equipo de trabajo. Yo tengo 3 meses con el tratamiento y he visto unos cambios impresionantes</p>",
+            "author_name": "Juan manuel De luna rodriguez",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_iEyWwm": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Muy buena atención, las doctoras son muy atentas y se preocupan por el bienestar de los pacientes, además están actualizadas con nuevos tratamientos y procedimientos. Acudí con la doctora Gaby para tratar el acné y he notado mucha mejoria, al igual que en el tratamiento de las marcas.</p>",
+            "author_name": "Alejandro Alderete",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_kMz4Qp": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Muy buen lugar, la atención es muy profesional. Hay diferentes tratamientos para cada circunstancia. Muchas gracias!</p>",
+            "author_name": "Carmen Nava",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_YV7y9T": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Tuve la suerte de encontrar a la Dra. Gaby Romero y no puedo estar más agradecida por su atención tanto como de su equipo. Desde el primer momento, me hicieron sentir muy cómoda y confiada. Su profesionalismo, conocimiento y trato amable son excepcionales. Me explicó detalladamente cada paso del tratamiento, que fue muy eficaz, y los resultados fueron maravillosos. Gracias a su ayuda, he recuperado mi confianza nuevamente. La recomiendo al 100%, sin duda es la mejor dermatóloga. Si buscas un especialista que te brinde soluciones efectivas y personalizadas, ella es la indicada.<br/><br/></p>",
+            "author_name": "Fernanda Urbina",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_xngH9P": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>excelente doctora Gaby Romero, 100% recomendada</p>",
+            "author_name": "Fonseca Quiroz Angélica",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_EVJ9yn": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>La doctora es muy competente y agradable, además he sido paciente de ella por más de 5 años y me trató mi problema de acné muy bien.</p>",
+            "author_name": "Regina Ortiz Urías",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_aMyymN": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Excelente clínica en muy poco tiempo vi excelentes resultados cumplió mis espectativas totalmente recomendada mi problema era un acné severo</p>",
+            "author_name": "Iris Shaiel Lozano mayagoitia",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_4YBF7P": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Excelente trato en general de todos, en especial con la Dra. Gaby y con Andrea he mejorado muy rápido</p>",
+            "author_name": "Alexandra Suarez",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_L3hKgG": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Muy buena atención, empezando por la parte de recepción. Todo el personal es muy amable y servicial contigo.<br/>La Dr Majo es muy atenta y dedicada a su trabajo, me ayudó dándome opciones para mi problema, además de brindarme confianza, y atención según mi situación personal.<br/>Muy recomendado</p>",
+            "author_name": "Jimena Guadalupe Hernández Martínez",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_jPryb9": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Me encanta el trato y seguimiento de la doctora eh visto mucha mejoría en mi piel y cabello , muchas gracias doctora Gaby.</p>",
+            "author_name": "isabella zermeño",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "testimonial_block_X6py9n": {
+          "type": "testimonial_block",
+          "settings": {
+            "heading": "",
+            "heading_size": "smi-h6",
+            "description": "<p>Excelente atención y servicio, lleve a mi bebé y ahora el está muy bien, me encantó la explicación y servicio</p>",
+            "author_name": "ANA MONCIBAIZ",
+            "author_info": "",
+            "author_shape": "none"
+          }
+        },
+        "color_DEn7tp": {
+          "type": "color",
+          "settings": {
+            "background_color": "#ffffff",
+            "background_gradient_color": "",
+            "text_color": "#000000",
+            "subtext_color": "#000000",
+            "solid_background_button_color": "#000000",
+            "solid_button_label_color": "#ffffff",
+            "shadow_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_block_rbFDKQ",
+        "testimonial_block_dKedjd",
+        "testimonial_block_eWcUeH",
+        "testimonial_block_7jFrTb",
+        "testimonial_block_jAQNck",
+        "testimonial_block_4Ky8xh",
+        "testimonial_block_9BxdNY",
+        "testimonial_block_HbBfpg",
+        "testimonial_block_iEyWwm",
+        "testimonial_block_kMz4Qp",
+        "testimonial_block_YV7y9T",
+        "testimonial_block_xngH9P",
+        "testimonial_block_EVJ9yn",
+        "testimonial_block_aMyymN",
+        "testimonial_block_4YBF7P",
+        "testimonial_block_L3hKgG",
+        "testimonial_block_jPryb9",
+        "testimonial_block_X6py9n",
+        "color_DEn7tp"
+      ],
+      "name": "✧Testimonial 1-2",
+      "settings": {
+        "full_width": false,
+        "sub_heading": "",
+        "heading": "Lo que dicen nuestros pacientes",
+        "heading_size": "smi-h1",
+        "description": "",
+        "heading_alignment": "center",
+        "content_alignment": "left",
+        "arrow_style": "arr-style-1",
+        "sticky_page_dot_style": "line-dot",
+        "auto_rotate_slides": false,
+        "change_slide_every": 5,
+        "number_of_item": "2",
+        "color_scheme": "scheme_1",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "sp_image_standalone_ipFizz",
+    "slideshow_AfGN9r",
+    "smi_image_hero_1_2_QEpJJa",
+    "image_banner_3teGJR",
+    "hero_slider_text_CryeyV",
+    "rich_text_AMWFeT",
+    "smi_collection_list_1_6_gyb3nn",
+    "shop_the_look_QdMz33",
+    "rich_text_QqUdPN",
+    "shop_the_look_Q7Aw3U",
+    "rich_text_f6aeAn",
+    "shop_the_look_gPXeEe",
+    "image_with_text_j9DzPM",
+    "smi_testimonial_1_2_NiUCgD"
+  ]
+}

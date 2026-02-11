@@ -1,0 +1,149 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product-two-columns",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "large"
+          }
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "font_style": "accent",
+            "text_size": "xsmall",
+            "copy_bold": false,
+            "inventory_threshold": 50,
+            "show_inventory_quantity": true,
+            "in_stock_color": "#008450",
+            "low_stock_color": "#e0702b",
+            "out_of_stock_color": "#c80000"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "product_form": {
+          "type": "product_form",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {
+            "divider_size": "thick"
+          }
+        },
+        "complementary_products": {
+          "type": "complementary_products",
+          "settings": {
+            "complementary_products_count": 2,
+            "complementary_products_show_slider": true,
+            "complementary_products_heading": "",
+            "complementary_products_show_vendor": false,
+            "complementary_products_show_product_subtitle": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "inventory",
+        "price",
+        "variant_picker",
+        "product_form",
+        "description",
+        "divider",
+        "complementary_products"
+      ],
+      "settings": {}
+    },
+    "icon-list": {
+      "type": "icon-list",
+      "blocks": {
+        "icon-list-0": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "seedling",
+            "heading": "Icon title",
+            "text": "Add a short tagline or description.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "icon-list-1": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "globe",
+            "heading": "Icon title",
+            "text": "Add a short tagline or description.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "icon-list-2": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "truck",
+            "heading": "Icon title",
+            "text": "Add a short tagline or description.",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "icon-list-0",
+        "icon-list-1",
+        "icon-list-2"
+      ],
+      "settings": {
+        "blocks_per_row": 3,
+        "block_alignment": "left",
+        "icon_size": "large",
+        "color_scheme": "tertiary",
+        "heading_size": "medium",
+        "text_size": "medium",
+        "edge_style": "edge-solid-uneven-waves-top-1",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 75
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "medium",
+        "products_to_show": 4,
+        "show_vendor": false,
+        "show_product_subtitle": true,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "icon-list",
+    "product-recommendations"
+  ]
+}

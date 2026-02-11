@@ -1,0 +1,278 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "sp_video_standalone_daGUxA": {
+      "type": "sp-video-standalone",
+      "name": "🚀 Video Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "video": "shopify://files/videos/Skin Ceuticals.mov",
+        "video_inline": true,
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_controls": true,
+        "video_muted": false,
+        "big_play_pause_button": true,
+        "media_radius": 0,
+        "media_shadow": false,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_yNECFH": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:video.name",
+      "settings": {
+        "full_width": true,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "enable_video_looping": true,
+        "hosted_video": "shopify://files/videos/Meso Ox y Bica Ox.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Protocolo SkinCeuticals",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>Ciencia al servicio de tu piel</strong></h3><p>En <strong>Clínica DermAvanzada</strong> trabajamos con el exclusivo <strong>Protocolo de SkinCeuticals</strong>, un tratamiento dermatológico avanzado diseñado para mejorar visiblemente la salud, textura y luminosidad de la piel.</p><p>Este protocolo combina <strong>tecnología médica</strong> y <strong>cosmecéuticos de alta eficacia</strong>, formulados con antioxidantes, ácidos exfoliantes y activos clínicamente probados que actúan a nivel celular para:</p><p>Corregir signos de envejecimiento</p><p>Mejorar la textura y el tono de la piel</p><p>Aumentar la luminosidad</p><p>Hidratar profundamente y proteger frente a agresiones ambientales</p><p>Cada protocolo es personalizado según las necesidades específicas de tu piel. Ideal como parte de tu rutina de cuidado intensivo o como complemento a otros tratamientos estéticos.</p><p>¿Quieres una piel más sana, luminosa y rejuvenecida? <strong>Agenda tu cita para el protocolo SkinCeuticals y descubre cómo podemos transformar tu piel. </strong> No esperes más para darle a tu piel el cuidado que merece en <strong>Clínica DermAvanzada</strong>.</p><p><strong>Requiere anestesia:</strong> No <strong>Duración del procedimiento:</strong> 45 minutos <strong>Con qué frecuencia se recomienda realizarse:</strong> 1 vez al mes</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp_video_standalone_daGUxA",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "video_yNECFH",
+    "sp_image_standalone_qBHHaY",
+    "rich_text_rDdtqx"
+  ]
+}

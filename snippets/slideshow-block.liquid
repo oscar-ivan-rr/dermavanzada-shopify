@@ -1,0 +1,148 @@
+{% comment %}
+    Renders the block for a slideshow section
+
+    Accepts:
+    - block: {Object} Block object
+    - block_count: {Integer} The number of blocks in the section
+    - first_section: {Boolean} If the block is the first section on the page
+    - is_placeholder: {Boolean} If the block is a placeholder for loading
+
+    Usage:
+    {%- render 'slideshow-block' block: block, block_count: section.blocks.size, is_placeholder: true, first_section: section.settings.first_section -%}
+{% endcomment %}
+
+{%- liquid
+  if first_section and is_placeholder
+    assign image_loading = 'eager'
+  else
+    assign image_loading = 'lazy'
+  endif
+-%}
+{%- if block_count == 1 or is_placeholder -%}
+  <div class="slideshow__slide{% if is_placeholder %} swiper-placeholder{% endif %}" {{ block.shopify_attributes }}>
+{%- else -%}
+  <swiper-slide class="slideshow__slide block--slideshow-slide" {{ block.shopify_attributes }}>
+{%- endif -%}
+  <style>
+    .banner__content--{{ block.id }} {
+      --banner-text-color-raw: {{ block.settings.transparent_bg_text_color.hue }}, {{ block.settings.transparent_bg_text_color.saturation }}%, {{ block.settings.transparent_bg_text_color.lightness }}%;
+      --banner-text-color: {{ block.settings.transparent_bg_text_color }};
+      --banner-text-color-contrast-raw: {{ block.settings.transparent_bg_text_color_contrast.hue }}, {{ block.settings.transparent_bg_text_color_contrast.saturation }}%, {{ block.settings.transparent_bg_text_color_contrast.lightness }}%;
+      --banner-text-color-contrast: {{ block.settings.transparent_bg_text_color_contrast }};
+    }
+
+    .banner__content--{{ block.id }} .banner__box {
+      position: relative;
+      {% if block.settings.text_box_position contains 'bottom' %}
+        top: calc({{ block.settings.text_box_adjustment_mobile }}% + -3%);
+      {% else %}
+        top: {{ block.settings.text_box_adjustment_mobile }}%;
+      {% endif %}
+    }
+    
+    @media screen and (min-width: 900px) {
+      .banner__content--{{ block.id }} .banner__box {
+        max-width: {{ block.settings.banner_box_width_desktop }}%;
+        {% if block.settings.text_box_position contains 'bottom' %}
+          top: calc({{ block.settings.text_box_adjustment_desktop }}% + -3%);
+        {% else %}
+          top: {{ block.settings.text_box_adjustment_desktop }}%;
+        {% endif %}
+      }
+    }
+  </style>
+  <div class="banner__container banner__container--{{ block.id }}">
+    {%- if block.settings.hosted_video -%}
+      <div class="background-video-container">
+        {{
+          block.settings.hosted_video
+          | video_tag:
+            image_size: '1600x',
+            autoplay: true,
+            loop: true,
+            controls: false,
+            muted: true
+        }}
+      </div>
+    {%- endif -%}
+    {%- if block.settings.image_desktop and block.settings.hosted_video == null -%}
+      {%- liquid
+        if block.settings.image_mobile
+          assign mobile_image = block.settings.image_mobile
+        else
+          assign mobile_image = block.settings.image_desktop
+        endif
+      -%}
+      <picture class="banner__media{% if is_placeholder and first_section == false %} fade-in-image{% endif %}">
+        <source
+          media="(min-width: 900px)"
+          srcset="
+          {{ block.settings.image_desktop | image_url: width: 3500 }} 3500w,
+          {{ block.settings.image_desktop | image_url: width: 2200 }} 2200w,
+          {{ block.settings.image_desktop | image_url: width: 1800 }} 1800w,
+          {{ block.settings.image_desktop | image_url: width: 1200 }} 1200w,
+          {{ block.settings.image_desktop | image_url: width: 900 }} 900w,
+          {{ block.settings.image_desktop | image_url: width: 600 }} 600w
+        "/>
+        {{ mobile_image | image_url: width: 1000 | image_tag:
+          loading: image_loading,
+          sizes: '(min-width: 700px) 1200px, (min-width: 500px) 900px, (min-width: 325px) 600px, 100vw',
+          widths: '600, 900, 1200',
+          class: 'banner__image'
+        }}
+      </picture>
+    {%- elsif block.settings.hosted_video == null -%}
+      <div class="banner__media {% if block.settings.image_mobile %}banner__media--desktop--only{% endif %}">
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      </div>
+    {%- endif -%}
+    {%- if block.settings.overlay_on -%}
+      <div class="banner__overlay" style="background-color: {{ block.settings.overlay_color }}; opacity: {{ block.settings.overlay_opacity | times: 0.01 }}"></div>
+    {%- endif -%}
+  </div>
+  <div class="banner__content banner__content--{{ block.id }} banner__content--overlay-mobile flex-align--{{ block.settings.text_box_position }} flex-align--{{ block.settings.text_box_position_mobile }}--medium-down">
+    <div class="banner__box content-box--text-align-{{ block.settings.text_alignment_desktop }} content-box--text-align-{{ block.settings.text_alignment_mobile }}--medium-down">
+      <div class="banner__box-container flex flex--column space--gap--medium">
+        {%- if block.settings.heading != blank -%}
+          <h2 class="type--heading title--{{ block.settings.heading_size }}">
+            {{- block.settings.heading | escape -}}
+          </h2>
+        {%- endif -%}
+        {%- if block.settings.subheading != blank -%}
+          <h3 class="type--accent copy--{{ block.settings.subheading_size }} {% if block.settings.subheading_bold %}copy--bold{% endif %}">
+              {{ block.settings.subheading | escape }}
+          </h3>
+        {%- endif -%}
+        {%- if block.settings.text != blank -%}
+          <div class="copy--{{ block.settings.text_size }} {% if block.settings.text_bold %}copy--bold{% endif %} container--copy-max-width rte">
+            {{ block.settings.text }}
+          </div>
+        {%- endif -%}
+        {%- if block.settings.link_text != blank -%}
+          <a href="{{ block.settings.link_url }}" class="link--with-arrow display--inline-block motion-reduce copy--bold">
+            {{ block.settings.link_text | escape }}
+            {%- render 'icons', icon: 'arrow', size: '1em', class: 'link__arrow' -%}
+          </a>
+        {%- endif -%}
+        {%- if block.settings.button_label_1 != blank or block.settings.button_label_2 != blank -%}
+          <div class="content-box__buttons">
+            {%- if block.settings.button_label_1 != blank -%}
+              <a{% if block.settings.button_link_1 != blank %} href="{{ block.settings.button_link_1 }}"{% endif %} class="button"{% if block.settings.button_link_1 == blank %} aria-disabled="true"{% endif %}>
+                {{ block.settings.button_label_1 | escape }}
+              </a>
+            {%- endif -%}
+            {%- if block.settings.button_label_2 != blank -%}
+              <a{% if block.settings.button_link_2 != blank %} href="{{ block.settings.button_link_2 }}"{% endif %} class="button button--secondary"{% if block.settings.button_link_2 == blank %} aria-disabled="true"{% endif %}>
+                {{ block.settings.button_label_2 | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- if block_count == 1 or is_placeholder -%}
+  </div>
+{%- else -%}
+  </swiper-slide>
+{%- endif -%}

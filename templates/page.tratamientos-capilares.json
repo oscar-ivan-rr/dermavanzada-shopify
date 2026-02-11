@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "sp_image_standalone_UEAKcd": {
+      "type": "sp-image-standalone",
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 79%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/capilar.jpg",
+        "media_aspect_ratio": "16 / 9",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/capilar.jpg",
+        "mobile_media_aspect_ratio": "16 / 9",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_z3ebgG": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_A6DNJi": {
+          "type": "heading",
+          "settings": {
+            "heading": "Tratamientos Capilares",
+            "heading_size": "large"
+          }
+        },
+        "text_kPdQgg": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica DermAvanzada</strong> contamos con tratamientos capilares avanzados y personalizados enfocados en <strong>detener la caída del cabello, estimular su crecimiento y mejorar la salud del cuero cabelludo</strong>.</p><p>Nuestros protocolos combinan activos innovadores, tecnologías regenerativas y técnicas mínimamente invasivas para <strong>fortalecer el folículo piloso</strong>, aumentar la densidad capilar y tratar tanto <strong>alopecias androgénicas como efluvios y otros tipos de pérdida capilar</strong>.</p><p><strong>Tratamientos capilares disponibles:</strong></p><p><a href=\"/pages/bica-ox\" title=\"Bica Ox\"><strong>Bica Ox</strong></a></p><p><a href=\"/pages/duta-ox\" title=\"Duta Ox\"><strong>Duta Ox</strong></a></p><p><a href=\"/pages/exosomas\" title=\"Exosomas\"><strong>Exosomas</strong></a></p><p><a href=\"/pages/lumi-hair\" title=\"Lumi Hair\"><strong>Lumi Hair</strong></a></p><p><a href=\"/pages/meso-ox\" title=\"Meso Ox\"><strong>Meso Ox</strong></a></p><p>Estos tratamientos están indicados tanto para hombres como para mujeres, y se adaptan a las necesidades específicas de cada paciente tras una valoración capilar profesional.</p><p>Si estás buscando una solución efectiva para recuperar tu cabello o fortalecerlo desde la raíz, en <strong>Clínica DermAvanzada</strong> te ayudamos a lograrlo con un enfoque médico-estético de alta precisión.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_A6DNJi",
+        "text_kPdQgg"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "sp_image_standalone_UEAKcd",
+    "rich_text_z3ebgG"
+  ]
+}

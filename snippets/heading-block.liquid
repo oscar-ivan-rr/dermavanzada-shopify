@@ -1,0 +1,15 @@
+{% comment %}
+    Renders a heading block
+
+    Accepts:
+    - block: {Object} Block object
+    - class: {String} Additional classes to add to the block
+    - index: {Integer} Block position. Used for step in animations
+
+    Usage:
+    {%- render 'heading-block', block: block, class: 'class-name', index: forloop.index -%}
+{% endcomment %}
+
+<h2 class="heading-block {{ class }} type--heading title--{{ block.settings.heading_size }}" style="--i: {{ index }}" {{ block.shopify_attributes }}>
+  {{ block.settings.heading | escape }}
+</h2>

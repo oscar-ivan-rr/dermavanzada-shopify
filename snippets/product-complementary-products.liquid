@@ -1,0 +1,63 @@
+{% comment %}
+    Renders complementary products for a product. This snippet is used in the product template.
+
+    Accepts:
+    - product: {Object} The product object
+    - section_or_block: {Object} The section or block object the snippet is being rendered in that holds its settings
+
+    Usage:
+    {%- render 'product-complementary-products', product: product, section_or_block: section -%}
+{% endcomment %}
+
+<full-width-element id="complementary-products-container">
+  <product-recommendations class="complementary-products no-js-hidden" data-url="{{ routes.product_recommendations_url }}?section_id={{ section_id }}&product_id={{ product.id }}&limit={{ section_or_block.settings.complementary_products_count }}&intent=complementary">
+    {%- liquid 
+      assign slider_id = section_id | append: '-complementary-products'
+      if section_or_block.settings.complementary_products_show_slider and recommendations.products_count > 1
+        assign show_complementary_products_slider = true
+      endif
+    -%}
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      <aside class="featured-product__block-spacing--top {% if section_or_block == section %}element--border-top--{{ section_or_block.settings.complementary_products_divider_size }} space--pt--medium{% endif %}" aria-label="{{ 'products.product.complementary_products' | t }}">
+        <div class="complementary-products__container">
+          <slider-component class="slider-component--product-card-mini">
+            <div class="flex flex--align-center--justify-space-between">
+              <h2 class="title--xsmall type--heading space--mb--medium">
+                {%- if section_or_block.settings.complementary_products_heading != blank -%}
+                  {{ section_or_block.settings.complementary_products_heading }}
+                {%- else -%}
+                  {{ 'products.product.complementary_products' | t }}
+                {%- endif -%}
+              </h2>
+              {%- if show_complementary_products_slider -%}
+                <div class="cards__slider-buttons cards__slider-buttons--product-card-mini">
+                  <button type="button" class="button--slider button--next" name="next" aria-label="{{ 'slider.next_slide' | t }}" aria-controls="{{ slider_id }}">
+                    {%- render 'icons', icon: 'caret' -%}
+                  </button>
+                  <button type="button" class="button--slider button--prev" name="previous" aria-label="{{ 'slider.previous_slide' | t }}" aria-controls="{{ slider_id }}">
+                    {%- render 'icons', icon: 'caret' -%}
+                  </button>
+                </div>
+              {%- endif -%}
+            </div>
+            <ul id="Slider-{{ slider_id }}" class="cards cards--no-spacing cards--product-card-mini {% if show_complementary_products_slider %}cards--slider-product-card-mini{% endif %}" aria-label="{{ 'slider.title' | t }}">
+              {%- for product in recommendations.products limit: section_or_block.settings.complementary_products_count -%}
+                <li id="Slide-{{ slider_id }}-{{ forloop.index }}" class="cards__card-container product-card-mini__item {% if section_or_block.settings.complementary_products_show_slider %}product-card-mini__item--slider{% else %}product-card-mini__item--no-slider{% endif %}">
+                  {%- render 'product-card-mini'
+                    enable_quick_add: settings.product_quick_add_enabled, 
+                    product_card_product: product,
+                    section_id: section_id,
+                    show_product_subtitle: section_or_block.settings.complementary_products_show_product_subtitle,
+                    show_vendor: section_or_block.settings.complementary_products_show_vendor,
+                  -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </slider-component>
+        </div>
+      </aside>
+    {%- endif -%}
+  </product-recommendations>
+</full-width-element>
+<script src="{{ 'full-width-element.js' | asset_url }}" async></script>
+<script src="{{ 'product-recommendations.js' | asset_url }}" defer></script>

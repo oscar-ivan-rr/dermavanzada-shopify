@@ -1,0 +1,40 @@
+{% comment %} Legacy color swatches {% endcomment %}
+<style>
+  {%- paginate shop.metaobjects.swatches.values by 300 -%}
+    {%- for swatch in shop.metaobjects.swatches.values -%}
+      {%- assign swatch_handle = swatch.name | handleize -%}
+      .swatches__swatch-color--{{ swatch_handle }} {
+        background-color: {{ swatch.color }};
+        {%- if swatch.image -%}
+          {%- assign swatch_image = swatch.image | image_url: width: 70, height: 70, crop: 'center' -%}
+          background-image: url({{ swatch_image }});
+        {%- endif -%}
+      }
+    {%- endfor -%}
+  {%- endpaginate -%}
+</style>
+
+<script>
+  // Fetch and reload swatches to bypass any pagination conflicts when there are page search params
+  function reloadSwatches() {
+    let params = new URL(document.location).searchParams;
+    let page = params.get("page");
+    if (!page) return;
+
+    const sectionId = '{{ section.id }}';
+    const sectionElement = document.getElementById(`shopify-section-${sectionId}`);
+    const url = `${window.location.pathname}?section_id=${sectionId}&page=1`
+
+    fetch(url)
+      .then(response => response.text())
+      .then((responseText) => {
+        const newHtml = new DOMParser().parseFromString(responseText, 'text/html').getElementById(`shopify-section-${sectionId}`).innerHTML;
+        sectionElement.innerHTML = newHtml;
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+      });
+  }
+
+  window.addEventListener("load", reloadSwatches);
+</script>

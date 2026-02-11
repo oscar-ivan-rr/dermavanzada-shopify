@@ -1,0 +1,193 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "background_video_xqANNF": {
+      "type": "background-video",
+      "blocks": {
+        "heading_JMAk4h": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "large"
+          }
+        },
+        "text_FBz7zA": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Give customers details about the video in the background.",
+            "text_size": "medium",
+            "text_bold": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_JMAk4h",
+        "text_FBz7zA"
+      ],
+      "disabled": true,
+      "name": "t:background_video.name",
+      "settings": {
+        "first_section": false,
+        "hosted_video": "shopify://files/videos/IMG_1933.MOV",
+        "min_height_on": false,
+        "min_height": 500,
+        "overlay_on": false,
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 25,
+        "text_color": "#000000",
+        "text_color_contrast": "#ffffff",
+        "text_animation": "none",
+        "banner_box_width_desktop": 50,
+        "text_box_position": "middle-left",
+        "text_alignment_desktop": "left",
+        "text_box_position_mobile": "middle-left",
+        "text_alignment_mobile": "left",
+        "edge_style": "edge-uneven-waves-bottom-1-reverse",
+        "background_color_scheme_top": "default",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_emdJ6M": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_NqPNpP": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Talk about your brand",
+            "heading_size": "large"
+          }
+        },
+        "text_Hrq3rV": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>DEPILACIÓN LÁSER</h2><p>Depílate sin dolor con la tecnología más eficiente para todo tipo de pieles</p><p><strong>EL REVOLUCIONARIO LÁSER ALEMÁN</strong></p><p>Nuestra tecnología de láser diodo MEDIOSTAR te ofrece la<br/>solución más rápida, cómoda, segura, eficaz y libre de dolor para eliminar el<br/>vello no deseado en todos los tipos de piel, en cualquier zona del cuerpo y<br/>para ambos sexos.</p><p>La tecnología más avanzada en depilación láser</p><p>Viaja en primera clase con sesiones hiper rápidas y libres de dolor</p><p>Tratamiento aplicable a todos los tipos de piel</p><p>Piezas de mano ergonómicas que se acoplan a cada zona del cuerpo</p><p>Termina tu tratamiento en 8 sesiones o menos</p><p>No malgastes tu tiempo y termina tu sesión de piernas en tan solo 15 minutos</p><p><strong>¿POR QUÉ ELEGIR MEDIOSTAR?</strong></p><p>Tecnología alemana de máxima eficiencia y aceptación mundial</p><p>Sistema de enfriamiento silencioso que prepara tu piel para no sentir dolor</p><p>Depila todos los fototipos de piel y grosores de vello</p><p>Resultados contundentes en 8 sesiones o menos</p><p>La pieza de mano más grande del mercado para terminar tu sesión hasta 3x más rápido</p><p>El mejor tratamiento en los estudios más hermosos de México</p><p><strong>PIEZAS DE MANO MONOLITH</strong></p><p>Nuestras piezas de mano Monolith son versátiles, ergonómicas y permiten que tu tratamiento se pueda realizar sin sensación y a una velocidad sin paralelos.</p><p>Monolith establece un nuevo estándar en tecnología láser que garantiza la máxima estabilidad y los mejores resultados posibles.</p><p>Monolith XL es la pieza de mano más grande del mercado y por ende la más rápida.</p>",
+            "text_size": "large"
+          }
+        },
+        "buttons_RbjB3r": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_label_2": "Button label",
+            "button_link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_NqPNpP",
+        "text_Hrq3rV",
+        "buttons_RbjB3r"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "rich_text_6nDjFG": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_z6fAYe": {
+          "type": "heading",
+          "settings": {
+            "heading": "Talk about your brand",
+            "heading_size": "large"
+          }
+        },
+        "text_DcAzEE": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
+            "text_size": "large"
+          }
+        },
+        "buttons_m8X8yp": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_label_2": "Button label",
+            "button_link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_z6fAYe",
+        "text_DcAzEE",
+        "buttons_m8X8yp"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "secondary",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "collection_list_93FEaJ": {
+      "type": "collection-list",
+      "name": "t:collection_list.name",
+      "settings": {
+        "first_section": false,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "collection_list": [
+          "frontpage"
+        ],
+        "collections_per_row": "4",
+        "show_slider_desktop": false,
+        "show_slider_mobile": false,
+        "show_view_all": false,
+        "card_style": "background-image",
+        "title_size": "small",
+        "show_item_count": true,
+        "collection_image": "featured-image",
+        "overlay_text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "background_video_xqANNF",
+    "rich_text_emdJ6M",
+    "rich_text_6nDjFG",
+    "collection_list_93FEaJ"
+  ]
+}

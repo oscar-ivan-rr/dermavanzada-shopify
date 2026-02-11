@@ -1,0 +1,104 @@
+{{ 'styles-component-drawer.css' | asset_url | stylesheet_tag }}
+{% comment %} Don't load on the cart page to prevent this section from rendering twice {% endcomment %}
+{%- unless template.name == 'cart' -%}
+  {%- liquid
+    if settings.cart_icon == "icon_cart"
+      assign cart_title = 'cart.title_cart' | t
+    elsif settings.cart_icon == "icon_bag"
+      assign cart_title = 'cart.title_bag' | t
+    else
+      assign cart_title = 'cart.title_basket' | t
+    endif
+
+    assign cart_product_recommendations_count = settings.cart_drawer_recommendations.all_products_count
+  -%}
+
+  <cart-drawer id="cart-drawer" data-drawer-dialog class="drawer drawer--cart color--bg-default motion-reduce no-js-hidden" aria-labelledby="CartDrawerTitle" tabindex="-1" hidden role="dialog">
+    <header class="drawer__header drawer__header--cart element--border-bottom--thick">
+      <button class="button--icon drawer__close-button--left" data-drawer-to-close="cart-drawer" aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icons', icon: 'close', size: '30' -%}
+      </button>
+      <h2 class="type--heading title--xsmall align--text-center">
+        {{ cart_title }}
+      </h2>
+      <div id="cart-drawer-icon-bubble">
+        <div class="site-header__cart-indicator space--mt--xsmall">
+          {% render 'icons', icon: 'cart' %}
+          {%- if cart != empty -%}
+            <div class="site-header__cart-count color--bg-primary">
+              {%- if cart.item_count < 100 -%}
+                <span aria-hidden="true">
+                  {{- cart.item_count -}}
+                </span>
+              {%- endif -%}
+              <span class="display--hidden">
+                {{ 'header.cart_count' | t: count: cart.item_count }}
+              </span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </header>
+    <div id="cart-drawer-contents" class="drawer__scrollable">
+      <div class="space--drawer-sides">
+        {%- render 'cart-items' -%}
+      </div>
+      {% if cart_product_recommendations_count > 0 %}
+        <div class="drawer__recommendations">
+          <slider-component class="slider-component--product-card-mini">
+            <div class="flex flex--align-center--justify-space-between">
+              <h2 class="title--xsmall type--heading space--mb--medium">
+                {%- if settings.cart_drawer_recommendations_heading != blank -%}
+                  {{ settings.cart_drawer_recommendations_heading }}
+                {%- else -%}
+                  {{ 'cart.recommended' | t }}
+                {%- endif -%}
+              </h2>
+              {%- if cart_product_recommendations_count > 1 -%}
+                <div class="cards__slider-buttons cards__slider-buttons--product-card-mini flex--none">
+                  <button type="button" class="button--slider button--next" name="next" aria-label="{{ 'slider.next_slide' | t }}" aria-controls="Slider-CartDrawerRecommendations">
+                    {%- render 'icons', icon: 'caret' -%}
+                  </button>
+                  <button type="button" class="button--slider button--prev" name="previous" aria-label="{{ 'slider.previous_slide' | t }}" aria-controls="Slider-CartDrawerRecommendations">
+                    {%- render 'icons', icon: 'caret' -%}
+                  </button>
+                </div>
+              {%- endif -%}
+            </div>
+            <ul id="Slider-CartDrawerRecommendations" class="cards cards--no-spacing cards--product-card-mini {% if cart_product_recommendations_count > 1 %}cards--slider-product-card-mini{% endif %}" aria-label="{{ 'slider.title' | t }}">
+              {%- for product in settings.cart_drawer_recommendations.products -%}
+                <li id="Slide-CartDrawerRecommendations-{{ forloop.index }}" class="cards__card-container product-card-mini__item {% if cart_product_recommendations_count > 1 %}product-card-mini__item--slider{% else %}product-card-mini__item--no-slider{% endif %}">
+                  {%- render 'product-card-mini'
+                    class: 'product-card-mini--cart-drawer',
+                    enable_quick_add: settings.product_quick_add_enabled, 
+                    product_card_product: product,
+                    section_id: section.id,
+                    show_product_subtitle: false,
+                    show_vendor: settings.cart_show_vendor,
+                  -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </slider-component>
+        </div>
+      {%- endif -%}
+      <div class="drawer__sticky-footer space--drawer-sides space--pb--medium element--border-top--thick">
+        {%- render 'cart-footer' -%}
+      </div>
+    </div>
+  </cart-drawer>
+{%- endunless -%}
+
+{%  schema %}
+{
+  "name": "t:cart_drawer.name",
+  "tag": "aside",
+  "class": "section--cart-drawer",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:cart_drawer.settings.paragraph"
+    }
+  ]
+}
+{% endschema %}

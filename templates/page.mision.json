@@ -1,0 +1,328 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "rich_text_w474gM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_JCpACK": {
+          "type": "heading",
+          "settings": {
+            "heading": "Ciencia y cuidado para tu piel. ",
+            "heading_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "heading_JCpACK"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "image_with_text_KdQMQ6": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_yaNka6": {
+          "type": "heading",
+          "settings": {
+            "heading": "Misión ",
+            "heading_size": "large"
+          }
+        },
+        "text_qNrRyV": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Brindar atención dermatológica integral de la más alta calidad, mejorando  y preservando la salud de la piel a través de una dermatología avanzada, combinando un enfoque clínico y dermoestético con tecnología de punta y procedimientos de vanguardia.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_yaNka6",
+        "text_qNrRyV"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "image": "shopify://shop_images/Dra_experta.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "image_with_text_RPkYJf": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_9NXMQg": {
+          "type": "heading",
+          "settings": {
+            "heading": "Visión",
+            "heading_size": "large"
+          }
+        },
+        "text_XT344i": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Ser la clínica dermatológica líder en Aguascalientes y Región Bajío, reconocida por su excelencia médica, innovación tecnológica y atención personalizada con enfoque clínico y dermoestético.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_9NXMQg",
+        "text_XT344i"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "image": "shopify://shop_images/Enfermeria.jpg",
+        "layout": "text-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_Jyh46Y": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_LN6ikq": {
+          "type": "heading",
+          "settings": {
+            "heading": "Valores ",
+            "heading_size": "large"
+          }
+        },
+        "text_Dr3M4q": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Empatía</li><li>Respeto</li><li>Ética</li><li>Trato humano</li></ul>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_LN6ikq",
+        "text_Dr3M4q"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "rich_text_NMKD7j": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_8EHMWV": {
+          "type": "heading",
+          "settings": {
+            "heading": "Nuestros valores",
+            "heading_size": "large"
+          }
+        },
+        "text_Q9zbYi": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En cada contacto con nuestros pacientes, estos valores guían nuestras decisiones, nuestra forma de trabajar y la calidad del servicio que ofrecemos.</p>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8EHMWV",
+        "text_Q9zbYi"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "icon_list_kAU3Jq": {
+      "type": "icon-list",
+      "blocks": {
+        "icon_block_8UzzAJ": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "none",
+            "heading": "Empatía",
+            "subheading": "",
+            "text": "Escuchamos de verdad, entendiendo tu historia y lo que necesitas.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "icon_block_dG8rMg": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "none",
+            "heading": "Respeto",
+            "subheading": "",
+            "text": "Valoramos tu tiempo, tus decisiones y tu forma de ser.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "icon_block_U3KLBt": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "none",
+            "heading": "Ética",
+            "subheading": "",
+            "text": "Actuamos con transparencia y profesionalismo en cada paso.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "icon_block_kzawRc": {
+          "type": "icon_block",
+          "settings": {
+            "icon": "none",
+            "heading": "Trato humano",
+            "subheading": "",
+            "text": "Cuidamos de ti con cercanía, calidez y atención genuina.",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "icon_block_8UzzAJ",
+        "icon_block_dG8rMg",
+        "icon_block_U3KLBt",
+        "icon_block_kzawRc"
+      ],
+      "name": "t:icon_list.name",
+      "settings": {
+        "blocks_per_row": 4,
+        "block_alignment": "center",
+        "icon_size": "medium",
+        "color_scheme": "default",
+        "heading_size": "large",
+        "subheading_size": "medium",
+        "subheading_bold": false,
+        "text_size": "medium",
+        "text_bold": false,
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "sp_image_standalone_ecV8mD": {
+      "type": "sp-image-standalone",
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/Equipo.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 1600,
+        "mobile_image": "shopify://shop_images/Equipo.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 1600,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_w474gM",
+    "image_with_text_KdQMQ6",
+    "image_with_text_RPkYJf",
+    "rich_text_Jyh46Y",
+    "rich_text_NMKD7j",
+    "sp_image_standalone_ecV8mD",
+    "icon_list_kAU3Jq"
+  ]
+}

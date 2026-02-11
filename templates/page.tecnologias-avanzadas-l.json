@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "sp_image_standalone_yz4ADF": {
+      "type": "sp-image-standalone",
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/Tecnologias_avanzadaslaser.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/Tecnologias_avanzadaslaser.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_YAEhih": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_8rjmUj": {
+          "type": "heading",
+          "settings": {
+            "heading": "Tecnologías Avanzadas – Láser",
+            "heading_size": "large"
+          }
+        },
+        "text_xe3Dwg": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, contamos con una plataforma de <strong>tecnología láser de última generación</strong> para ofrecer tratamientos altamente eficaces, seguros y personalizados. Nuestros equipos permiten abordar una amplia variedad de <strong>condiciones estéticas y dermatológicas</strong>, con resultados visibles y mínimamente invasivos.</p><p>Trabajamos con tecnología reconocida a nivel internacional por su eficacia y precisión, adecuada para <strong>mejorar la textura de la piel, estimular el colágeno, tratar manchas, acné, cicatrices, lesiones vasculares, rejuvenecer la piel y mucho más</strong>.</p><p><strong>Láseres disponibles:</strong></p><p><a href=\"/pages/aerolase®-nd-yang-1064\" title=\"Aerolase® Nd Yang 1064\"><strong>Aerolase Nd Yag 1064</strong></a></p><p><a href=\"/pages/protocolo-clean-axilas\" title=\"Protocolo Clean Axilas\"><strong>Láser Clean Axilas Nd Yag 1064</strong></a></p><p><a href=\"/pages/laser-boost-rejuvenecimiento\" title=\"Láser Boost Rejuvenecimiento\"><strong>Láser Boost Rejuvenecimiento (Luz Intensa Pulsada en combinación con Láser Frax)</strong></a></p><p><a href=\"/pages/laser-co2-fraccionado-deka\" title=\" Láser CO2 fraccionado DEKA\"><strong>Láser DEKA CO2</strong></a></p><p><a href=\"/pages/laser-candela-lips\" title=\"Láser CANDELA Lips\"><strong>Láser CANDELA Frax 1550 nm</strong></a></p><p><a href=\"/pages/laser-candela-lips\" title=\"Láser CANDELA Lips\"><strong>Láser CANDELA Lips 1550 nm</strong></a></p><p><a href=\"/pages/luz-pulsada-intensa-ipl-nordlys-candela\" title=\"Lúz Pulsada Intensa (IPL) NORDLYS CANDELA\"><strong>CANDELA Luz Intensa Pulsada (LPI)</strong></a></p><p><a href=\"/pages/neoclear-nd-yag-1064\" title=\"NeoClear Nd Yag 1064\"><strong>NeoClear Nd Yag 1064</strong></a></p><p><a href=\"/pages/neoskin-nd-yag-1064\" title=\"NeoSkin Nd YAG 1064\"><strong>NeoSkin Nd Yag 1064</strong></a></p><p><a href=\"/pages/laser-unas-nd-yag-1064\" title=\"Láser Uñas Nd Yag 1064\"><strong>Láser Uñas Nd Yag 1064</strong></a><strong><br/><br/></strong>Cada tecnología tiene indicaciones específicas, y tras una valoración profesional, seleccionamos el protocolo más adecuado según tu tipo de piel, tus objetivos y las necesidades del tratamiento.</p><p>En<strong> Clínica DermAvanzada</strong>, unimos ciencia, tecnología y experiencia para ofrecerte resultados reales, visibles y con un alto nivel de seguridad.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8rjmUj",
+        "text_xe3Dwg"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "sp_image_standalone_yz4ADF",
+    "rich_text_YAEhih"
+  ]
+}

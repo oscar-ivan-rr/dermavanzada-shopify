@@ -1,0 +1,982 @@
+{% comment %}
+  Servicios Flowww + Botón Flotante (FAB)
+  - Botón flotante configurable (lado/arriba-abajo/offset) y opcionalmente arrastrable
+  - Cada página/template tiene su propia configuración (blocks)
+  - Ahora: colores configurables del botón (fondo/texto) y bordes (botón + tarjetas)
+{% endcomment %}
+
+<section
+  id="services-flowww-{{ section.id }}"
+  class="services-flowww services-flowww--{{ section.id }} section-{{ section.id }}-padding page-width"
+  data-section-id="{{ section.id }}"
+  style="
+    --flowww-btn-bg: {{ section.settings.flowww_btn_bg }};
+    --flowww-btn-color: {{ section.settings.flowww_btn_color }};
+    --flowww-btn-border-color: {{ section.settings.flowww_btn_border_color }};
+    --flowww-btn-border-width: {{ section.settings.flowww_btn_border_width }}px;
+
+    --flowww-card-border-color: {{ section.settings.flowww_card_border_color }};
+    --flowww-card-border-width: {{ section.settings.flowww_card_border_width }}px;
+  "
+>
+  {%- if section.settings.show_grid -%}
+    <div class="services-flowww__grid">
+      {%- for block in section.blocks -%}
+        <article class="services-flowww__item" {{ block.shopify_attributes }}>
+          <h3 class="services-flowww__title">
+            {{ block.settings.title }}
+          </h3>
+
+          {%- if block.settings.description != blank -%}
+            <p class="services-flowww__description">
+              {{ block.settings.description }}
+            </p>
+          {%- endif -%}
+
+          <div class="services-flowww__meta">
+            {%- if block.settings.price != blank -%}
+              <span class="services-flowww__price">
+                {{ block.settings.price }}
+              </span>
+            {%- endif -%}
+
+            {%- if block.settings.duration != blank -%}
+              <span class="services-flowww__duration">
+                {{ block.settings.duration }} min
+              </span>
+            {%- endif -%}
+          </div>
+
+          <div class="services-flowww__actions" style="text-align: {{ section.settings.button_alignment }};">
+            <button
+              type="button"
+              class="services-flowww__btn js-flowww-open"
+              data-service-name="{{ block.settings.title | escape }}"
+              data-duration="{{ block.settings.duration | escape }}"
+              data-doc1-name="{{ block.settings.doctor_1_name | escape }}"
+              data-doc1-id="{{ block.settings.doctor_1_flowww_id | escape }}"
+              data-doc2-name="{{ block.settings.doctor_2_name | escape }}"
+              data-doc2-id="{{ block.settings.doctor_2_flowww_id | escape }}"
+              data-doc3-name="{{ block.settings.doctor_3_name | escape }}"
+              data-doc3-id="{{ block.settings.doctor_3_flowww_id | escape }}"
+              data-doc4-name="{{ block.settings.doctor_4_name | escape }}"
+              data-doc4-id="{{ block.settings.doctor_4_flowww_id | escape }}"
+              data-doc5-name="{{ block.settings.doctor_5_name | escape }}"
+              data-doc5-id="{{ block.settings.doctor_5_flowww_id | escape }}"
+              data-doc6-name="{{ block.settings.doctor_6_name | escape }}"
+              data-doc6-id="{{ block.settings.doctor_6_flowww_id | escape }}"
+            >
+              {{ block.settings.button_label }}
+            </button>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="services-flowww__hidden-data" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="services-flowww__btn js-flowww-open"
+          data-service-name="{{ block.settings.title | escape }}"
+          data-duration="{{ block.settings.duration | escape }}"
+          data-doc1-name="{{ block.settings.doctor_1_name | escape }}"
+          data-doc1-id="{{ block.settings.doctor_1_flowww_id | escape }}"
+          data-doc2-name="{{ block.settings.doctor_2_name | escape }}"
+          data-doc2-id="{{ block.settings.doctor_2_flowww_id | escape }}"
+          data-doc3-name="{{ block.settings.doctor_3_name | escape }}"
+          data-doc3-id="{{ block.settings.doctor_3_flowww_id | escape }}"
+          data-doc4-name="{{ block.settings.doctor_4_name | escape }}"
+          data-doc4-id="{{ block.settings.doctor_4_flowww_id | escape }}"
+          data-doc5-name="{{ block.settings.doctor_5_name | escape }}"
+          data-doc5-id="{{ block.settings.doctor_5_flowww_id | escape }}"
+          data-doc6-name="{{ block.settings.doctor_6_name | escape }}"
+          data-doc6-id="{{ block.settings.doctor_6_flowww_id | escape }}"
+        >
+          {{ block.settings.button_label }}
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.enable_floating_button -%}
+    <button
+      type="button"
+      class="services-flowww__fab js-flowww-fab"
+      aria-haspopup="dialog"
+      aria-controls="flowww-modal-{{ section.id }}"
+      aria-label="{{ section.settings.floating_button_label | escape }}"
+      data-fab-draggable="{{ section.settings.fab_enable_drag }}"
+    >
+      {{ section.settings.floating_button_label }}
+    </button>
+  {%- endif -%}
+
+  <div
+    id="flowww-modal-{{ section.id }}"
+    class="flowww-modal"
+    aria-hidden="true"
+    data-flowww-modal
+  >
+    <div class="flowww-modal__overlay js-flowww-close" aria-hidden="true"></div>
+
+    <div class="flowww-modal__dialog" role="dialog" aria-modal="true" aria-label="Agenda tu cita">
+      <button type="button" class="flowww-modal__close js-flowww-close" aria-label="Cerrar">×</button>
+
+      <div
+        id="flowww-widget-{{ section.id }}"
+        class="flowww-widget"
+        data-flowww-widget
+        data-worker-url="{{ section.settings.worker_url | escape }}"
+      >
+        <!-- Aquí se inyecta el formulario dinámico -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .services-flowww__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  .services-flowww__item {
+    border: var(--flowww-card-border-width, 1px) solid var(--flowww-card-border-color, rgba(0,0,0,.06));
+    border-radius: 12px;
+    padding: 1.5rem;
+    background: #fff;
+  }
+
+  .services-flowww__title {
+    margin: 0 0 .5rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .services-flowww__description {
+    margin: 0 0 .75rem 0;
+    font-size: .95rem;
+  }
+
+  .services-flowww__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1rem;
+    font-size: .85rem;
+    opacity: .8;
+  }
+
+  .services-flowww__actions { margin-top: 1rem; }
+
+  .services-flowww__btn {
+    display: inline-block;
+    padding: .65rem 1.4rem;
+    border-radius: 999px;
+    border: var(--flowww-btn-border-width, 0px) solid var(--flowww-btn-border-color, transparent);
+    cursor: pointer;
+    font-size: .95rem;
+    font-weight: 500;
+    background: var(--flowww-btn-bg, #111);
+    color: var(--flowww-btn-color, #fff);
+  }
+
+  .services-flowww__hidden-data {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .services-flowww__fab {
+    position: fixed;
+    z-index: 9998;
+
+    {% if section.settings.fab_vertical == 'top' %}
+      top: {{ section.settings.fab_top }}px;
+      bottom: auto;
+    {% else %}
+      bottom: {{ section.settings.fab_bottom }}px;
+      top: auto;
+    {% endif %}
+
+    {% if section.settings.fab_side == 'left' %}
+      left: {{ section.settings.fab_side_offset }}px;
+      right: auto;
+    {% else %}
+      right: {{ section.settings.fab_side_offset }}px;
+      left: auto;
+    {% endif %}
+
+    border: var(--flowww-btn-border-width, 0px) solid var(--flowww-btn-border-color, transparent);
+    cursor: pointer;
+    border-radius: 999px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--flowww-btn-bg, #111);
+    color: var(--flowww-btn-color, #fff);
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    line-height: 1;
+
+    touch-action: none;
+  }
+
+  .services-flowww__fab:focus {
+    outline: 2px solid rgba(17,17,17,.35);
+    outline-offset: 3px;
+  }
+
+  .services-flowww__fab.is-dragging { cursor: grabbing; }
+
+  .flowww-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 18px;
+  }
+  .flowww-modal.is-active { display: flex; }
+
+  .flowww-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.35);
+  }
+
+  .flowww-modal__dialog {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 18px 40px rgba(0,0,0,.18);
+  }
+
+  .flowww-modal__close {
+    position: absolute;
+    top: .35rem;
+    right: .55rem;
+    border: none;
+    background: transparent;
+    font-size: 1.6rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .flowww-widget__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 .35rem 0;
+  }
+
+  .flowww-widget__subtitle {
+    font-size: .9rem;
+    margin: 0 0 1rem 0;
+    opacity: .85;
+  }
+
+  .flowww-widget__field {
+    margin-bottom: .75rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+  }
+
+  .flowww-widget__field input,
+  .flowww-widget__field select {
+    padding: .55rem .65rem;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,.15);
+    font-size: .95rem;
+  }
+
+  .flowww-widget__slots {
+    margin: .65rem 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+
+  .flowww-slot-btn {
+    border-radius: 999px;
+    border: var(--flowww-card-border-width, 1px) solid var(--flowww-card-border-color, rgba(0,0,0,.18));
+    padding: .35rem .7rem;
+    font-size: .85rem;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .flowww-slot-btn.is-selected {
+    background: var(--flowww-btn-bg, #111);
+    color: var(--flowww-btn-color, #fff);
+    border-color: var(--flowww-btn-bg, #111);
+  }
+
+  .flowww-widget__submit {
+    width: 100%;
+    padding: .75rem 1.2rem;
+    border-radius: 999px;
+    border: var(--flowww-btn-border-width, 0px) solid var(--flowww-btn-border-color, transparent);
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--flowww-btn-bg, #111);
+    color: var(--flowww-btn-color, #fff);
+  }
+
+  .flowww-widget__submit:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .flowww-widget__message {
+    margin-top: .6rem;
+    font-size: .88rem;
+  }
+</style>
+
+<script>
+  (function() {
+    document.addEventListener('DOMContentLoaded', function() {
+      var root = document.getElementById('services-flowww-{{ section.id }}');
+      if (!root) return;
+
+      var modal = root.querySelector('[data-flowww-modal]');
+      var widget = root.querySelector('[data-flowww-widget]');
+      if (!modal || !widget) return;
+
+      var workerUrl = widget.dataset.workerUrl || '';
+      var serviceButtons = Array.prototype.slice.call(root.querySelectorAll('.js-flowww-open'));
+      var fabBtn = root.querySelector('.js-flowww-fab');
+
+      if (fabBtn && (!serviceButtons || !serviceButtons.length)) {
+        fabBtn.style.display = 'none';
+      }
+
+      var allServices = [];
+      var currentServiceName = null;
+      var currentDuration = 15;
+      var currentDoctors = [];
+      var currentDoctorId = null;
+      var selectedTime = null;
+
+      function buildServicesList() {
+        allServices = serviceButtons.map(function(btn, idx) {
+          var name = btn.getAttribute('data-service-name') || ('Servicio ' + (idx + 1));
+          var durationAttr = btn.getAttribute('data-duration');
+          var durationNum = parseInt(durationAttr, 10);
+          var duration = (!isNaN(durationNum) && durationNum > 0) ? durationNum : 15;
+
+          var doctors = [];
+          for (var i = 1; i <= 6; i++) {
+            var dName = btn.getAttribute('data-doc' + i + '-name');
+            var dId = btn.getAttribute('data-doc' + i + '-id');
+            if (dName && dId) doctors.push({ name: dName, id: dId });
+          }
+
+          return { index: idx, name: name, duration: duration, doctors: doctors };
+        });
+      }
+
+      function lockScroll(isLocked) {
+        document.documentElement.style.overflow = isLocked ? 'hidden' : '';
+      }
+
+      function todayISO() {
+        var d = new Date();
+        d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+        return d.toISOString().slice(0, 10);
+      }
+
+      function openModalFromService(serviceIndex) {
+        if (!workerUrl) { alert('Falta configurar la URL del Worker (Flowww).'); return; }
+
+        if (!allServices || !allServices.length) buildServicesList();
+        var s = allServices[serviceIndex] || allServices[0];
+        if (!s) return;
+
+        currentServiceName = s.name;
+        currentDuration = s.duration;
+        currentDoctors = s.doctors || [];
+
+        if (!currentDoctors.length) { alert('No hay doctoras configuradas para este servicio.'); return; }
+
+        currentDoctorId = currentDoctors[0].id;
+        selectedTime = null;
+
+        renderInitialForm(s.index);
+
+        modal.classList.add('is-active');
+        modal.setAttribute('aria-hidden', 'false');
+        lockScroll(true);
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-active');
+        modal.setAttribute('aria-hidden', 'true');
+        lockScroll(false);
+
+        currentServiceName = null;
+        currentDuration = 15;
+        currentDoctors = [];
+        currentDoctorId = null;
+        selectedTime = null;
+      }
+
+      function renderInitialForm(activeServiceIndex) {
+        buildServicesList();
+
+        var serviceSelectHtml = '';
+        if (allServices.length > 1) {
+          var serviceOptions = allServices.map(function(s) {
+            var selected = (s.index === activeServiceIndex) ? ' selected' : '';
+            return '<option value="' + s.index + '"' + selected + '>' + s.name + '</option>';
+          }).join('');
+
+          serviceSelectHtml =
+            '  <div class="flowww-widget__field">' +
+            '    <label>Servicio</label>' +
+            '    <select id="flowww-service">' + serviceOptions + '</select>' +
+            '  </div>';
+        }
+
+        var doctorOptions = (currentDoctors || []).map(function(d) {
+          return '<option value="' + d.id + '">' + d.name + '</option>';
+        }).join('');
+
+        widget.innerHTML = ''
+          + '<div class="flowww-widget__content">'
+          + '  <div class="flowww-widget__title">Agenda tu cita</div>'
+          + '  <div class="flowww-widget__subtitle">' + (currentServiceName ? ('Servicio: ' + currentServiceName) : '') + '</div>'
+          + serviceSelectHtml
+          + '  <div class="flowww-widget__field">'
+          + '    <label>Médica que te atenderá</label>'
+          + '    <select id="flowww-doctor">' + doctorOptions + '</select>'
+          + '  </div>'
+          + '  <div class="flowww-widget__field">'
+          + '    <label>Fecha</label>'
+          + '    <input type="date" id="flowww-date" min="' + todayISO() + '" />'
+          + '  </div>'
+          + '  <div class="flowww-widget__field">'
+          + '    <label>Horario disponible</label>'
+          + '    <div id="flowww-slots" class="flowww-widget__slots">Selecciona una fecha para ver horarios.</div>'
+          + '  </div>'
+          + '  <div class="flowww-widget__field">'
+          + '    <label>Nombre completo</label>'
+          + '    <input type="text" id="flowww-name" placeholder="Tu nombre" />'
+          + '  </div>'
+          + '  <div class="flowww-widget__field">'
+          + '    <label>Teléfono</label>'
+          + '    <input type="tel" id="flowww-phone" placeholder="Tu teléfono" />'
+          + '  </div>'
+          + '  <button id="flowww-submit" class="flowww-widget__submit" disabled>Confirmar cita</button>'
+          + '  <div id="flowww-message" class="flowww-widget__message"></div>'
+          + '</div>';
+
+        var serviceSelect = widget.querySelector('#flowww-service');
+        var doctorSelect = widget.querySelector('#flowww-doctor');
+        var dateInput = widget.querySelector('#flowww-date');
+        var slotsDiv = widget.querySelector('#flowww-slots');
+        var submitBtn = widget.querySelector('#flowww-submit');
+
+        if (serviceSelect) {
+          serviceSelect.addEventListener('change', function() {
+            var idx = parseInt(this.value, 10);
+            var s = allServices.find(function(x) { return x.index === idx; }) || allServices[0];
+            if (!s) return;
+
+            currentServiceName = s.name;
+            currentDuration = s.duration;
+            currentDoctors = s.doctors || [];
+            currentDoctorId = (currentDoctors[0] && currentDoctors[0].id) ? currentDoctors[0].id : null;
+            selectedTime = null;
+
+            renderInitialForm(s.index);
+          });
+        }
+
+        if (doctorSelect) {
+          currentDoctorId = doctorSelect.value;
+          doctorSelect.addEventListener('change', function() {
+            currentDoctorId = this.value;
+            selectedTime = null;
+            submitBtn.disabled = true;
+            slotsDiv.textContent = 'Selecciona una fecha para ver horarios.';
+            if (dateInput.value) loadAvailability(currentDoctorId, dateInput.value, slotsDiv, submitBtn);
+          });
+        }
+
+        if (dateInput) {
+          dateInput.addEventListener('change', function() {
+            var date = this.value;
+            if (!date || !currentDoctorId || !workerUrl) return;
+            loadAvailability(currentDoctorId, date, slotsDiv, submitBtn);
+          });
+        }
+
+        if (submitBtn) submitBtn.addEventListener('click', submitBooking);
+      }
+
+      async function loadAvailability(doctorProductId, date, slotsDiv, submitBtn) {
+        slotsDiv.textContent = 'Cargando horarios...';
+        submitBtn.disabled = true;
+        selectedTime = null;
+
+        try {
+          var url = workerUrl
+            + '/api/flowww/availability?serviceId=' + encodeURIComponent(doctorProductId)
+            + '&date=' + encodeURIComponent(date)
+            + '&duration=' + encodeURIComponent(currentDuration);
+
+          var res = await fetch(url, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          var data = await res.json();
+          var slots = data.slots || [];
+
+          if (!slots.length) { slotsDiv.textContent = 'No hay horarios disponibles para esta fecha.'; return; }
+
+          slotsDiv.innerHTML = slots.map(function(s) {
+            return '<button type="button" class="flowww-slot-btn" data-time="' + s.time + '">' + s.time + '</button>';
+          }).join('');
+
+          var slotButtons = slotsDiv.querySelectorAll('.flowww-slot-btn');
+          slotButtons.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              slotButtons.forEach(function(b) { b.classList.remove('is-selected'); });
+              btn.classList.add('is-selected');
+              selectedTime = btn.getAttribute('data-time');
+              submitBtn.disabled = false;
+            });
+          });
+
+        } catch (error) {
+          console.error(error);
+          slotsDiv.textContent = 'Error al cargar disponibilidad. Intenta de nuevo.';
+        }
+      }
+
+      async function submitBooking() {
+        var dateInput = widget.querySelector('#flowww-date');
+        var nameInput = widget.querySelector('#flowww-name');
+        var phoneInput = widget.querySelector('#flowww-phone');
+        var msgEl = widget.querySelector('#flowww-message');
+        var submitBtn = widget.querySelector('#flowww-submit');
+
+        var date = dateInput ? dateInput.value : '';
+        var name = nameInput ? nameInput.value.trim() : '';
+        var phone = phoneInput ? phoneInput.value.trim() : '';
+
+        if (!date || !selectedTime || !name || !phone || !currentDoctorId || !workerUrl) {
+          msgEl.textContent = 'Completa todos los datos y selecciona horario.';
+          return;
+        }
+
+        var datetime = date + ' ' + selectedTime;
+
+        msgEl.textContent = 'Creando cita...';
+        submitBtn.disabled = true;
+
+        try {
+          var res = await fetch(workerUrl + '/api/flowww/book', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              serviceId: currentDoctorId,
+              datetime: datetime,
+              duration: currentDuration,
+              serviceName: currentServiceName,
+              name: name,
+              phone: phone
+            })
+          });
+
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          var data = await res.json();
+
+          if (data.Result && String(data.Result.ErrorNumber) === '0') {
+            msgEl.textContent = 'Cita creada exitosamente. ¡Gracias!';
+          } else {
+            var err = (data.Result && data.Result.ErrorDescription)
+              ? data.Result.ErrorDescription
+              : 'No fue posible crear la cita. Intenta nuevamente.';
+            msgEl.textContent = err;
+          }
+        } catch (error) {
+          console.error(error);
+          msgEl.textContent = 'Error al crear la cita. Intenta nuevamente.';
+        } finally {
+          submitBtn.disabled = false;
+        }
+      }
+
+      function initFabDrag(buttonEl) {
+        var storageKey = 'flowwwFabPos:{{ section.id }}';
+
+        try {
+          var saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+            buttonEl.style.left = saved.left + 'px';
+            buttonEl.style.top = saved.top + 'px';
+            buttonEl.style.right = 'auto';
+            buttonEl.style.bottom = 'auto';
+          }
+        } catch (e) {}
+
+        var dragging = false;
+        var startX = 0, startY = 0, startLeft = 0, startTop = 0;
+        var moved = false;
+
+        buttonEl.addEventListener('pointerdown', function(e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+          var rect = buttonEl.getBoundingClientRect();
+          dragging = true;
+          moved = false;
+
+          startX = e.clientX;
+          startY = e.clientY;
+          startLeft = rect.left;
+          startTop = rect.top;
+
+          buttonEl.classList.add('is-dragging');
+
+          buttonEl.style.left = startLeft + 'px';
+          buttonEl.style.top = startTop + 'px';
+          buttonEl.style.right = 'auto';
+          buttonEl.style.bottom = 'auto';
+
+          buttonEl.setPointerCapture(e.pointerId);
+        });
+
+        buttonEl.addEventListener('pointermove', function(e) {
+          if (!dragging) return;
+
+          var dx = e.clientX - startX;
+          var dy = e.clientY - startY;
+          if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+
+          var padding = 8;
+          var newLeft = startLeft + dx;
+          var newTop = startTop + dy;
+
+          var maxLeft = window.innerWidth - buttonEl.offsetWidth - padding;
+          var maxTop = window.innerHeight - buttonEl.offsetHeight - padding;
+
+          newLeft = Math.min(Math.max(newLeft, padding), maxLeft);
+          newTop = Math.min(Math.max(newTop, padding), maxTop);
+
+          buttonEl.style.left = newLeft + 'px';
+          buttonEl.style.top = newTop + 'px';
+        });
+
+        function endDrag() {
+          if (!dragging) return;
+          dragging = false;
+          buttonEl.classList.remove('is-dragging');
+
+          var left = parseFloat(buttonEl.style.left);
+          var top = parseFloat(buttonEl.style.top);
+
+          if (!isNaN(left) && !isNaN(top)) {
+            try { localStorage.setItem(storageKey, JSON.stringify({ left: left, top: top })); } catch (e) {}
+          }
+
+          if (moved) {
+            buttonEl.dataset.justDragged = '1';
+            setTimeout(function() { delete buttonEl.dataset.justDragged; }, 200);
+          }
+        }
+
+        buttonEl.addEventListener('pointerup', endDrag);
+        buttonEl.addEventListener('pointercancel', endDrag);
+      }
+
+      if (fabBtn && fabBtn.dataset.fabDraggable === 'true') {
+        initFabDrag(fabBtn);
+      }
+
+      root.addEventListener('click', function(event) {
+        var openBtn = event.target.closest('.js-flowww-open');
+        var closeBtn = event.target.closest('.js-flowww-close');
+        var fab = event.target.closest('.js-flowww-fab');
+
+        if (openBtn) {
+          buildServicesList();
+          var idx = serviceButtons.indexOf(openBtn);
+          openModalFromService(idx >= 0 ? idx : 0);
+          return;
+        }
+
+        if (fab) {
+          if (fab.dataset.justDragged === '1') return;
+          buildServicesList();
+          openModalFromService(0);
+          return;
+        }
+
+        if (closeBtn) { closeModal(); return; }
+      });
+
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-active')) closeModal();
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Servicios Flowww",
+  "settings": [
+    {
+      "type": "text",
+      "id": "worker_url",
+      "label": "URL base del Worker (Cloudflare)",
+      "default": "https://tu-worker.cloudflare.workers.dev",
+      "info": "Sin slash final. Ejemplo: https://mi-worker.mi-dominio.workers.dev"
+    },
+    {
+      "type": "header",
+      "content": "Visual"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_grid",
+      "label": "Mostrar listado de servicios (grid)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Alineación del botón (en tarjetas)",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centrado" },
+        { "value": "right", "label": "Derecha" }
+      ]
+    },
+
+    {
+      "type": "header",
+      "content": "Colores y bordes"
+    },
+    {
+      "type": "color",
+      "id": "flowww_btn_bg",
+      "label": "Color de fondo del botón",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "flowww_btn_color",
+      "label": "Color del texto del botón",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "flowww_btn_border_color",
+      "label": "Color del borde del botón",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "flowww_btn_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Grosor del borde del botón",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "flowww_card_border_color",
+      "label": "Color del borde de las tarjetas",
+      "default": "rgba(0,0,0,0.06)"
+    },
+    {
+      "type": "range",
+      "id": "flowww_card_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Grosor del borde de las tarjetas",
+      "default": 1
+    },
+
+    {
+      "type": "header",
+      "content": "Botón flotante"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_floating_button",
+      "label": "Activar botón flotante",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "floating_button_label",
+      "label": "Texto del botón flotante",
+      "default": "Agendar cita"
+    },
+    {
+      "type": "select",
+      "id": "fab_side",
+      "label": "Lado del botón flotante",
+      "default": "right",
+      "options": [
+        { "value": "right", "label": "Derecha" },
+        { "value": "left", "label": "Izquierda" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "fab_vertical",
+      "label": "Posición vertical del botón flotante",
+      "default": "bottom",
+      "options": [
+        { "value": "bottom", "label": "Abajo" },
+        { "value": "top", "label": "Arriba" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "fab_bottom",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Separación inferior (bottom)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "fab_top",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Separación superior (top)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "fab_side_offset",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Separación lateral",
+      "default": 18
+    },
+    {
+      "type": "checkbox",
+      "id": "fab_enable_drag",
+      "label": "Permitir mover el botón (arrastrar)",
+      "default": false
+    },
+
+    {
+      "type": "header",
+      "content": "Espaciado sección"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Espacio superior",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Espacio inferior",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Servicio",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Nombre del servicio" },
+        { "type": "textarea", "id": "description", "label": "Descripción" },
+        { "type": "text", "id": "price", "label": "Precio (opcional)" },
+        { "type": "text", "id": "duration", "label": "Duración en minutos (ej. 15 o 30)" },
+
+        { "type": "header", "content": "Doctora 1" },
+        { "type": "text", "id": "doctor_1_name", "label": "Nombre doctora 1" },
+        { "type": "text", "id": "doctor_1_flowww_id", "label": "ID Flowww doctora 1", "info": "ID de producto en Flowww (servicio + doctora)." },
+
+        { "type": "header", "content": "Doctora 2 (opcional)" },
+        { "type": "text", "id": "doctor_2_name", "label": "Nombre doctora 2" },
+        { "type": "text", "id": "doctor_2_flowww_id", "label": "ID Flowww doctora 2" },
+
+        { "type": "header", "content": "Doctora 3 (opcional)" },
+        { "type": "text", "id": "doctor_3_name", "label": "Nombre doctora 3" },
+        { "type": "text", "id": "doctor_3_flowww_id", "label": "ID Flowww doctora 3" },
+
+        { "type": "header", "content": "Doctora 4 (opcional)" },
+        { "type": "text", "id": "doctor_4_name", "label": "Nombre doctora 4" },
+        { "type": "text", "id": "doctor_4_flowww_id", "label": "ID Flowww doctora 4" },
+
+        { "type": "header", "content": "Doctora 5 (opcional)" },
+        { "type": "text", "id": "doctor_5_name", "label": "Nombre doctora 5" },
+        { "type": "text", "id": "doctor_5_flowww_id", "label": "ID Flowww doctora 5" },
+
+        { "type": "header", "content": "Doctora 6 (opcional)" },
+        { "type": "text", "id": "doctor_6_name", "label": "Nombre doctora 6" },
+        { "type": "text", "id": "doctor_6_flowww_id", "label": "ID Flowww doctora 6" },
+
+        { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Agendar cita" }
+      ]
+    }
+  ],
+  "max_blocks": 100,
+  "presets": [
+    { "name": "Servicios Flowww" }
+  ]
+}
+{% endschema %}
+}
+
+
+
+
+
+

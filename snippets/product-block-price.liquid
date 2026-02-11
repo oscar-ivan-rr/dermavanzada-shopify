@@ -1,0 +1,44 @@
+{% comment %}
+    Renders product price within a section block
+
+    Accepts:
+    - block: {Object} The block object the snippet is being rendered in
+    - product: {Object} The product object
+    - product_form_id: {String} The product form ID
+    - section_id: {String} The section ID
+
+    Usage:
+    {%- render 'product-block-price', block: block, product: product, section_id: section.id -%}
+{% endcomment %}
+
+<div class="no-js-hidden featured-product__block-spacing" {{ block.shopify_attributes }}>
+  <div class="featured-product__price flex flex--column space--gap--xsmall" id="product-price-display-{{ section_id }}" role="status">
+    {%- assign price_font_size_class = 'copy--' | append: block.settings.price_size -%}
+    {%- render 'price',
+      class: price_font_size_class,
+      product: product,
+      product_form_id: product_form_id,
+      section_id: section_id,
+      use_variant: true
+    -%}
+    {%- if block.settings.show_installment_terms and product != blank -%}
+      <div class="featured-product__price-installments">
+        {%- assign product_form_installment_id = 'product-form-installment-' | append: section_id -%}
+        {%- form 'product', product, id: product_form_installment_id, class: 'copy--small' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {{ form | payment_terms }}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+    {%- if shop.taxes_included or shop.shipping_policy.body != blank -%}
+      <div class="featured-product__taxes-shipping copy--xsmall copy--italic">
+        {%- if shop.taxes_included -%}
+          <span class="featured-product__taxes-note">{{ 'products.product.include_taxes' | t }}</span>
+        {%- endif -%}
+        {%- if shop.shipping_policy.body != blank -%}
+          <span class="featured-product__shipping-policy">{{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

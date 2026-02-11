@@ -1,0 +1,31 @@
+{% comment %}
+    Renders product pickup
+
+    Accepts:
+    - product: {Object} The product object
+    - product_available: {Boolean} Whether the product is available
+
+    Usage:
+    {%- render 'product-pickup', product: product, product_available: product_available -%}
+{% endcomment %}
+
+{%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+<pickup-availability class="display--block no-js-hidden space--mt--medium display--block"
+  {% if product_available and pick_up_availabilities.size > 0 %} available{% endif %}
+  data-root-url="{{ routes.root_url }}"
+  data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+  data-has-only-default-variant="{{ product.has_only_default_variant }}"
+>
+  <template>
+    <pickup-availability-preview class="pickup-availability-preview">
+      <p class="flex flex--align-center">
+        {{ 'products.product.pickup_availability.unavailable' | t }}
+      </p>
+      <button class="button--reset">
+        {{ 'products.product.pickup_availability.refresh' | t }}
+      </button>
+    </pickup-availability-preview>
+  </template>
+</pickup-availability>
+
+<script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,395 @@
+{{ 'styles-component-map.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign locations = ''
+  assign location_names = ''
+  assign has_location = false
+  for block in section.blocks
+    if block.type == 'location'
+      assign locations =  locations | append: block.settings.address | append: "|"
+      assign location_names = location_names | append: block.settings.location_name | append: "|"
+      assign has_location = true
+    endif
+  endfor
+-%}
+
+<div class="container--page" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  {%- unless section.settings.show_text_box -%}
+    <div class="container--copy-max-width align--block-center space--mb--large">
+      {%- if section.settings.heading or section.settings.text -%}
+        <header class="space--mb--medium space--viewport-sides">
+          {%- if section.settings.heading -%}
+            <h2 class="type--heading title--{{ section.settings.heading_size }} align--text-center">
+              {{ section.settings.heading | escape }}
+            </h2>
+          {%- endif -%}
+          {%- unless section.settings.text == blank -%}
+            <div class="container--copy-max-width rte copy--{{ section.settings.text_size }} space--mt--small align--text-center align--block-center">
+              {{ section.settings.text }}
+            </div>
+          {%- endunless -%}
+        </header>
+      {%- endif -%}
+    </div>
+  {%- endunless -%}
+  <div class="map {% if section.settings.show_text_box %}map--with-text-box{% endif %}">
+    {% if section.settings.show_text_box %}
+      <div class="map__info">
+        <div class="map__info-box color--bg-{{ section.settings.color_scheme }} space--ph--large space--pv--large {% if section.settings.color_scheme == 'default' %}space--p-clear--small-down{% endif %} {% if section.settings.content_box_shape == 'half-arch' %}element--border-top-right-arch{% endif %} align--text-{{ section.settings.text_alignment }}">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="type--heading title--{{ section.settings.heading_size }} space--mb--small">
+              {{ section.settings.heading | escape }}
+            </h2>
+          {%- endif -%}
+          {%- unless section.settings.text == blank -%}
+            <div class="rte copy--{{ section.settings.text_size }}">
+              {{ section.settings.text }}
+            </div>
+          {%- endunless -%}
+        </div>
+      </div>
+    {% endif %}
+    <google-map class="map__media" data-locations="{{ locations }}" data-location-names="{{ location_names }}" data-api-key="{{- settings.google_maps_api_key -}}" data-style-name="{{ section.settings.google_maps_style }}" data-show-controls="{{ section.settings.show_map_controls }}" data-show-directions="{{ section.settings.show_directions }}" data-section-id="{{ section.id }}" {% if section.settings.marker_image %}data-custom-marker="{{ section.settings.marker_image | image_url: height: section.settings.marker_height }}"{% endif %}>
+      {%- if has_location and settings.google_maps_api_key != blank -%}
+        <div
+          id="Map-{{ section.id }}"
+          class="map__google-map"
+        >
+        </div>
+      {%- elsif section.settings.image %}
+        {{ section.settings.image | image_url: width: 3000 | image_tag:
+          loading: 'lazy',
+          sizes: '90vw',
+          widths: '375, 550, 720, 990, 1200, 1500, 2000, 2400, 3000',
+          class: 'map__image'
+        }}
+      {%- else %}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg map_image' }}
+      {%- endif -%}
+    </google-map>
+    {%- if section.settings.show_location_details and section.blocks.size > 0 -%}
+      {%- liquid
+        if section.blocks.size > 4
+          assign column_count = 4
+        else
+          assign column_count = section.blocks.size
+        endif
+      -%}
+      <ul class="map__details {% if section.settings.show_text_box %}map__details--with-text-box{% endif %} grid--{{ column_count }}-columns list--unstyled grid--2-columns--large-down grid--1-column--xsmall-down space--gap--large">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.location_name != blank or block.settings.location_details != blank-%}
+            <li class="map__details-item align--text-{{ section.settings.text_alignment }}">
+              {%- if block.settings.location_name -%}
+                <h3 class="type--heading title--{{ section.settings.location_name_size }}">
+                  {{ block.settings.location_name }}
+                </h3>
+              {%- endif -%}
+              {%- if block.settings.location_details -%}
+                <div class="map__details-rte rte space--mt--xsmall">
+                  {{ block.settings.location_details }}
+                </div>
+              {%- endif -%}
+              {%- if section.settings.show_directions -%}
+                <a href="https://www.google.com/maps/dir/?api=1&destination={{ block.settings.address }}" target="_blank" rel="nofollow" class="display--block space--mt--small link--with-arrow line-height--heading motion-reduce">
+                  {{ 'map.get_directions' | t }}
+                  {%- render 'icons', icon: 'arrow', size: '1em', class: 'link__arrow' -%}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+<script src="{{ 'map.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:map.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "large",
+          "label": "t:heading.settings.heading_size.option_large"
+        },
+        {
+          "value": "medium",
+          "label": "t:heading.settings.heading_size.option_medium"
+        },
+        {
+          "value": "small",
+          "label": "t:heading.settings.heading_size.option_small"
+        }
+      ],
+      "default": "medium",
+      "label": "t:heading.settings.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:text.label"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "large",
+          "label": "t:text.settings.text_size.option_large"
+        },
+        {
+          "value": "medium",
+          "label": "t:text.settings.text_size.option_medium"
+        },
+        {
+          "value": "small",
+          "label": "t:text.settings.text_size.option_small"
+        },
+        {
+          "value": "xsmall",
+          "label": "t:text.settings.text_size.option_xsmall"
+        }
+      ],
+      "default": "medium",
+      "label": "t:text.settings.text_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text_box",
+      "default": true,
+      "label": "t:map.settings.show_text_box.label"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:color_scheme.option_default"
+        },
+        {
+          "value": "inverse",
+          "label": "t:color_scheme.option_inverse"
+        },
+        {
+          "value": "primary",
+          "label": "t:color_scheme.option_accent_1"
+        },
+        {
+          "value": "secondary",
+          "label": "t:color_scheme.option_accent_2"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:color_scheme.option_accent_3"
+        },
+        {
+          "value": "quaternary",
+          "label": "t:color_scheme.option_accent_4"
+        },
+        {
+          "value": "quinary",
+          "label": "t:color_scheme.option_accent_5"
+        },
+        {
+          "value": "senary",
+          "label": "t:color_scheme.option_accent_6"
+        }
+      ],
+      "default": "inverse",
+      "label": "t:color_scheme.label_text_box"
+    },
+    {
+      "type": "select",
+      "id": "content_box_shape",
+      "options": [
+        {
+          "value": "rectangle",
+          "label": "t:content_box_shape.option_rectangle"
+        },
+        {
+          "value": "half-arch",
+          "label": "t:content_box_shape.option_half_arch"
+        }
+      ],
+      "default": "half-arch",
+      "label": "t:content_box_shape.label"
+    },
+    {
+      "type": "header",
+      "content": "t:map.header"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:map.paragraph"
+    },
+    {
+      "type": "select",
+      "id": "google_maps_style",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:map.settings.map_style.option_standard"
+        },
+        {
+          "value": "dark",
+          "label": "t:map.settings.map_style.option_dark"
+        },
+        {
+          "value": "grayscale",
+          "label": "t:map.settings.map_style.option_grayscale"
+        },
+        {
+          "value": "retro",
+          "label": "t:map.settings.map_style.option_retro"
+        },
+        {
+          "value": "night",
+          "label": "t:map.settings.map_style.option_night"
+        },
+        {
+          "value": "aubergine",
+          "label": "t:map.settings.map_style.option_aubergine"
+        }
+      ],
+      "default": "standard",
+      "label": "t:map.settings.map_style.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map_controls",
+      "default": true,
+      "label": "t:map.settings.show_map_controls.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "marker_image",
+      "label": "t:map.settings.marker_image.label",
+      "info": "t:map.settings.marker_image.info"
+    },
+    {
+      "type": "range",
+      "id": "marker_height",
+      "min": 44,
+      "max": 100,
+      "step": 1,
+      "default": 44,
+      "unit": "px",
+      "label": "t:map.settings.marker_height.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_location_details",
+      "default": true,
+      "label": "t:map.settings.show_location_details.label"
+    },
+    {
+      "type": "select",
+      "id": "location_name_size",
+      "options": [
+        {
+          "value": "medium",
+          "label": "t:heading.settings.heading_size.option_medium"
+        },
+        {
+          "value": "small",
+          "label": "t:heading.settings.heading_size.option_small"
+        },
+        {
+          "value": "xsmall",
+          "label": "t:heading.settings.heading_size.option_xsmall"
+        }
+      ],
+      "default": "small",
+      "label": "t:map.settings.location_name_size.label"
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment",
+      "label": "t:text.settings.text_alignment.label",
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_directions",
+      "default": true,
+      "label": "t:map.settings.show_directions.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:map.settings.image.label",
+      "info": "t:map.settings.image.info"
+    },
+    {
+      "type": "header",
+      "content": "t:spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "t:spacing.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "t:spacing.settings.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "location",
+      "name": "Location",
+      "settings": [
+        {
+          "id": "address",
+          "type": "text",
+          "label": "t:map.settings.map_address.label",
+          "info": "t:map.settings.map_address.info"
+        },
+        {
+          "id": "location_name",
+          "type": "text",
+          "label": "t:map.settings.location_name.label"
+        },
+        {
+          "id": "location_details",
+          "type": "richtext",
+          "label": "t:map.settings.location_details.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:map.name",
+      "blocks": [
+        {
+          "type": "location"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

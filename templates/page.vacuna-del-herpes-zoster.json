@@ -1,0 +1,221 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "sp_video_standalone_KLaQpL": {
+      "type": "sp-video-standalone",
+      "disabled": true,
+      "name": "🚀 Video Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "video": "shopify://files/videos/Herpes Zóster.mov",
+        "video_inline": true,
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_controls": true,
+        "video_muted": false,
+        "big_play_pause_button": true,
+        "media_radius": 0,
+        "media_shadow": false,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Bica Ox",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<h2><strong>Vacuna contra el Herpes Zóster<br/>Protege tu salud, evita el dolor</strong></h2><p>El <strong>herpes zóster</strong>, también conocido como culebrilla, es una infección dolorosa causada por la reactivación del virus de la varicela. Puede presentarse en cualquier momento de la vida, especialmente a partir de los 50 años o en personas con el sistema inmunológico debilitado. Sus síntomas incluyen dolor intenso, ardor, erupciones y posibles complicaciones neurológicas, como la neuralgia post herpética.</p><p>La vacuna contra el <strong>herpes zóster </strong>es una forma segura y efectiva de protegerte, reduciendo significativamente el riesgo de desarrollar la enfermedad y sus complicaciones, completando el esquema de vacunación de 2 dosis, obtenemos una inmunidad hasta por 20 años. </p><h2><strong>¿Quiénes deben aplicársela?</strong></h2><p>Personas mayores de 50 años</p><p>Personas con antecedentes de varicela</p><p>Pacientes inmunocomprometidos (previa valoración médica)</p><p>Aquellos que buscan prevenir un episodio doloroso y prolongado de herpes zóster</p><p>En <strong>Clínica DermAvanzada</strong>, contamos con personal capacitado y el respaldo médico para aplicar esta vacuna de manera segura y profesional. ¡No esperes a que el dolor te sorprenda! Protege tu salud y <strong>agenda hoy mismo tu cita para la aplicación de la vacuna</strong> contra el <strong>herpes zóster</strong>.</p><p><strong>Requiere anestesia:</strong> No <br/><strong>Duración del procedimiento: </strong>15 minutos <br/><strong>Con qué frecuencia se recomienda realizar: </strong>1 aplicación inicial con refuerzo a los 2 meses</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_with_text_TRbWEY": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_aTfDEd": {
+          "type": "heading",
+          "settings": {
+            "heading": "Vacuna contra el Herpes Zóster",
+            "heading_size": "large"
+          }
+        },
+        "text_RyA7f7": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<h4><strong>Protege tu salud, evita el dolor</strong></h4><p>El<strong> herpes zóster,</strong> o culebrilla, es una reactivación del virus de la varicela que causa dolor intenso y erupciones, especialmente en mayores de 50 años o personas con sistema inmunológico debilitado. <strong>La vacuna contra el herpes zóster es segura y efectiva,</strong> ofreciendo protección hasta por 20 años con dos dosis.</p><p><strong>Requiere anestesia:</strong> No <br/><strong>Duración del procedimiento: </strong>15 minutos <br/><strong>Con qué frecuencia se recomienda realizar: </strong>1 aplicación inicial con refuerzo a los 2 meses</p>",
+            "text": "<h4>Vacuna contra el Herpes ZósterProtege tu salud, evita el dolor</h4><p>El <strong>herpes zóster</strong>, también conocido como culebrilla, es una infección dolorosa causada por la reactivación del virus de la varicela. Puede presentarse en cualquier momento de la vida, especialmente a partir de los 50 años o en personas con el sistema inmunológico debilitado. Sus síntomas incluyen dolor intenso, ardor, erupciones y posibles complicaciones neurológicas, como la neuralgia post herpética.</p><p>La vacuna contra el <strong>herpes zóster </strong>es una forma segura y efectiva de protegerte, reduciendo significativamente el riesgo de desarrollar la enfermedad y sus complicaciones, completando el esquema de vacunación de 2 dosis, obtenemos una inmunidad hasta por 20 años. </p><h4><strong>¿Quiénes deben aplicársela?</strong></h4><p>Personas mayores de 50 años</p><p>Personas con antecedentes de varicela</p><p>Pacientes inmunocomprometidos (previa valoración médica)</p><p>Aquellos que buscan prevenir un episodio doloroso y prolongado de herpes zóster</p><p>En <strong>Clínica DermAvanzada</strong>, contamos con personal capacitado y el respaldo médico para aplicar esta vacuna de manera segura y profesional. ¡No esperes a que el dolor te sorprenda! Protege tu salud y <strong>agenda hoy mismo tu cita para la aplicación de la vacuna</strong> contra el <strong>herpes zóster</strong>.</p><p><strong>Requiere anestesia:</strong> No</p><p><br/><strong>Duración del procedimiento: </strong>15 minutos</p><p><br/><strong>Con qué frecuencia se recomienda realizar: </strong>1 aplicación inicial con refuerzo a los 2 meses</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_aTfDEd",
+        "text_RyA7f7"
+      ],
+      "name": "t:video_with_text.name",
+      "settings": {
+        "first_section": false,
+        "play_inline": true,
+        "autoplay": false,
+        "enable_video_looping": true,
+        "show_video_controls": true,
+        "mute_video": false,
+        "show_big_play_button": true,
+        "media_border_radius": 0,
+        "video_width": "half-width",
+        "layout": "media-first",
+        "video_overlap_bottom_edge": true,
+        "hosted_video": "shopify://files/videos/Herpes Zóster.mov",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "services_flowww_iAnEUb": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_BeVCL8": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "Vacuna Herpes Zoster",
+            "doctor_1_flowww_id": "2138",
+            "doctor_2_name": "",
+            "doctor_2_flowww_id": "",
+            "doctor_3_name": "",
+            "doctor_3_flowww_id": "",
+            "doctor_4_name": "",
+            "doctor_4_flowww_id": "",
+            "doctor_5_name": "",
+            "doctor_5_flowww_id": "",
+            "doctor_6_name": "",
+            "doctor_6_flowww_id": "",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_BeVCL8"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#111111",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "right",
+        "fab_vertical": "bottom",
+        "fab_bottom": 18,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp_video_standalone_KLaQpL",
+    "rich_text_rDdtqx",
+    "video_with_text_TRbWEY",
+    "services_flowww_iAnEUb"
+  ]
+}

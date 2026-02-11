@@ -1,0 +1,113 @@
+{% comment %}
+    Renders the timer for a countdown timer block
+
+    Accepts:
+    - block: {Object} Block object
+    - class: {String} Additional classes to add to the block
+    - hide_after_end: {Boolean} If the section should be hidden after the end date
+    - layout: {String} The layout of the countdown timer section
+    - message_after_end: {String} The message to display after the end date
+    - section_id: {String} The section ID
+
+    Usage:
+    {%- render 'timer-block', block: block, hide_after_end: true, layout: section.settings.layout, section_id: section.id -%}
+{% endcomment %}
+
+{{ 'styles-component-timer.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  if block.settings.end_time == blank
+    assign end_time = '23:59'
+  else
+    assign end_time = block.settings.end_time
+  endif
+
+  if block.settings.end_date == blank
+    assign end_date_and_time = ''
+  else
+    assign end_date_and_time = block.settings.end_date | append: ' ' | append: end_time
+  endif
+
+  if block.settings.numbers_to_display == 'days_hours_minutes'
+    assign show_hours = true
+    assign show_minutes = true
+    assign show_seconds = false
+    assign grid_column_count = 3
+  elsif block.settings.numbers_to_display == 'days_hours'
+    assign show_hours = true
+    assign show_minutes = false
+    assign show_seconds = false
+    assign grid_column_count = 2
+  elsif block.settings.numbers_to_display == 'days'
+    assign show_hours = false
+    assign show_minutes = false
+    assign show_seconds = false
+    assign grid_column_count = 1
+  else
+    assign show_hours = true
+    assign show_minutes = true
+    assign show_seconds = true
+    assign grid_column_count = 4
+  endif
+
+  if block.settings.message_after_end != blank
+    assign show_message_after_end = true
+  else
+    assign show_message_after_end = false
+  endif
+-%}
+<style>
+  {{ block.settings.type_numbers_font | font_face: font_display: 'swap' }}
+
+  .timer--{{ section.id }} {
+    --timer-number-size: {{ block.settings.type_numbers_size }}em;
+  }
+
+  .timer--{{ section_id }} .timer__numbers {
+    grid-template-columns: repeat({{ grid_column_count }}, minmax(0, 1fr));
+    {% if layout == 'timer-on-right' %}
+      justify-items: end;
+    {% elsif layout == 'timer-on-left' %}
+      justify-items: start;
+    {% endif %}
+  }
+
+  .timer--{{ section_id }} .timer__number {
+    font-family: {{ block.settings.type_numbers_font.family }};
+    font-size: var(--timer-number-size);
+    font-style: {{ block.settings.type_numbers_font.family.style }};
+    font-weight: {{ block.settings.type_numbers_font.family.weight }};
+  }
+</style>
+<countdown-timer class="{{ class }} timer--{{ section_id }} countdown-timer__block countdown-timer__block--timer content-box__alignment-block block--timer js-countdown-timer-wrapper" data-timezone="{{ 'now' | date: '%:z' }}" data-end-time="{{ end_date_and_time }}" data-hide-after-end="{{ block.settings.hide_after_end }}" data-show-message-after-end="{{ show_message_after_end }}" data-container-element="{{ container_element }}" data-section-id="{{ section_id }}" {{ block.shopify_attributes }}>
+  <div class="timer__numbers">
+    <div class="timer__item">
+      <div class="timer__number" data-days>00</div>
+      <span class="timer__label copy--{{ block.settings.text_size }}">{{ 'countdown_timer.days' | t }}</span>
+    </div>
+    {%- if show_hours -%}
+      <div class="timer__item">
+        <div class="timer__number" data-hours>00</div>
+        <span class="timer__label copy--{{ block.settings.text_size }}">{{ 'countdown_timer.hours' | t }}</span>
+      </div>
+    {%- endif -%}
+    {%- if show_minutes -%}
+      <div class="timer__item">
+        <div class="timer__number" data-minutes>00</div>
+        <span class="timer__label copy--{{ block.settings.text_size }}">{{ 'countdown_timer.minutes' | t }}</span>
+      </div>
+    {%- endif -%}
+    {%- if show_seconds -%}
+      <div class="timer__item">
+        <div class="timer__number" data-seconds>00</div>
+        <span class="timer__label copy--{{ block.settings.text_size }}">{{ 'countdown_timer.seconds' | t }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if show_message_after_end -%}
+    <div class="timer__message rte display--none" data-message-after-end>
+      {{ block.settings.message_after_end }}
+    </div>
+  {%- endif -%}
+</countdown-timer>
+<script src="{{ 'countdown-timer.js' | asset_url }}" defer="defer"></script>

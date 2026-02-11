@@ -1,0 +1,225 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "sp_image_standalone_8GN3YE": {
+      "type": "sp-image-standalone",
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/Dra_Gaby_1.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2048,
+        "mobile_image": "shopify://shop_images/Dra_Gaby_1.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2048,
+        "link": "",
+        "media_radius": 0,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "image_banner_8GcPJa": {
+      "type": "image-banner",
+      "disabled": true,
+      "name": "t:image_banner.name",
+      "settings": {
+        "first_section": false,
+        "image_desktop": "shopify://shop_images/Dra_Gaby.jpg",
+        "banner_height_desktop": 85,
+        "image_mobile": "shopify://shop_images/Dra_Gaby.jpg",
+        "banner_height_mobile": 20,
+        "show_content_box": true,
+        "text_animation": "none",
+        "text_box_position_desktop": "bottom-left",
+        "text_box_adjustment_desktop": 0,
+        "banner_box_width_desktop": 50,
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "content_box_shape": "half-arch",
+        "text_box_position_mobile": 140,
+        "transparent_bg_text_color": "#ffffff",
+        "transparent_bg_text_color_contrast": "#000000",
+        "overlay_on": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 10,
+        "edge_style": "none",
+        "background_color_scheme_top": "default",
+        "background_color_scheme_bottom": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_7FMWAE": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_iMNcXV": {
+          "type": "heading",
+          "settings": {
+            "heading": " Dra. Gaby",
+            "heading_size": "large"
+          }
+        },
+        "subheading_pUh8Ji": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Dermatóloga Certificada",
+            "subheading_size": "medium",
+            "subheading_bold": false
+          }
+        },
+        "subheading_gTAmYe": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Ced. Fed. Esp. 43712507 / D.G.P 1951813",
+            "subheading_size": "medium",
+            "subheading_bold": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_iMNcXV",
+        "subheading_pUh8Ji",
+        "subheading_gTAmYe"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_zFXmmp": {
+      "type": "rich-text",
+      "blocks": {
+        "text_xbQnEM": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Soy la Dra. Gaby Romero, médico dermatóloga con más de 30 años de experiencia, dedicada apasionadamente a la dermatología médica y estética. Me gradué en Medicina por la Universidad de Guadalajara y realicé mi especialidad en el Instituto Dermatológico “Dr. José Barba Rubio”, en Guadalajara, Jalisco.</p><p>Desde muy joven tuve el sueño de convertirme en médico, inspirado por el ejemplo de mis padres. Aunque en un inicio me sentí atraída por la ginecología, la vida me llevó a descubrir en la piel un campo apasionante y profundamente humano, que hoy representa mi mayor vocación.</p><p>Con orgullo, fui pionera en introducir la tecnología láser en el cuidado dermatológico en Guadalajara, marcando un antes y un después en la manera de tratar la piel con precisión, seguridad y eficacia. Al llegar a Aguascalientes, continué con ese compromiso de innovación, acercando la más alta tecnología a mis pacientes.</p><p>Soy miembro activo de diversas asociaciones nacionales e internacionales, como la<strong> Academia Europea de Dermatología</strong>, el <strong>Colegio Iberoamericano de Dermatología</strong>, el <strong>Colegio de Dermatólogos de Jalisco</strong> y el <strong>Colegio de Dermatólogos de Aguascalientes</strong>, entre otros. A lo largo de mi trayectoria he participado en innumerables congresos, simposios y talleres, tanto nacionales como internacionales, enfocándome en técnicas dermatológicas avanzadas, tratamientos estéticos seguros y el uso de tecnología de vanguardia.<br/><br/>Mi compromiso es firme: seguir preparándome constantemente para brindarte la mejor atención dermatológica, con conocimiento actualizado, equipamiento moderno y productos de calidad. Cuidar tu piel no solo es mi profesión, es mi pasión.</p>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "text_xbQnEM"
+      ],
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "fade-in",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "rich_text_eaNiLQ": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_hCaNRq": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Redes Sociales",
+            "subheading_size": "medium",
+            "subheading_bold": false
+          }
+        },
+        "text_Df87cz": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Facebook:</strong> <a href=\"https://www.facebook.com/DermAvanzada#\" title=\"https://www.facebook.com/DermAvanzada#\">Dra Gaby Romero</a></p><p><strong>Instagram:</strong> <a href=\"https://www.instagram.com/dra.gabyromero?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==\" title=\"https://www.instagram.com/dra.gabyromero?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==\">dragabyromero</a><br/><br/></p>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_hCaNRq",
+        "text_Df87cz"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp_image_standalone_8GN3YE",
+    "image_banner_8GcPJa",
+    "rich_text_7FMWAE",
+    "rich_text_zFXmmp",
+    "rich_text_eaNiLQ"
+  ]
+}

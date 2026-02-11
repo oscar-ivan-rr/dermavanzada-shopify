@@ -1,0 +1,72 @@
+.badge {
+  --badge-bg-color: var(--color-badge-default);
+
+  display: flex;
+  font-family: var(--font-accent-family);
+  font-size: var(--font-accent-base-size);
+  font-weight: var(--font-accent-weight);
+  letter-spacing: var(--font-accent-letter-spacing);
+  line-height: var(--font-accent-line-height);
+  text-transform: var(--font-accent-text-transform);
+}
+
+.badge--discount {
+  --badge-bg-color: var(--color-discount-bg);
+}
+
+.badge--sale {
+  --badge-bg-color: var(--color-sale-badge-bg);
+  color: var(--color-sale-badge-text);
+}
+
+.badge--sold-out {
+  --badge-bg-color: var(--color-sold-out-badge-bg);
+  color: var(--color-sold-out-badge-text);
+}
+
+.badge--coming-soon {
+  --badge-bg-color: var(--color-coming-soon-badge-bg);
+  color: var(--color-coming-soon-badge-text);
+}
+
+.badge--new {
+  --badge-bg-color: var(--color-new-badge-bg);
+  color: var(--color-new-badge-text);
+}
+
+.badge--floating span {
+  border-bottom-left-radius: var(--border-radius-pill);
+  border-top-left-radius: var(--border-radius-pill);
+}
+
+.badge span {
+  background-color: var(--badge-bg-color);
+  border-bottom-right-radius: var(--border-radius-pill);
+  border-top-right-radius: var(--border-radius-pill);
+  color: inherit;
+  display: block;
+  font-family: var(--font-accent-family);
+  font-size: inherit;
+  font-weight: var(--font-accent-weight);
+  height: 100%;
+  letter-spacing: var(--font-accent-letter-spacing);
+  line-height: var(--font-accent-line-height);
+  padding: 0.6em 1.2em 0.5em;
+  text-transform: var(--font-accent-text-transform);
+}
+
+.theme-style--sharp .badge span {
+  border-bottom-right-radius: 2px;
+  left: 1px;
+  padding: 0.6em 0.6em 0.5em 1.2em;
+  position: relative;
+}
+
+.theme-style--sharp .badge::after {
+  background-color: var(--badge-bg-color);
+  clip-path: polygon(0% 0%, 100% 0%, 0% 100%);
+  content: "";
+  display: block;
+  height: auto;
+  width: 17px;
+}

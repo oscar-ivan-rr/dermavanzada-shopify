@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_xPLHTF": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_RT8VhT": {
+          "type": "heading",
+          "settings": {
+            "heading": "Horarios de atención",
+            "heading_size": "large"
+          }
+        },
+        "text_a7LzGd": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Lunes a Viernes de 9 am a 8 pm <br/>Sábados de 9 am a 2 pm </p><p><br/>Ten en cuenta que los días festivos pueden cambiar. </p><p>Para información en tiempo real, por favor consulta <a href=\"https://maps.app.goo.gl/xCnB6GGapTgkDEY1A\" title=\"https://maps.app.goo.gl/xCnB6GGapTgkDEY1A\">Google Maps</a>.</p>",
+            "text_size": "medium"
+          }
+        },
+        "text_PFpLnd": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Ubicación</strong></p><p><a href=\"https://maps.app.goo.gl/xCnB6GGapTgkDEY1A\" title=\"https://maps.app.goo.gl/xCnB6GGapTgkDEY1A\">Torre de Consultorios MAC, Blvd. Luis Donaldo Colosio Murrieta 106-Consultorio 10, Lomas del Campestre II, 20119 Aguascalientes, Ags.</a></p>",
+            "text_size": "medium"
+          }
+        },
+        "text_qzjy93": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Números de contacto llamada:</p><p>449 392 0138 </p><p>449 996 0076<br/><br/></p>",
+            "text_size": "medium"
+          }
+        },
+        "text_EB4B48": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Número de WhatsApp: </p><p><a href=\"https://wa.me/524492735651\" title=\"https://wa.me/524492735651\">449 273 5651</a></p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_RT8VhT",
+        "text_a7LzGd",
+        "text_PFpLnd",
+        "text_qzjy93",
+        "text_EB4B48"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "image": "shopify://shop_images/Dra_experta.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 30,
+        "padding_bottom": 30
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_xPLHTF"
+  ]
+}

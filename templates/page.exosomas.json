@@ -1,0 +1,271 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "video_with_text_Nt8aLa": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_JEFFkE": {
+          "type": "heading",
+          "settings": {
+            "heading": "Exosomas",
+            "heading_size": "large"
+          }
+        },
+        "text_FYhWd9": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p><strong>Tecnología de vanguardia en regeneración capilar</strong></p><p>Tratamiento capilar de alta tecnología que <strong>regenera la piel cabelluda, fortalece los folículos y estimula el crecimiento de cabello más denso y saludable. </strong>Actúa sobre las principales causas de la alopecia y el envejecimiento capilar, ayudando a frenar la caída, <strong>mejorar la calidad del pelo y restaurar la salud del cuero cabelludo desde la raíz.</strong></p><p><strong>Requiere anestesia:</strong> No</p><p><strong>Duración del procedimiento: </strong>30 minutos </p><p><strong>Con qué frecuencia se recomienda realizar: </strong>3 a 4 sesiones con intervalos de 20 días entre cada una<br/><br/></p>",
+            "text": "<p><strong>Tecnología de vanguardia en regeneración capilar</strong></p><p>En DermAvanzada, contamos con uno de los tratamientos más avanzados en regeneración capilar: ReMedium Silk Exosome Hair Fill.  Máxima concentración de Exosomas ADSC del mundo, formulado con más de 8 mil millones de exosomas de células madre adiposas, Kopexil 1%, Leontopodium, Polipéptidos 1.5% entre otros , desarrollado con tecnología de última generación para restaurar la piel cabelluda y estimular un crecimiento capilar más saludable.</p><p>Este tratamiento combina exosomas premium que actúa profundamente sobre la piel cabelluda, antagonizando el efecto inhibidor de la Dehidroepiandrosterona, causante de la alopecia o calvicie masculina o femenina, disminución de canas, mayor anclaje post injerto, regulación del ciclo capilar, ofreciendo una solución completa frente a la caída del cabello y los signos de envejecimiento capilar.</p><p><strong>¿Qué son los exosomas y cómo actúan?</strong></p><p>Los exosomas son vesículas microscópicas (de unos 100 nanómetros) que permiten la comunicación entre células. Transportan lípidos, proteínas y ARN, activando funciones regenerativas y antiinflamatorias en las células receptoras. Aplicados en la piel cabelluda, mejoran la salud folicular y promueven un ambiente óptimo para el crecimiento del cabello.</p><p><strong>Causas comunes del envejecimiento capilar:</strong></p><ol><li>Disminución del colágeno en los folículos.</li><li>Pérdida de microvasculatura que reduce el suministro de oxígeno y nutrientes.</li><li>Desequilibrios hormonales (como el exceso de DHT).</li><li>Reducción de la capacidad de regeneración cutánea.</li><li>Pérdida de melanocitos, lo que favorece la aparición de canas.</li></ol><p><strong>Beneficios del tratamiento:</strong></p><ul><li>Hidratación profunda y restauración del equilibrio natural de la piel cabelluda.</li><li>Nutrición intensiva de los folículos pilosos.</li><li>Estimulación del crecimiento capilar con mayor densidad y calidad.</li><li>Acción antiinflamatoria que previene la caída capilar provocada por el estrés oxidativo.</li><li>Regeneración de la barrera cutánea y mejora de la salud general de la piel cabelluda.</li></ul><p>En <strong>Clínica DermAvanzada</strong>, apostamos por la ciencia y la innovación para ofrecerte soluciones efectivas y seguras en el tratamiento de la caída del cabello. <strong>Recupera la confianza en tu cabello con uno de los tratamientos más avanzados del mundo.</strong> <strong>Agenda tu cita para exosomas capilar</strong> y descubre cómo pueden transformar tu salud capilar desde la primera sesión.</p><p><strong>Requiere anestesia:</strong> Si <strong>Duración del procedimiento: </strong>30 minutos <strong>Con qué frecuencia se recomienda realizar: </strong>3 a 4 sesiones con intervalos de 20 días entre cada una<br/><br/></p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_JEFFkE",
+        "text_FYhWd9"
+      ],
+      "name": "t:video_with_text.name",
+      "settings": {
+        "first_section": false,
+        "play_inline": true,
+        "autoplay": false,
+        "enable_video_looping": true,
+        "show_video_controls": true,
+        "mute_video": false,
+        "show_big_play_button": true,
+        "media_border_radius": 0,
+        "video_width": "half-width",
+        "layout": "media-first",
+        "video_overlap_bottom_edge": true,
+        "hosted_video": "shopify://files/videos/Exosomas.mov",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "services_flowww_4UyNzL": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_DFfMMg": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "Exosomas",
+            "doctor_1_flowww_id": "1986",
+            "doctor_2_name": "",
+            "doctor_2_flowww_id": "",
+            "doctor_3_name": "",
+            "doctor_3_flowww_id": "",
+            "doctor_4_name": "",
+            "doctor_4_flowww_id": "",
+            "doctor_5_name": "",
+            "doctor_5_flowww_id": "",
+            "doctor_6_name": "",
+            "doctor_6_flowww_id": "",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_DFfMMg"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#ff6e27",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "left",
+        "fab_vertical": "bottom",
+        "fab_bottom": 60,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "sp_image_standalone_qBHHaY",
+    "video_with_text_Nt8aLa",
+    "services_flowww_4UyNzL"
+  ]
+}

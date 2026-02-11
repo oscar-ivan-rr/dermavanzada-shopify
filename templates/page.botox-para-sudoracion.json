@@ -1,0 +1,388 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p>Texto corto.</p>",
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_yNECFH": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:video.name",
+      "settings": {
+        "full_width": true,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "enable_video_looping": true,
+        "hosted_video": "shopify://files/videos/Meso Ox y Bica Ox.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "sp_video_standalone_hwdmyF": {
+      "type": "sp-video-standalone",
+      "disabled": true,
+      "name": "🚀 Video Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "video": "shopify://files/videos/Botox Sudoración.mov",
+        "video_inline": true,
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_controls": true,
+        "video_muted": false,
+        "big_play_pause_button": true,
+        "media_radius": 0,
+        "media_shadow": false,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Botox para Sudoración Excesiva",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Controla la hiperhidrosis de forma segura y efectiva</strong></p><p>¿Sufres de sudoración excesiva en axilas, manos o pies, incluso sin actividad física o calor? El tratamiento con <strong>Botox Sudoración</strong> es una solución clínica efectiva y no quirúrgica para controlar la hiperhidrosis, una condición que puede afectar tu comodidad, confianza y calidad de vida.</p><p>Actúa bloqueando temporalmente las señales nerviosas que estimulan las glándulas sudoríparas, reduciendo significativamente la producción de sudor en la zona tratada.</p><p><strong>¿Para quién es este tratamiento?</strong></p><p>Recomendado para hombres y mujeres que:</p><p>Presentan sudoración intensa que interfiere con su calidad de vida</p><p>Buscan una solución discreta y duradera sin necesidad de cirugía</p><p>Desean mayor seguridad y comodidad en su entorno social o laboral</p><p><strong>Beneficios de Botox para sudoración:</strong></p><p>Procedimiento ambulatorio y no invasivo</p><p>Resultados visibles en pocos días</p><p>Efecto prolongado (5 a 10 meses)</p><p>Mejora notable en la calidad de vida</p><p>En <strong>Clínica DermAvanzada</strong>, contamos con especialistas capacitados para aplicar este tratamiento de forma segura y efectiva. </p><p>No necesitas valoración previa así que <strong>agenda tu cita para botox hiperhidrosis con la Dra. Marìa Josè Zorrilla o la Dra. Ana Isabel Macìas</strong> y recupera la confianza de sentirte cómodo y seco todos los días.<br/><br/><strong>Requiere anestesia: </strong>Si <br/><strong>Duración del procedimiento:</strong> 30 minutos <br/><strong>Con qué frecuencia se recomienda realizar:</strong> Cada 8 a 12 meses </p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_with_text_3XejwL": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_EbpWb6": {
+          "type": "heading",
+          "settings": {
+            "heading": "Botox para Sudoración Excesiva",
+            "heading_size": "large"
+          }
+        },
+        "text_4eY46L": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p><strong>Controla la hiperhidrosis de forma segura y efectiva</strong></p><p>Tratamiento no quirúrgico y efectivo que <strong>reduce de forma significativa la sudoración excesiva</strong> en axilas, manos o pies <strong>al bloquear temporalmente las señales nerviosas de las glándulas sudoríparas. </strong>Ofrece resultados visibles en pocos días, con una <strong>duración aproximada de 8 a 12 meses </strong>y una mejora notable en la calidad de vida.</p><p><strong>Anestesia:</strong> Sí<br/> <strong>Duración:</strong> 30 minutos<br/> <strong>Frecuencia recomendada:</strong> Cada 8 a 12 meses</p>",
+            "text": "<p><strong>Controla la hiperhidrosis de forma segura y efectiva</strong></p><p>¿Sufres de sudoración excesiva en axilas, manos o pies, incluso sin actividad física o calor? El tratamiento con <strong>Botox Sudoración</strong> es una solución clínica efectiva y no quirúrgica para controlar la hiperhidrosis, una condición que puede afectar tu comodidad, confianza y calidad de vida.</p><p>Actúa bloqueando temporalmente las señales nerviosas que estimulan las glándulas sudoríparas, reduciendo significativamente la producción de sudor en la zona tratada.</p><p><strong>¿Para quién es este tratamiento?</strong></p><p>Recomendado para hombres y mujeres que:</p><p>Presentan sudoración intensa que interfiere con su calidad de vida</p><p>Buscan una solución discreta y duradera sin necesidad de cirugía</p><p>Desean mayor seguridad y comodidad en su entorno social o laboral</p><p><strong>Beneficios de Botox para sudoración:</strong></p><p>Procedimiento ambulatorio y no invasivo</p><p>Resultados visibles en pocos días</p><p>Efecto prolongado (5 a 10 meses)</p><p>Mejora notable en la calidad de vida</p><p>En <strong>Clínica DermAvanzada</strong>, contamos con especialistas capacitados para aplicar este tratamiento de forma segura y efectiva. </p><p>No necesitas valoración previa así que <strong>agenda tu cita para botox hiperhidrosis con la Dra. Marìa Josè Zorrilla o la Dra. Ana Isabel Macìas</strong> y recupera la confianza de sentirte cómodo y seco todos los días.<br/><br/><strong>Requiere anestesia: </strong>Si<br/><strong>Duración del procedimiento:</strong> 30 minutos<br/><strong>Con qué frecuencia se recomienda realizar:</strong> Cada 8 a 12 meses </p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_EbpWb6",
+        "text_4eY46L"
+      ],
+      "name": "t:video_with_text.name",
+      "settings": {
+        "first_section": false,
+        "play_inline": true,
+        "autoplay": false,
+        "enable_video_looping": true,
+        "show_video_controls": true,
+        "mute_video": false,
+        "show_big_play_button": true,
+        "media_border_radius": 0,
+        "video_width": "half-width",
+        "layout": "media-first",
+        "video_overlap_bottom_edge": true,
+        "hosted_video": "shopify://files/videos/Botox Sudoración.mov",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "services_flowww_KPBEyB": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_Urfa96": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "Botox Sudoración Dra. Ana Isabel Macías",
+            "doctor_1_flowww_id": "2587",
+            "doctor_2_name": "Botox Sudoración Dra. María José Zorrilla",
+            "doctor_2_flowww_id": "2536",
+            "doctor_3_name": "",
+            "doctor_3_flowww_id": "",
+            "doctor_4_name": "",
+            "doctor_4_flowww_id": "",
+            "doctor_5_name": "",
+            "doctor_5_flowww_id": "",
+            "doctor_6_name": "",
+            "doctor_6_flowww_id": "",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_Urfa96"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#111111",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "right",
+        "fab_vertical": "bottom",
+        "fab_bottom": 18,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": false,
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "video_yNECFH",
+    "sp_image_standalone_qBHHaY",
+    "sp_video_standalone_hwdmyF",
+    "rich_text_rDdtqx",
+    "video_with_text_3XejwL",
+    "services_flowww_KPBEyB"
+  ]
+}

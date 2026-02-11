@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Overlay Group",
+  "type": "custom.overlay",
+  "sections": {
+    "promo-popup": {
+      "type": "promo-popup",
+      "blocks": {
+        "promo-popup-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Subscribe to our emails"
+          }
+        },
+        "promo-popup-1": {
+          "type": "paragraph",
+          "settings": {
+            "paragraph": "<p>Be the first to know about new collections and exclusive offers.</p>",
+            "font_size": ""
+          }
+        },
+        "promo-popup-2": {
+          "type": "newsletter_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "promo-popup-0",
+        "promo-popup-1",
+        "promo-popup-2"
+      ],
+      "settings": {
+        "enable_popup": false,
+        "campaign_name": "Newsletter signup 2",
+        "homepage_only": false,
+        "show_to_customers": false,
+        "timeout_delay": 10,
+        "color_scheme": "tertiary",
+        "shape": "circle"
+      }
+    },
+    "age-verifier": {
+      "type": "age-verifier",
+      "settings": {
+        "enable_verifier": false,
+        "minimum_age": 21,
+        "text": "<p>You must be of legal drinking age to enter this website.</p>",
+        "button_yes_text": "Yes",
+        "button_no_text": "No",
+        "button_no_link": "",
+        "color_scheme": "default",
+        "logo_image": "",
+        "logo_image_width": 150,
+        "color_background": "linear-gradient(335deg, rgba(245, 185, 164, 1), rgba(170, 96, 71, 1) 90%)",
+        "background_image": "",
+        "background_image_opacity": 45
+      }
+    }
+  },
+  "order": [
+    "promo-popup",
+    "age-verifier"
+  ]
+}

@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "about-banner": {
+      "type": "image-with-text",
+      "blocks": {
+        "about-banner-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "About us",
+            "heading_size": "large"
+          }
+        },
+        "about-banner-1": {
+          "type": "subheading",
+          "settings": {}
+        },
+        "about-banner-2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Add an opening paragraph here.</p>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "about-banner-0",
+        "about-banner-1",
+        "about-banner-2"
+      ],
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "tertiary",
+        "layout": "image-first",
+        "image_width": "half-width",
+        "shape": "square",
+        "background_color_scheme": "default"
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "multicolumn-0": {
+          "type": "column",
+          "settings": {
+            "image_max_width": 800,
+            "shape": "",
+            "heading": "",
+            "text": "<p>Add the rest of your copy here.</p>",
+            "align_text_center": false
+          }
+        }
+      },
+      "block_order": [
+        "multicolumn-0"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_size": "large",
+        "text": "",
+        "text_size": "medium",
+        "color_scheme": "default",
+        "columns_desktop": 1,
+        "columns_mobile": "1",
+        "column_title_size": "small",
+        "column_text_size": "large",
+        "edge_style": "none",
+        "background_color_scheme": "default"
+      }
+    }
+  },
+  "order": [
+    "about-banner",
+    "multicolumn"
+  ]
+}

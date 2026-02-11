@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_image": true,
+        "banner_height_desktop": 70,
+        "banner_image_position_desktop": "middle-center",
+        "banner_height_mobile": 85,
+        "banner_image_position_mobile": "middle-center",
+        "collection_show_breadcrumbs": true,
+        "show_collection_description": true,
+        "heading_size": "large",
+        "text_size": "medium",
+        "text_bold": false,
+        "text_animation": "none",
+        "text_box_position_desktop": "bottom-right",
+        "text_box_adjustment_desktop": 0,
+        "banner_box_width_desktop": 50,
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "content_box_shape": "half-arch",
+        "text_box_position_mobile": 140,
+        "transparent_bg_text_color": "#202122",
+        "overlay_on": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 10,
+        "edge_style": "edge-angle-bottom-down",
+        "background_color_scheme_top": "default",
+        "background_color_scheme_bottom": "default",
+        "show_bottom_border": true
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "products_per_row": "4",
+        "enable_sorting": true,
+        "enable_filtering": true,
+        "collapse_on_larger_devices": true,
+        "show_filter_counts": true,
+        "show_swatch_name": true,
+        "filter_image_ratio": "portrait",
+        "show_vendor": false,
+        "show_product_subtitle": true
+      }
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "disabled": true,
+      "settings": {
+        "first_section": false,
+        "heading": "More Collections",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "collection_list": [],
+        "collections_per_row": "4",
+        "show_slider_desktop": true,
+        "show_slider_mobile": false,
+        "show_view_all": false,
+        "card_style": "side-image",
+        "title_size": "small",
+        "show_item_count": true,
+        "collection_image": "featured-image",
+        "overlay_text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "header",
+    "product-grid",
+    "collection-list"
+  ]
+}

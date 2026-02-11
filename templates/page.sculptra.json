@@ -1,0 +1,388 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p>Texto corto.</p>",
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_yNECFH": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:video.name",
+      "settings": {
+        "full_width": true,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "enable_video_looping": true,
+        "hosted_video": "shopify://files/videos/Meso Ox y Bica Ox.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "sp_video_standalone_XaEi7G": {
+      "type": "sp-video-standalone",
+      "disabled": true,
+      "name": "🚀 Video Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "video": "shopify://files/videos/Sculptra.mov",
+        "video_inline": true,
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_controls": true,
+        "video_muted": false,
+        "big_play_pause_button": true,
+        "media_radius": 0,
+        "media_shadow": false,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sculptra",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Regenera tu piel desde el interior</strong><br/><br/>En<strong> Clínica DermAvanzada</strong>, ofrecemos tratamientos con Sculptra®, un innovador bioestimulador que activa la producción natural de colágeno para lograr una piel más firme, tersa y rejuvenecida de forma progresiva y duradera.<br/><br/><strong>¿Qué es  Sculptra®?<br/></strong><br/><strong>Sculptra®</strong> es un tratamiento estético inyectable a base de ácido poli-L-láctico, un compuesto biocompatible y biodegradable que estimula gradualmente la producción de colágeno, la proteína responsable de mantener la piel firme, voluminosa y elástica. A diferencia de los rellenos dérmicos tradicionales, Sculptra no solo rellena, sino que regenera desde adentro, reconstruyendo la estructura de la piel que se debilita con el paso del tiempo.<br/><br/><strong>¿Cómo funciona?</strong><br/><br/>El ácido poli-L-láctico se inyecta en capas profundas de la piel, donde activa de forma natural los fibroblastos encargados de producir colágeno. Este proceso gradual permite:</p><p>Recuperar volumen facial perdido</p><p>Mejorar la calidad de la piel</p><p>Reducir arrugas profundas y pliegues</p><p>Reafirmar zonas flácidas</p><p>Los resultados no son inmediatos, sino que evolucionan con el tiempo, alcanzando su punto máximo entre los 3 y 6 meses, con una duración de hasta 2 años o más, dependiendo del paciente.<br/><br/><strong>Beneficios de Sculptra</strong></p><p>Estimula la producción natural de colágeno </p><p>Resultados progresivos y de aspecto natural</p><p>Mejora la firmeza, elasticidad y textura de la piel</p><p>Procedimiento mínimamente invasivo y con poca o ninguna recuperación</p><p>Efectos de hasta 2 años</p><p>Compatible con el cuerpo y sin componentes animales</p><p><strong>¿Qué zonas se pueden tratar?</strong></p><p>En<strong> Clínica DermAvanzada</strong>, utilizamos Sculptra para tratar zonas con pérdida de volumen o flacidez, como:</p><p>Cara</p><p>Cuello </p><p>Manos</p><p><strong>¿A quién se recomienda?</strong></p><p>Este tratamiento es ideal para:</p><p>Mujeres y hombres a partir de los 30 años que empiezan a notar pérdida de firmeza y volumen.</p><p>Personas con signos de envejecimiento avanzado</p><p>Pacientes con lipoatrofia facial</p><p>Quienes buscan una alternativa a los rellenos tradicionales, con resultados más sutiles y duraderos</p><p><strong>¿Cuántas sesiones se necesitan?</strong></p><p>Generalmente se recomienda un protocolo de 3 sesiones espaciadas cada 4 a 6 semanas. El número de viales y sesiones puede variar según el estado de la piel y los objetivos del paciente. Una valoración personalizada es fundamental para crear un plan de tratamiento adecuado.</p><p><strong>¿Es seguro?</strong></p><p>Sí. <strong>Sculptra® </strong>está aprobado por la FDA y se utiliza de forma segura en más de 40 países. Su ingrediente activo se ha utilizado durante décadas en aplicaciones médicas (como en los puntos de sutura reabsorbibles), lo que garantiza una excelente tolerancia.</p><p>Los efectos secundarios son leves y transitorios, como enrojecimiento, inflamación o pequeños hematomas en la zona tratada, y se resuelven por sí solos en pocos días.</p><p>¿Quieres recuperar volumen, firmeza y una piel más joven sin recurrir a cirugías? En <strong>Clìnica DermAvanzada</strong> podemos ayudarte a lograrlo<strong>. Agenda tu cita para  Sculptra® con la Dra. Gaby Romero, Dra. Marìa Jose o Dra. Ana Isabel. <br/><br/>Requiere anestesia:</strong> No <br/><strong>Duración del procedimiento:</strong> 40 minutos <br/><strong>Con qué frecuencia se recomienda realizar: </strong>1 sesión al mes durante tres meses con frecuencia de 18 meses</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_with_text_TmNVJQ": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_jqRwdV": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sculptra",
+            "heading_size": "large"
+          }
+        },
+        "text_XKqmDn": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p><strong>Regenera tu piel desde el interior</strong><br/><br/><strong>Bioestimulador </strong>inyectable a base de ácido poli-L-láctico que<strong> estimula de forma gradual la producción natural de colágeno,</strong> restaurando volumen, firmeza y calidad de la piel desde el interior. Ofrece resultados progresivos, naturales y duraderos, con un e<strong>fecto rejuvenecedor que puede mantenerse hasta por 2 años.</strong></p><p><strong>Anestesia:</strong> No<br/><strong>Duración:</strong> 40 minutos<br/><strong>Frecuencia recomendada:</strong> 1 sesión al mes durante 3 meses, con mantenimiento aproximado cada 18 meses</p>",
+            "text": "<p><strong>Regenera tu piel desde el interior</strong><br/><br/>En<strong> Clínica DermAvanzada</strong>, ofrecemos tratamientos con Sculptra®, un innovador bioestimulador que activa la producción natural de colágeno para lograr una piel más firme, tersa y rejuvenecida de forma progresiva y duradera.<br/><br/><strong>¿Qué es  Sculptra®?<br/></strong><br/><strong>Sculptra®</strong> es un tratamiento estético inyectable a base de ácido poli-L-láctico, un compuesto biocompatible y biodegradable que estimula gradualmente la producción de colágeno, la proteína responsable de mantener la piel firme, voluminosa y elástica. A diferencia de los rellenos dérmicos tradicionales, Sculptra no solo rellena, sino que regenera desde adentro, reconstruyendo la estructura de la piel que se debilita con el paso del tiempo.<br/><br/><strong>¿Cómo funciona?</strong><br/><br/>El ácido poli-L-láctico se inyecta en capas profundas de la piel, donde activa de forma natural los fibroblastos encargados de producir colágeno. Este proceso gradual permite:</p><p>Recuperar volumen facial perdido</p><p>Mejorar la calidad de la piel</p><p>Reducir arrugas profundas y pliegues</p><p>Reafirmar zonas flácidas</p><p>Los resultados no son inmediatos, sino que evolucionan con el tiempo, alcanzando su punto máximo entre los 3 y 6 meses, con una duración de hasta 2 años o más, dependiendo del paciente.<br/><br/><strong>Beneficios de Sculptra</strong></p><p>Estimula la producción natural de colágeno </p><p>Resultados progresivos y de aspecto natural</p><p>Mejora la firmeza, elasticidad y textura de la piel</p><p>Procedimiento mínimamente invasivo y con poca o ninguna recuperación</p><p>Efectos de hasta 2 años</p><p>Compatible con el cuerpo y sin componentes animales</p><p><strong>¿Qué zonas se pueden tratar?</strong></p><p>En<strong> Clínica DermAvanzada</strong>, utilizamos Sculptra para tratar zonas con pérdida de volumen o flacidez, como:</p><p>Cara</p><p>Cuello </p><p>Manos</p><p><strong>¿A quién se recomienda?</strong></p><p>Este tratamiento es ideal para:</p><p>Mujeres y hombres a partir de los 30 años que empiezan a notar pérdida de firmeza y volumen.</p><p>Personas con signos de envejecimiento avanzado</p><p>Pacientes con lipoatrofia facial</p><p>Quienes buscan una alternativa a los rellenos tradicionales, con resultados más sutiles y duraderos</p><p><strong>¿Cuántas sesiones se necesitan?</strong></p><p>Generalmente se recomienda un protocolo de 3 sesiones espaciadas cada 4 a 6 semanas. El número de viales y sesiones puede variar según el estado de la piel y los objetivos del paciente. Una valoración personalizada es fundamental para crear un plan de tratamiento adecuado.</p><p><strong>¿Es seguro?</strong></p><p>Sí. <strong>Sculptra® </strong>está aprobado por la FDA y se utiliza de forma segura en más de 40 países. Su ingrediente activo se ha utilizado durante décadas en aplicaciones médicas (como en los puntos de sutura reabsorbibles), lo que garantiza una excelente tolerancia.</p><p>Los efectos secundarios son leves y transitorios, como enrojecimiento, inflamación o pequeños hematomas en la zona tratada, y se resuelven por sí solos en pocos días.</p><p>¿Quieres recuperar volumen, firmeza y una piel más joven sin recurrir a cirugías? En <strong>Clìnica DermAvanzada</strong> podemos ayudarte a lograrlo<strong>. Agenda tu cita para  Sculptra® con la Dra. Gaby Romero, Dra. Marìa Jose o Dra. Ana Isabel.<br/><br/>Requiere anestesia:</strong> No<br/><strong>Duración del procedimiento:</strong> 40 minutos<br/><strong>Con qué frecuencia se recomienda realizar: </strong>1 sesión al mes durante tres meses con frecuencia de 18 meses</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_jqRwdV",
+        "text_XKqmDn"
+      ],
+      "name": "t:video_with_text.name",
+      "settings": {
+        "first_section": false,
+        "play_inline": true,
+        "autoplay": false,
+        "enable_video_looping": true,
+        "show_video_controls": true,
+        "mute_video": false,
+        "show_big_play_button": true,
+        "media_border_radius": 0,
+        "video_width": "half-width",
+        "layout": "media-first",
+        "video_overlap_bottom_edge": true,
+        "hosted_video": "shopify://files/videos/Sculptra.mov",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "services_flowww_RjjVY9": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_hGBPmC": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "Sculptra Dra. Ana Isabel Macías",
+            "doctor_1_flowww_id": "2726",
+            "doctor_2_name": "Sculptra Dra. Gaby Romero",
+            "doctor_2_flowww_id": "2113",
+            "doctor_3_name": "Sculptra Dra. María José Zorrilla",
+            "doctor_3_flowww_id": "2558",
+            "doctor_4_name": "",
+            "doctor_4_flowww_id": "",
+            "doctor_5_name": "",
+            "doctor_5_flowww_id": "",
+            "doctor_6_name": "",
+            "doctor_6_flowww_id": "",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_hGBPmC"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#111111",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "right",
+        "fab_vertical": "bottom",
+        "fab_bottom": 18,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "video_yNECFH",
+    "sp_image_standalone_qBHHaY",
+    "sp_video_standalone_XaEi7G",
+    "rich_text_rDdtqx",
+    "video_with_text_TmNVJQ",
+    "services_flowww_RjjVY9"
+  ]
+}

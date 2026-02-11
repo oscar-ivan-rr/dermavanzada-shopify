@@ -1,0 +1,332 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "sp_image_standalone_FpYcar": {
+      "type": "sp-image-standalone",
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/Dras.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 1600,
+        "mobile_image": "shopify://shop_images/Dras.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 1600,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_nf6YBc": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_rgtV7Y": {
+          "type": "heading",
+          "settings": {
+            "heading": "Historia de DermAvanzada ",
+            "heading_size": "large"
+          }
+        },
+        "text_YyYyhN": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>DermAvanzada Clínica Dermatológica, Láser y Pelo</strong> fue fundada hace 17 años con una visión clara: <br/>brindar atención dermatológica integral de la más alta calidad, mejorando  y preservando la salud de la piel a través de una dermatología avanzada, combinando un enfoque clínico y dermoestético con tecnología de punta y procedimientos de vanguardia, en Aguascalientes. </p><p>Nació del sueño y compromiso de la Dra. Gaby Romero de brindar un espacio especializado donde cada paciente pudiera encontrar soluciones efectivas y personalizadas para el cuidado de su piel, pelo y bienestar estético.</p><p>Gracias a la experiencia médica, la incorporación temprana de tecnología láser, y un enfoque centrado en la innovación continua, <strong>Clínica DermAvanzada</strong> se ha consolidado como el <strong>centro dermatológico líder en Aguascalientes</strong>, reconocido por su excelencia, profesionalismo y trato humano.</p><p>Hoy, después de casi dos décadas, <strong>Clínica DermAvanzada</strong> sigue creciendo, apostando por lo mejor en tratamientos dermatológicos y estéticos, respaldada por un equipo médico altamente calificado, tecnología de punta y una filosofía centrada en la salud y belleza integral de cada paciente.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rgtV7Y",
+        "text_YyYyhN"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "fade-in",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "image_with_text_HgBcry": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_9Rmmi3": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Misión",
+            "heading_size": "large"
+          }
+        },
+        "text_dC6XcL": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Brindar atención dermatológica integral de la más alta calidad, mejorando  y preservando la salud de la piel a través de una dermatología avanzada, combinando un enfoque clínico y dermoestético con tecnología de punta y procedimientos de vanguardia.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_9Rmmi3",
+        "text_dC6XcL"
+      ],
+      "disabled": true,
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "image_with_text_RgdWRq": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_eUrhMd": {
+          "type": "heading",
+          "settings": {
+            "heading": "Visión",
+            "heading_size": "large"
+          }
+        },
+        "text_zFrTkQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Ser la clínica dermatológica líder en Aguascalientes y Región Bajío, reconocida por su excelencia médica, innovación tecnológica y atención personalizada con enfoque clínico y dermoestético.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_eUrhMd",
+        "text_zFrTkQ"
+      ],
+      "disabled": true,
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "layout": "text-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_aekptb": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_Mxcqyh": {
+          "type": "column",
+          "settings": {
+            "image_max_width": 100,
+            "shape": "",
+            "heading": "Empatía",
+            "text": "",
+            "align_text_center": false
+          }
+        },
+        "column_fAaVEE": {
+          "type": "column",
+          "settings": {
+            "image_max_width": 100,
+            "shape": "",
+            "heading": "Respeto",
+            "text": "",
+            "align_text_center": false
+          }
+        },
+        "column_ieeCQ8": {
+          "type": "column",
+          "settings": {
+            "image_max_width": 100,
+            "shape": "",
+            "heading": "Ética",
+            "text": "",
+            "align_text_center": false
+          }
+        },
+        "column_NcUxpk": {
+          "type": "column",
+          "settings": {
+            "image_max_width": 100,
+            "shape": "",
+            "heading": "Trato humano",
+            "text": "",
+            "align_text_center": false
+          }
+        }
+      },
+      "block_order": [
+        "column_Mxcqyh",
+        "column_fAaVEE",
+        "column_ieeCQ8",
+        "column_NcUxpk"
+      ],
+      "disabled": true,
+      "name": "t:multicolumn.name",
+      "settings": {
+        "heading": "VALORES",
+        "heading_size": "large",
+        "text": "",
+        "text_size": "medium",
+        "color_scheme": "default",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "column_title_size": "small",
+        "column_text_size": "medium",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "rich_text_YCVfVK": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Fa6Fxw": {
+          "type": "heading",
+          "settings": {
+            "heading": "Ubicación",
+            "heading_size": "large"
+          }
+        },
+        "text_YXzkaN": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Torre de Consultorios MAC, Blvd. Luis Donaldo Colosio Murrieta 106-Consultorio 10, Lomas del Campestre II, 20119 Aguascalientes, Ags.</p>",
+            "text_size": "large"
+          }
+        },
+        "heading_wVdK69": {
+          "type": "heading",
+          "settings": {
+            "heading": "Horarios de atención",
+            "heading_size": "large"
+          }
+        },
+        "text_WbDxFc": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Lunes a Viernes de 9 am a 8 pm </p><p>Sábados de 9 am a 2 pm </p><p>Ten en cuenta que los días festivos pueden cambiar. Para información en tiempo real, por favor consulta Google Maps.</p>",
+            "text_size": "large"
+          }
+        },
+        "subheading_jUwjjN": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Números de contacto llamada",
+            "subheading_size": "medium",
+            "subheading_bold": false
+          }
+        },
+        "text_aaDnXh": {
+          "type": "text",
+          "settings": {
+            "text": "<p>449 392 0138 <br/>449 996 0076</p>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Fa6Fxw",
+        "text_YXzkaN",
+        "heading_wVdK69",
+        "text_WbDxFc",
+        "subheading_jUwjjN",
+        "text_aaDnXh"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp_image_standalone_FpYcar",
+    "rich_text_nf6YBc",
+    "image_with_text_HgBcry",
+    "image_with_text_RgdWRq",
+    "multicolumn_aekptb",
+    "rich_text_YCVfVK"
+  ]
+}

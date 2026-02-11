@@ -1,0 +1,254 @@
+{% comment %}
+  Booking Widget (sustituye "Comprar ahora")
+  - Usa el JSON pegado en el ajuste "Servicios (JSON)" o el ejemplo embebido.
+  - Puedes fijar un ServiceId (SID) para esta plantilla y ocultar el selector.
+  - Si defines intervalo (min), genera slots de ejemplo locales (no consulta disponibilidad real).
+{% endcomment %}
+
+<section class="booking-widget-section" id="booking-widget-{{ section.id }}">
+  <div class="booking-card" style="max-width:720px;margin:var(--spacing,24px) auto;padding:20px;border:1px solid #e5e7eb;border-radius:16px">
+    {% if section.settings.heading != blank %}
+      <h2 style="margin:0 0 8px;font-size:clamp(18px,2.6vw,24px);">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p style="margin:0 0 16px;color:#6b7280">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <!-- Fuente de datos: prioridad a JSON pegado en ajustes; si no, usa ejemplo -->
+    <script id="services-json-{{ section.id }}" type="application/json">
+{% assign pasted = section.settings.services_json | strip %}
+{% if pasted != blank %}
+{{ pasted }}
+{% else %}
+{% raw %}
+{
+  "Result": { "ErrorNumber": "0", "ErrorDescription": "Ok" },
+  "Services": [
+    {
+      "ServiceId": "2978",
+      "ServiceFamilyId": "77",
+      "ServiceDescription": "Servicio B",
+      "ServiceClinicID": "1",
+      "ServiceClinicName": "Empty Center",
+      "ServicePrice": "",
+      "ServicePromotedPrice": "",
+      "CurrencySymbol": "eur",
+      "CurrencySymbolPosition": "A",
+      "CurrencyFormat": 0,
+      "ServiceCabinets": ["2"],
+      "ServiceProfessionals": ["37"],
+      "ServiceEquipmentID": "0"
+    },
+    {
+      "ServiceId": "3005",
+      "ServiceFamilyId": "79",
+      "ServiceDescription": "Servicio D",
+      "ServiceClinicID": "1",
+      "ServiceClinicName": "Empty Center",
+      "ServicePrice": "",
+      "ServicePromotedPrice": "",
+      "CurrencySymbol": "eur",
+      "CurrencySymbolPosition": "A",
+      "CurrencyFormat": 0,
+      "ServiceCabinets": ["2"],
+      "ServiceProfessionals": ["37","39"],
+      "ServiceEquipmentID": "0"
+    },
+    {
+      "ServiceId": "3028",
+      "ServiceFamilyId": "79",
+      "ServiceDescription": "Servicio H",
+      "ServiceClinicID": "1",
+      "ServiceClinicName": "Empty Center",
+      "ServicePrice": "",
+      "ServicePromotedPrice": "",
+      "CurrencySymbol": "eur",
+      "CurrencySymbolPosition": "A",
+      "CurrencyFormat": 0,
+      "ServiceCabinets": [""],
+      "ServiceProfessionals": ["39"],
+      "ServiceEquipmentID": "7"
+    }
+  ],
+  "ServicesMultiSelect": "-1",
+  "ServiceProfessionalsEnabled": "-1",
+  "Families": [
+    { "FamilyId": "77", "FamilyName": "Familia 1" },
+    { "FamilyId": "79", "FamilyName": "Familia 2" },
+    { "FamilyId": "137", "FamilyName": "Familia 3" }
+  ],
+  "Professionals": [
+    { "ProfessionalId": "39", "ProfessionalName": "Aleixandre Juan", "ProfessionalClinicID": "0" },
+    { "ProfessionalId": "37", "ProfessionalName": "Esteban Castro", "ProfessionalClinicID": "1" },
+    { "ProfessionalId": "89", "ProfessionalName": "Maria López", "ProfessionalClinicID": "2" }
+  ],
+  "Resources": { "RegionAPIUrl": "https://api.flowww.ws/app.asp" }
+}
+{% endraw %}
+{% endif %}
+</script>
+    <div class="booking-grid" style="display:grid;gap:12px;">
+      <!-- Si se fija un SID, ocultamos selectores y solo mostramos info -->
+      {% if section.settings.fixed_service_id == blank %}
+        <label>
+          <span style="display:block;font-weight:600;margin-bottom:4px">Familia</span>
+          <select id="family-{{ section.id }}" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></select>
+        </label>
+
+        <label>
+          <span style="display:block;font-weight:600;margin-bottom:4px">Servicio</span>
+          <select id="service-{{ section.id }}" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></select>
+        </label>
+      {% endif %}
+
+      <label>
+        <span style="display:block;font-weight:600;margin-bottom:4px">Profesional</span>
+        <select id="pro-{{ section.id }}" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></select>
+      </label>
+
+      {% if section.settings.slot_interval_min > 0 %}
+        <label>
+          <span style="display:block;font-weight:600;margin-bottom:4px">Horario</span>
+          <select id="slot-{{ section.id }}" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></select>
+          <small style="color:#6b7280">Intervalo: {{ section.settings.slot_interval_min }} min (demo local)</small>
+        </label>
+      {% endif %}
+
+      <button id="book-{{ section.id }}" type="button" style="padding:12px 16px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:600;cursor:pointer">
+        {{ section.settings.cta_label | default: "Agendar ahora" }}
+      </button>
+
+      <div id="booking-msg-{{ section.id }}" style="display:none;padding:10px;border-radius:10px;background:#f0fdf4;color:#14532d">
+        ¡Listo! Tu selección fue registrada (demo). Conecta el endpoint para crear la cita.
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const sid = "{{ section.settings.fixed_service_id | escape }}";
+    const intervalMin = parseInt("{{ section.settings.slot_interval_min | default: 0 }}", 10) || 0;
+
+    const dataEl = document.getElementById("services-json-{{ section.id }}");
+    let data;
+    try { data = JSON.parse(dataEl.textContent); } catch(e){ console.error("JSON inválido en servicios:", e); return; }
+
+    const families = (data.Families || []).map(f => ({ id: f.FamilyId || f.FamilySourceID, name: f.FamilyName }));
+    const services = data.Services || [];
+    const prosIndex = {};
+    (data.Professionals || []).forEach(p => prosIndex[p.ProfessionalId] = p);
+
+    const $family = document.getElementById("family-{{ section.id }}");
+    const $service = document.getElementById("service-{{ section.id }}");
+    const $pro = document.getElementById("pro-{{ section.id }}");
+    const $slot = document.getElementById("slot-{{ section.id }}");
+    const $book = document.getElementById("book-{{ section.id }}");
+    const $msg = document.getElementById("booking-msg-{{ section.id }}");
+
+    function option(v,t){ return `<option value="${v}">${t}</option>`; }
+
+    function populateFamilies(){
+      if(!$family) return;
+      $family.innerHTML = option("", "Selecciona una familia") +
+        families.map(f => option(f.id, f.name)).join("");
+    }
+
+    function populateServicesByFamily(fid){
+      if(!$service) return;
+      const filtered = services.filter(s => s.ServiceFamilyId === fid);
+      $service.innerHTML = option("", "Selecciona un servicio") +
+        filtered.map(s => option(s.ServiceId, s.ServiceDescription)).join("");
+      // Limpia profesionales
+      if($pro) $pro.innerHTML = option("", "Selecciona un profesional");
+    }
+
+    function populatePros(serviceId){
+      if(!$pro) return;
+      const svc = services.find(s => s.ServiceId === serviceId);
+      const ids = (svc && svc.ServiceProfessionals) || [];
+      $pro.innerHTML = option("", "Selecciona un profesional") +
+        ids.map(id => option(id, (prosIndex[id] && prosIndex[id].ProfessionalName) || ("#"+id))).join("");
+    }
+
+    function populateSlots(interval){
+      if(!$slot || !interval) return;
+      const start = new Date(); // ahora
+      start.setHours(9,0,0,0);
+      const end = new Date();
+      end.setHours(18,0,0,0);
+      const slots = [];
+      for(let t = new Date(start); t < end; t = new Date(t.getTime() + interval*60000)){
+        const hh = String(t.getHours()).padStart(2,'0');
+        const mm = String(t.getMinutes()).padStart(2,'0');
+        slots.push(`${hh}:${mm}`);
+      }
+      $slot.innerHTML = slots.map(s => option(s, s)).join("");
+    }
+
+    // Modo con SID fijo (por plantilla)
+    if(sid){
+      // Preselecciona, oculta selects de familia/servicio (ya no existen en DOM)
+      populatePros(sid);
+      if(intervalMin) populateSlots(intervalMin);
+    } else {
+      // Modo libre (elige familia -> servicio -> pro)
+      populateFamilies();
+      $family && $family.addEventListener("change", () => populateServicesByFamily($family.value));
+      $service && $service.addEventListener("change", () => {
+        populatePros($service.value);
+        if(intervalMin) populateSlots(intervalMin);
+      });
+    }
+
+    $book && $book.addEventListener("click", () => {
+      const selectedServiceId = sid || ($service ? $service.value : "");
+      const selectedProId = $pro ? $pro.value : "";
+      const selectedSlot = $slot ? $slot.value : "";
+
+      if(!selectedServiceId){ alert("Selecciona un servicio."); return; }
+      if(!$pro || !selectedProId){ alert("Selecciona un profesional."); return; }
+      if(intervalMin && $slot && !selectedSlot){ alert("Selecciona un horario."); return; }
+
+      // Aquí integrarías la llamada real al endpoint (data.Resources.RegionAPIUrl)
+      // fetch(data.Resources.RegionAPIUrl, { method:"POST", body: JSON.stringify({...}) })
+
+      console.log("Reserva (demo):", {
+        serviceId: selectedServiceId,
+        professionalId: selectedProId,
+        slot: selectedSlot
+      });
+
+      if($msg){ $msg.style.display = "block"; setTimeout(()=>{$msg.style.display="none"}, 4000); }
+    });
+  })();
+  </script>
+
+  <style>
+    /* Oculta el sticky quick add del main-product si está visible */
+    .product-sticky-atc, .shopify-payment-button { display:none !important; }
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "🗓️ Widget de agendamiento",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Agenda tu servicio" },
+    { "type": "text", "id": "subheading", "label": "Subtítulo", "default": "Selecciona profesional y horario" },
+    { "type": "text", "id": "fixed_service_id", "label": "ServiceId (SID) fijo", "info": "Si lo llenas, esta plantilla mostrará solo ese servicio." },
+    { 
+      "type": "range", 
+      "id": "slot_interval_min", 
+      "label": "Intervalo de horario (min)", 
+      "min": 0, 
+      "max": 240, 
+      "step": 5, 
+      "default": 30 
+    },
+    { "type": "text", "id": "cta_label", "label": "Texto del botón", "default": "Agendar ahora" },
+    { "type": "textarea", "id": "services_json", "label": "Servicios (JSON)", "info": "Pega aquí la respuesta del API si quieres reemplazar el ejemplo embebido." }
+  ],
+  "presets": [{ "name": "🗓️ Widget de agendamiento" }]
+}
+{% endschema %}
+

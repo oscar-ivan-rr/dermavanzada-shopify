@@ -1,0 +1,131 @@
+{% comment %}
+  Renders localization selectors
+
+  Accepts:
+  - location: {String} Location of the localization selectors, used as a prefix for class names
+  - show_country_selector: {Boolean} Whether the country selector should be shown
+  - show_language_selector: {Boolean} Whether the language selector should be shown
+  - text_classes: {String} Classes to inherit to match the text style of the parent element
+
+  Usage:
+  {%- render 'localization', location: 'site-header', show_country_selector: show_country_selector, show_language_selector: show_language_selector, text_classes: header_text_classes -%}
+{% endcomment %}
+<div class="localization {{ class }}">
+  {%- if show_country_selector -%}
+    <localization-form class="display--block localization__form-container">
+      {%- form 'localization',
+        id: 'CountryForm--{{ location }}',
+        class: 'localization__form localization__form--country'
+      -%}
+        <div class="localization__dropdown">
+          <h2 id="CountryLabel--{{ location }}" class="display--hidden">
+            {{ 'localization.country_label' | t }}
+          </h2>
+          <animated-details class="localization__dropdown-link dropdown-link {{ location }}__dropdown-link">
+            <button
+              class="localization__button dropdown-link__button button--reset {{ text_classes }}"
+              aria-controls="CountryList--{{ location }}"
+              aria-describedby="CountryLabel--{{ location }}"
+              data-animated-details-toggle
+            >
+              <span>
+                {{ localization.country.currency.iso_code }}
+              </span>
+              {%- if location == 'drawer-menu' -%}
+                <span class="icon--to-open motion-reduce">
+                  {%- render 'icons', icon: 'plus', size: '1rem' -%}
+                </span>
+              {%- else -%}
+                {% render 'icons', icon: 'caret', class: 'dropdown-link__caret', size: '1em' %}
+              {%- endif -%}
+            </button>
+            <div class="{{ location }}__dropdown-menu motion-reduce dropdown-link__target" data-animated-details-target>
+              <ul
+                id="CountryList--{{ location }}"
+                class="list--unstyled align--text-left {{ location }}__dropdown-menu-list"
+                tabindex="-1"
+              >
+                {%- for country in localization.available_countries -%}
+                  <li class="{{ location }}__dropdown-menu-list-item">
+                    <a
+                      class="link--no-underline {{ location }}__dropdown-menu-link flex--justify-start space--gap--xsmall {% if country.iso_code == localization.country.iso_code %}dropdown-link--active{% endif %}"
+                      href="#"
+                      {% if country.iso_code == localization.country.iso_code %}
+                        aria-current="true"
+                      {% endif %}
+                      data-value="{{ country.iso_code }}"
+                    >
+                      {{ country.name }}
+                      <span> ({{ country.currency.iso_code }}) </span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </animated-details>
+          <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+        </div>
+      {%- endform -%}
+    </localization-form>
+  {%- endif -%}
+
+  {%- if show_language_selector -%}
+    <localization-form class="display--block localization__form-container">
+      {%- form 'localization',
+        id: 'LanguageForm--{{ location }}',
+        class: 'localization__form localization__form--language'
+      -%}
+        <div class="localization__dropdown">
+          <h2 id="LanguageLabel--{{ location }}" class="display--hidden">
+            {{ 'localization.language_label' | t }}
+          </h2>
+          <animated-details class="localization__dropdown-link dropdown-link {{ location }}__dropdown-link">
+            <button
+              class="button--reset dropdown-link__button localization__button {{ text_classes }}"
+              aria-controls="LanguageList--{{ location }}"
+              aria-describedby="LanguageLabel--{{ location }}"
+              data-animated-details-toggle
+            >
+              <span>
+                {{ localization.language.iso_code | upcase }}
+              </span>
+              {%- if location == 'drawer-menu' -%}
+                <span class="icon--to-open motion-reduce">
+                  {%- render 'icons', icon: 'plus', size: '1rem' -%}
+                </span>
+              {%- else -%}
+                {% render 'icons', icon: 'caret', class: 'dropdown-link__caret', size: '1em' %}
+              {%- endif -%}
+            </button>
+            <div class="{{ location }}__dropdown-menu motion-reduce dropdown-link__target" data-animated-details-target>
+              <ul
+                id="LanguageList--{{ location }}"
+                class="list--unstyled align--text-left {{ location }}__dropdown-menu-list"
+                tabindex="-1"
+              >
+                {%- for language in localization.available_languages -%}
+                  <li class="{{ location }}__dropdown-menu-list-item">
+                    <a
+                      class="link--no-underline {{ location }}__dropdown-menu-link flex--justify-start space--gap--xsmall {% if language.iso_code == localization.language.iso_code %}dropdown-link--active{% endif %}"
+                      href="#"
+                      hreflang="{{ language.iso_code }}"
+                      lang="{{ language.iso_code }}"
+                      {% if language.iso_code == localization.language.iso_code %}
+                        aria-current="true"
+                      {% endif %}
+                      data-value="{{ language.iso_code }}"
+                    >
+                      {{ language.iso_code | upcase }} / {{ language.endonym_name | capitalize }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </animated-details>
+          <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+        </div>
+      {%- endform -%}
+    </localization-form>
+  {%- endif -%}
+  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+</div>

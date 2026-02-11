@@ -1,0 +1,285 @@
+.variant-picker__option-name {
+  margin-bottom: var(--space-xsmall);
+}
+
+.variant-picker__swatches,
+.variant-picker__buttons {
+  grid-column: 1 / -1;
+}
+
+.variant-picker__swatches,
+.variant-picker__buttons {
+  display: flex;
+  gap: var(--space-xsmall);
+  flex-wrap: wrap;
+}
+
+.variant-picker__swatches.swatches--hexagon-rotated {
+  gap: var(--space-xsmall);
+}
+
+.variant-picker__buttons-label,
+.variant-picker__swatches-label {
+  cursor: pointer;
+  display: block;
+  position: relative;
+  margin: 0;
+}
+
+.variant-picker__swatches-label {
+  height: var(--swatch-height);
+  width: var(--swatch-width);
+}
+
+.variant-picker__buttons-label.unavailable {
+  overflow: hidden;
+}
+
+.variant-picker__buttons-label.unavailable .variant-picker__buttons-value {
+  color: hsla(var(--color-foreground-raw), 0.5);
+  position: relative;
+  z-index: var(--z-index-overlay);
+}
+
+.variant-picker__buttons-label.unavailable .button--radio::after,
+.variant-picker__swatches-label.unavailable::after {
+  border-top: var(--border--thick);
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: rotate(-45deg);
+  width: 100%;
+  z-index: var(--z-index-base);
+}
+
+.variant-picker__buttons-label.unavailable .button--radio::before,
+.variant-picker__swatches-label.unavailable::before {
+  border-top: var(--border--thick);
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: rotate(45deg);
+  width: 100%;
+  z-index: var(--z-index-base);
+}
+
+.variant-picker__swatches-label.unavailable::after {
+  width: 120%;
+  top: 50%;
+  left: -10%;
+}
+
+.variant-picker__swatches-label.unavailable::before {
+  width: 120%;
+  top: 50%;
+  left: -10%;
+}
+
+/* Don't show which swatches are unavailable on top of product cards */
+.product-card__exposed-swatches .variant-picker__swatches-label.unavailable::after,
+.product-card__exposed-swatches .variant-picker__swatches-label.unavailable::before {
+  display: none;
+}
+
+.variant-picker__buttons-label input[type='radio'],
+.variant-picker__swatches-label input[type='radio'] {
+  background: transparent;
+  border: 0;
+  clip: rect(0 0 0 0);
+  color: inherit;
+  height: 1px;
+  margin: -1px;
+  max-width: unset;
+  min-height: unset;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  z-index: var(--z-index-hidden);
+}
+
+.variant-picker__modal-opener {
+  filter: none;
+}
+
+.variant-picker__modal-opener:hover {
+  filter: none;
+}
+
+.variant-picker__modal-opener .swatches__swatch-color {
+  background-color: hsla(var(--color-background-raw), 0.8);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition-property: background;
+}
+
+.variant-picker__modal-opener:hover .swatches__swatch-color {
+  background-color: var(--color-background);
+}
+
+.variant-picker__static {
+  display: flex;
+  gap: var(--space-medium);
+  margin-right: var(--space-medium);
+}
+
+.product-card .variant-picker__modal-opener-button {
+  --button-background-color: transparent;
+  --button-foreground-color: var(--color-foreground);
+
+  border: 0;
+  height: var(--swatch-height);
+  min-height: unset;
+  padding: 0;
+  transform: unset;
+  width: var(--swatch-width);
+}
+
+/* Product card swatches */
+.product-card .swatches--circle {
+  --swatch-height: 34px;
+  --swatch-width: 34px;
+
+  gap: 0.5rem;
+}
+
+.product-card .swatches--square {
+  --swatch-height: 30px;
+  --swatch-width: 30px;
+
+  gap: 0.5rem;
+}
+
+.product-card .swatches--hexagon-rotated {
+  --swatch-height: 40px;
+  --swatch-width: 37px;
+}
+
+.product-card .swatches--diamond {
+  --swatch-height: 37px;
+  --swatch-width: 37px;
+}
+
+@media screen and (min-width: 600px) {
+  .product-card--swatches-over-image .product-card__exposed-swatches {
+    position: absolute;
+    top: 0;
+    right: var(--space-small);
+    z-index: calc(var(--z-index-overlay-interaction) + 1);
+  }
+
+  .product-card--swatches-over-image .product-card__exposed-swatches .swatches {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .product-card--swatches-over-image .product-card__exposed-swatches .swatches--square {
+    gap: var(--space-xsmall);
+  }
+
+  .product-card--swatches-over-image .product-card__exposed-swatches .variant-picker__swatches-label--2,
+  .product-card--swatches-over-image .product-card__exposed-swatches .variant-picker__swatches-label--4,
+  .product-card--swatches-over-image .product-card__exposed-swatches .variant-picker__swatches-see-more--6 {
+    position: relative;
+    right: calc(var(--swatch-width) / 1.5);
+  }
+
+  /* Don't show more than 5 swatches when swatches are over image, and don't show the buttons for more swatches on desktop by default */
+  .product-card--swatches-over-image .variant-picker__swatches-label--hide-over-image,
+  .product-card__exposed-swatches .variant-picker__swatches-see-more--4,
+  .product-card__exposed-swatches .variant-picker__swatches-see-more--6 {
+    display: none;
+  }
+
+  /* Show the button for more swatches on desktop if there are 6 or more swatches and the swatches are set over the image */
+  .product-card--swatches-over-image .product-card__exposed-swatches .variant-picker__swatches-see-more--6 {
+    display: block;
+  }
+
+  /* Scooch the swatches up when they are diamonds so they fit together better */
+  .product-card--swatches-over-image .variant-picker__swatches--diamond .variant-picker__swatches-label {
+    position: relative;
+    top: calc(var(--i) * -6px);
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .product-card__exposed-swatches.variant-picker .swatches {
+    gap: 0;
+  }
+
+  .product-card__exposed-swatches.variant-picker .swatches--hexagon-rotated .variant-picker__modal-opener-button {
+    min-height: var(--swatch-height);
+  }
+    
+  .product-card__exposed-swatches.variant-picker .variant-picker__swatches-label {
+    flex-basis: 17%;
+    margin: 0 1%;
+  } 
+
+  .product-card__content.align--text-center .product-card__exposed-swatches.variant-picker .variant-picker__swatches-label {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Show the button for more swatches if there are 4 on mobile */
+  .product-card__exposed-swatches .variant-picker__swatches-see-more--4 {
+    display: block;
+  }
+
+  /* Don't show more than 3 swatches on mobile and only show one see more button */
+  .variant-picker__swatches-label--hide-over-image,
+  .product-card__exposed-swatches .variant-picker__swatches-label--4,
+  .product-card__exposed-swatches .variant-picker__swatches-label--5,
+  .product-card__exposed-swatches .variant-picker__swatches-see-more--6 {
+    display: none !important;
+  }
+}
+
+  /* Revert to basic square swatches on older browsers to prevent svg url clip-mask bug where swatch doesn't hold its shape */
+@supports not (aspect-ratio: 1) {
+  .swatches__swatch {
+    --swatch-width: var(--swatch-height);
+  }
+
+  .variant-picker .swatches__swatch .swatches__shape-container.element--diamond,
+  .variant-picker .swatches__swatch .swatches__shape-container.element--hexagon-rotated {
+    -webkit-clip-path: none;
+	  clip-path: none;
+  }
+
+  .swatches__swatch .swatches__shape-border {
+    display: none;
+  }
+
+  .swatches__shape-container.element--diamond,
+  .swatches__shape-container.element--hexagon-rotated {
+    border-radius: var(--border-radius);
+  }
+  
+  .swatches__shape-container.element--diamond .swatches__swatch-color,
+  .swatches__shape-container.element--hexagon-rotated .swatches__swatch-color {
+    border-radius: calc(var(--border-radius) - var(--border-size--thick));
+  }
+  
+  .swatches__shape-container.element--diamond,
+  .swatches__shape-container.element--hexagon-rotated {
+    border: var(--border-size--thick) solid var(--color-border);
+  }
+  
+  input[type='radio']:checked + .variant-picker__swatches .swatches__shape-container.element--diamond,
+  input[type='radio']:checked + .variant-picker__swatches .swatches__shape-container.element--hexagon-rotated {
+    border-color: var(--color-foreground);
+  }
+
+  @media screen and (min-width: 600px) {
+    .product-card--swatches-over-image .swatches--diamond .variant-picker__swatches-label {
+      top: 0;
+    }
+  }
+}

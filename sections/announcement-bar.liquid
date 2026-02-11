@@ -1,0 +1,389 @@
+{%- unless section.settings.animation_style == 'slideshow' and section.blocks.size > 1 -%}
+  {% capture announcement_copy %}
+    {%- for block in section.blocks -%}
+      {%- render 'announcement-block-content', block: block -%}
+    {%- endfor -%}
+  {% endcapture %}
+
+  {% capture announcement_copy_link_hidden %}
+    {%- for block in section.blocks -%}
+      {%- render 'announcement-block-content', block: block, link_is_hidden: true -%}
+    {%- endfor -%}
+  {% endcapture %}
+
+  {%- assign marquee_speed = section.settings.marquee_speed | times: 20 -%}
+{%- endunless -%}
+
+{% style %}
+
+  .announcement-bar--{{ section.id }} .announcement-bar__container {
+    --announcement-bar-min-height: 2rem;
+
+    min-height: calc(var(--announcement-bar-min-height) + {{ section.settings.padding_top_bottom }}px * 2);
+  }
+
+  .announcement-bar--{{ section.id }} .announcement-bar__link:focus-visible {
+    --box-shadow-color: hsla({{ section.settings.color_text.hue }}, {{ section.settings.color_text.saturation }}%, {{ section.settings.color_text.lightness }}%, 0.7);
+  }
+
+  .announcement-bar--{{ section.id }} .announcement-bar__link {
+    --color-link: {{ section.settings.color_text }};
+    --color-link-raw: {{ section.settings.color_text.hue }}, {{ section.settings.color_text.saturation }}%, {{ section.settings.color_text.lightness }}%;
+  }
+
+  .announcement-bar--{{ section.id }} .announcement-bar__marquee {
+    --marquee-speed: {{ marquee_speed }}s;
+    --marquee-gap: {{ section.settings.marquee_gap }}px;
+  }
+
+  {% if section.settings.animation_style == 'slideshow' and section.settings.show_arrows %}
+    .announcement-bar--{{ section.id }} #swiper-custom-button-prev--{{ section.id  }},
+    .announcement-bar--{{ section.id }} #swiper-custom-button-next--{{ section.id  }} {
+      color: {{ section.settings.color_text }};
+    }
+
+    .announcement-bar--{{ section.id }} .announcement-bar__swiper-slide {
+      padding-left: calc(var(--pointer-element-min-height) + var(--space-xsmall));
+      padding-right: calc(var(--pointer-element-min-height) + var(--space-xsmall));
+    }
+  {% endif %}
+{% endstyle %}
+
+<full-width-element class="announcement-bar announcement-bar--{{ section.id }}" id="announcement-bar--{{ section.id }}" role="region" aria-label="{{ 'header.announcement' | t }}">
+  <div
+    class="announcement-bar__container copy--{{ section.settings.text_size }} type--{{ section.settings.font_style }} {% if section.settings.font_bold %}copy--bold{% endif %}"
+    style="background: {{ section.settings.color_bg }}; color: {{ section.settings.color_text }}; padding-top: {{ section.settings.padding_top_bottom }}px; padding-bottom: {{ section.settings.padding_top_bottom }}px;"
+  >
+    {%- if section.settings.animation_style == 'marquee' -%}
+      <div class="announcement-bar__marquee marquee marquee--pause-on-hover {% if section.settings.marquee_scroll_direction == 'left' %}marquee--reverse{% endif %}" id="announcement-bar">
+        <div class="marquee__content">
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+          {{ announcement_copy }}
+        </div>
+        <div class="marquee__content" aria-hidden="true">
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+          {{ announcement_copy_link_hidden }}
+        </div>
+      </div>
+    {%- elsif section.blocks.size > 1 -%}
+      {%- for block in section.blocks -%}
+        {%- if forloop.first -%}
+          <div class="announcement-bar__swiper-slide swiper-placeholder">
+            {%- render 'announcement-block-content', block: block -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      <swiper-container 
+        id="swiper-container-announcement-bar" class="announcement-bar__swiper-container"
+        ally-prev-slide-message="{{ 'slideshow.previous_slide' | t }}"
+        ally-next-slide-message="{{ 'slideshow.next_slide' | t }}"
+        auto-height="true"
+        autoplay-delay="{{ section.settings.autoplay_speed | times: 1000 }}"
+        autoplay-disable-on-interaction="true"
+        autoplay-pause-on-mouse-enter="true"
+        autoplay-stop-on-last-slide="false"
+        centered-slides="true"
+        effect="{{ section.settings.transition_style }}"
+        fade-effect-cross-fade="true"
+        focusable-elements="a"
+        init="false"
+        keyboard-enabled="true"
+        keyboard-only-in-viewport="true"
+        loop-prevents-sliding="false"
+        loop="true"
+        {% if section.settings.show_arrows %}
+          navigation="true"
+          navigation-next-el="#swiper-custom-button-next--{{ section.id  }}"
+          navigation-prev-el="#swiper-custom-button-prev--{{ section.id  }}"
+        {% endif %}
+        scroll-on-focus="true"
+        slides-per-view="1"
+        space-between="0"
+        speed="{{ section.settings.transition_speed | times: 1000 }}"
+      >
+        {%- for block in section.blocks -%}
+          <swiper-slide class="announcement-bar__swiper-slide block--slideshow-slide" {{ block.shopify_attributes }}>
+            {%- render 'announcement-block-content', block: block -%}
+          </swiper-slide>
+        {%- endfor -%}
+      </swiper-container>
+      {%- if section.settings.show_arrows -%}
+        <button
+          id="swiper-custom-button-next--{{ section.id  }}"
+          class="swiper-custom-button swiper-custom-button--next button--icon"
+        >
+          {%- render 'icons', icon: 'caret', size: '1rem' -%}
+        </button>
+        <button
+          id="swiper-custom-button-prev--{{ section.id  }}"
+          class="swiper-custom-button swiper-custom-button--prev button--icon"
+        >
+          {%- render 'icons', icon: 'caret', size: '1rem' -%}
+        </button>
+      {%- endif -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        <div class="announcement-bar__static" {{ block.shopify_attributes }}>
+          {%- render 'announcement-block-content', block: block -%}
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</full-width-element>
+
+<script src="{{ 'full-width-element.js' | asset_url }}" async></script>
+
+{%- if section.settings.animation_style == 'slideshow' or request.design_mode -%}
+  <script src="{{ 'vendor-swiper-element-bundle.min.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:announcement_bar.name",
+  "tag": "section",
+  "class": "section--announcement-bar",
+  "settings": [
+    {
+      "type": "color_background",
+      "id": "color_bg",
+      "label": "t:background.label",
+      "default": "linear-gradient(335deg, rgba(216, 241, 244, 1) 3%, rgba(186, 203, 247, 1) 90%)"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "t:font_color.label",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "font_style",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:typography.settings.font_style.option_body"
+        },
+        {
+          "value": "heading",
+          "label": "t:typography.settings.font_style.option_heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:typography.settings.font_style.option_accent"
+        }
+      ],
+      "default": "body",
+      "label": "t:typography.settings.font_style.label"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "large",
+          "label": "t:text.settings.text_size.option_large"
+        },
+        {
+          "value": "medium",
+          "label": "t:text.settings.text_size.option_medium"
+        },
+        {
+          "value": "small",
+          "label": "t:text.settings.text_size.option_small"
+        },
+        {
+          "value": "xsmall",
+          "label": "t:text.settings.text_size.option_xsmall"
+        }
+      ],
+      "default": "medium",
+      "label": "t:text.settings.text_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "font_bold",
+      "default": false,
+      "label": "t:typography.settings.bold_font.label"
+    },
+    {
+      "type": "select",
+      "id": "animation_style",
+      "options": [
+        {
+          "value": "slideshow",
+          "label": "t:announcement_bar.settings.animation_style.option_slideshow"
+        },
+        {
+          "value": "marquee",
+          "label": "t:announcement_bar.settings.animation_style.option_marquee"
+        }
+      ],
+      "default": "slideshow",
+      "label": "t:announcement_bar.settings.animation_style.label"
+    },
+    {
+      "type": "header",
+      "content": "t:slideshow.header_settings"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5,
+      "label": "t:slideshow.settings.autoplay_speed.label"
+    },
+    {
+      "type": "select",
+      "id": "transition_style",
+      "options": [
+        {
+          "value": "slide",
+          "label": "t:slideshow.settings.transition_style.option_slide"
+        },
+        {
+          "value": "fade",
+          "label": "t:slideshow.settings.transition_style.option_fade"
+        }
+      ],
+      "default": "slide",
+      "label": "t:slideshow.settings.transition_style.label"
+    },
+    {
+      "type": "range",
+      "id": "transition_speed",
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "default": 1,
+      "label": "t:slideshow.settings.transition_speed.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "t:slideshow.settings.show_arrows.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:marquee.header"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "label": "t:marquee.settings.marquee_speed.label",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "marquee_gap",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "label": "t:marquee.settings.marquee_gap.label"
+    },
+    {
+      "type": "select",
+      "id": "marquee_scroll_direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:marquee.settings.scroll_direction.option_left"
+        },
+        {
+          "value": "right",
+          "label": "t:marquee.settings.scroll_direction.option_right"
+        }
+      ],
+      "default": "right",
+      "label": "t:marquee.settings.scroll_direction.label"
+    },
+    {
+      "type": "header",
+      "content": "t:announcement_bar.settings.legacy_settings.header"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:announcement_bar.settings.legacy_settings.paragraph"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Welcome to our store",
+      "label": "t:text.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:link.label_optional"
+    },
+    {
+      "type": "header",
+      "content": "t:spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_bottom",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 10,
+      "label": "t:spacing.settings.padding_top_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "t:announcement_bar.blocks.announcement.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Welcome to our store",
+          "label": "t:text.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:link.label_optional"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:announcement_bar.name",
+      "blocks": [
+        {
+          "type": "announcement"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

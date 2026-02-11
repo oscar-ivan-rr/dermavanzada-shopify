@@ -1,0 +1,58 @@
+{% comment %}
+    Renders product sticky quick add header on product template
+
+    Accepts:
+    - add_to_cart_label: {String} The add to cart label text
+    - product: {Object} The product object
+    - product_form_id: {String} The product form id
+    - section_id: {String} The section id
+
+    Usage:
+    {%- render 'product-sticky-quick-add', product: product, product_form_id: product_form_id, section_id: section.id -%}
+{% endcomment %}
+{{ 'styles-component-product-sticky-quick-add.css' | asset_url | stylesheet_tag }}
+{%- assign quick_add_section_id = section_id | append: '-quick-add' -%}
+
+<sticky-header id="ProductQuickAdd" class="product-sticky-quick-add no-js-hidden motion-reduce" data-sticky-element-id="ProductQuickAdd">
+  <span class="title--xsmall type--{{ settings.product_title_font_style }} line-height--heading display--none--small-down">
+    {{ product.title | escape }}
+  </span>
+  <product-form class="product-sticky-quick-add__form-container">
+    {%- form 'product', product, id: quick_add_section_id, class: 'product-sticky-quick-add__form', novalidate: 'novalidate', data-type: 'add-to-cart-form', data-form-id: product_form_id -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <div data-error-message-wrapper role="alert" hidden>
+        <div class="flex flex--align-center">
+          {%- render 'icons', icon: 'error', class: 'form-message__icon space--mr--xsmall' -%}<span data-error-message class="form-message"></span>
+        </div>
+      </div>
+      {%- render 'product-variant-picker',
+        location: 'pdp-quick-add',
+        main_section_id: section_id,
+        product: product,
+        product_form_id: product_form_id,
+        section_id: quick_add_section_id,
+        update_url: true
+      -%}
+      <input min="1" id="ProductQuickAddQuantity-{{ product_form_id }}" name="quantity" value="1" class="display--hidden" type="hidden" />
+      <button
+        type="submit"
+        data-submit-button
+        class="product-sticky-quick-add__button"
+        {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>
+        <span class="space--mr--xsmall flex--none" data-submit-button-text>
+          {%- if product.selected_or_first_available_variant.available -%}
+            {{ add_to_cart_label }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </span>
+        <div data-button-price-container>
+          {{- cart.currency.symbol -}}
+          <span data-button-price>
+            {{- product.selected_or_first_available_variant.price | money_without_currency -}}
+          </span>
+        </div>
+      </button>
+    {%- endform -%}
+  </product-form>
+</sticky-header>

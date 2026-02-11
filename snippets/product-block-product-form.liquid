@@ -1,0 +1,88 @@
+{% comment %}
+    Renders product form within a section block
+
+    Accepts:
+    - add_to_cart_label: {String} The add to cart button label text
+    - block: {Object} The block object the snippet is being rendered in
+    - product: {Object} The product object
+    - product_available: {Boolean} Whether the product is available
+    - product_form_id: {String} The product form ID
+    - section_id: {String} The section ID
+    - show_gift_card_recipient: {Boolean} Whether to show the gift card recipient form
+    - show_pickup: {Boolean} Whether to show the pickup widget
+
+    Usage:
+    {%- render 'product-block-product-form', add_to_cart_label: add_to_cart_label, block: block, product: product, product_available: product_available, product_form_id: product_form_id, section_id: section.id -%}
+{% endcomment %}
+
+<div class="space--mt--small">
+  <product-form {% if template.name == 'product' %}id="main-product-form"{% endif %} data-hide-errors="{{ gift_card_recipient_feature_active }}">
+    {%- form 'product', product, id: section_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form', data-section: section_id, data-form-id: product_form_id -%}
+      {%- if show_gift_card_recipient and product.gift_card? -%}
+        {%- render 'gift-card-recipient-form',
+          product: product, 
+          form: form, 
+          section_id: section.id 
+        -%}
+      {%- endif -%}
+      {%- render 'product-buy-buttons',
+        add_to_cart_label: add_to_cart_label,
+        form: form,
+        product: product,
+        product_available: product_available,
+        product_form_id: product_form_id,
+        section_id: section_id,
+        show_dynamic_checkout: block.settings.show_dynamic_checkout,
+        show_pickup: false,
+        show_quantity_selector: block.settings.show_quantity_selector
+      -%}
+    {%- endform -%}
+  </product-form>
+  {%- if show_pickup -%}
+    {%- render 'product-pickup', product: product, product_available: product_available -%}
+  {%- endif -%}
+</div>
+
+<noscript>
+  {%- form 'product', product, id: product.id, novalidate: 'novalidate', return_to: 'back' -%}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" />
+
+    <div class="space--mb--medium">
+      {%- if product.variants.size <= 1 -%}
+        {%- for variant in product.variants -%}
+          <div class="copy--large">
+            {%- unless variant.title == "Default Title" -%}{{ variant.title }} - {%- endunless %}{{ variant.price | money }} {% unless variant.available %}{{ 'products.product.sold_out' | t }}{%- endunless -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <label class="space--mb--xsmall" for="{{ 'products.product.options' | t }}">
+          {{ 'products.product.options' | t }}
+        </label>
+        <div class="form-dropdown element--full-width">
+          <select name="id" id="{{ 'products.product.options' | t }}">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}"
+                {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %} {% unless variant.available %}disabled="disabled"{% endunless %}
+              >
+                {%- unless variant.title == "Default Title" -%}{{ variant.title }} - {%- endunless %}{{ variant.price | money }} {% unless variant.available %}{{ 'products.product.sold_out' | t }}{%- endunless -%}
+              </option>
+            {%- endfor -%}
+          </select>
+          {% render 'icons', icon: 'caret', class: 'form-dropdown__caret', size: '20' %}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="grid--3-columns space--gap--small">
+      <div>
+        <label class="space--mb--xsmall" for="Quantity-{{ product.id }}">
+          {{ 'products.product.quantity.label' | t }}
+        </label>
+        <input min="1" type="number" id="Quantity-{{ product.id }}" name="quantity" value="1" />
+      </div>
+      <button type="submit" class="flex--none space--mt--small element--full-width grid__item--span-2-columns">
+        {{ add_to_cart_label }}
+      </button>
+    </div>
+  {%- endform -%}
+</noscript>

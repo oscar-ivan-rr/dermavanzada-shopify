@@ -1,0 +1,991 @@
+{% comment %}#component#["settings/container-width","settings/heading","settings/media-height-2","settings/content-padding","settings/section-padding","settings/content-position","settings/button-without-url","blocks/background","settings/design-mode","layout/grid-freedom.layout-5","layout/grid-freedom.layout-6","settings/animation-settings"]#endcomponent#{% endcomment %}
+{% comment %}#component#["settings/container-width","settings/heading","settings/media-height-2","settings/content-padding","settings/section-padding","settings/content-position","settings/button-without-url","blocks/background","settings/design-mode","layout/grid-freedom.layout-5","layout/grid-freedom.layout-6","settings/animation-settings"]#endcomponent#{% endcomment %}
+{% liquid
+  assign object_loop = section.blocks | where: 'type', 'collection'
+  assign block_color = section.blocks | where: 'type', 'color' | first
+  if block_color != null
+    assign content_color = 'smi-content-color'
+  else
+    assign content_color = 'smi-color-' | append: section.settings.content_color_scheme
+  endif
+%}
+<style>
+    {% if block_color %}
+    {% endif %}
+  {% if block_color %}
+    {% assign cs = block_color.settings %}
+    #shopify-section-{{ section.id }} .smi-color-{{ section.settings.color_scheme }}{
+        --color-background: {{ cs.background_color.red }}, {{ cs.background_color.green }},{{ cs.background_color.blue }};
+        {% if cs.background_gradient_color == blank %}
+            --gradient-background: {{ cs.background_color }};
+        {% else %}
+            --gradient-background: {{ cs.background_gradient_color }};
+        {% endif %}
+        --color-foreground: {{ cs.text_color.red }}, {{ cs.text_color.green }},{{ cs.text_color.blue }};
+        --color-subtext: {{ cs.subtext_color.red }},{{ cs.subtext_color.green }},{{ cs.subtext_color.blue }};
+        --color-shadow: {{ cs.shadow_color.red }}, {{ cs.shadow_color.green }},{{ cs.shadow_color.blue }};
+    }
+    #shopify-section-{{ section.id }} .smi-content-color {
+        --color-background: {{ cs.content_background_color.red }}, {{ cs.content_background_color.green }},{{ cs.content_background_color.blue }};
+        {% if cs.content_background_gradient_color == blank %}
+            --gradient-background: {{ cs.content_background_color }};
+        {% else %}
+            --gradient-background: {{ cs.content_background_gradient_color }};
+        {% endif %}
+        --color-foreground: {{ cs.content_text_color.red }}, {{ cs.content_text_color.green }},{{ cs.content_text_color.blue }};
+        --color-subtext: {{ cs.content_subtext_color.red }},{{ cs.content_subtext_color.green }},{{ cs.content_subtext_color.blue }};
+        --color-button: {{ cs.content_solid_background_button_color.red }}, {{ cs.content_solid_background_button_color.green }},{{ cs.content_solid_background_button_color.blue }};
+        --color-button-text: {{ cs.content_solid_button_label_color.red }}, {{ cs.content_solid_button_label_color.green }},{{ cs.content_solid_button_label_color.blue }};
+        --color-secondary-button-text: {{ cs.content_outline_button_color.red }}, {{ cs.content_outline_button_color.green }},{{ cs.content_outline_button_color.blue }};
+        --color-shadow: {{ cs.content_shadow_color.red }}, {{ cs.content_shadow_color.green }},{{ cs.content_shadow_color.blue }};
+    }
+{% endif %}
+  #shopify-section-{{ section.id }}{
+      --section-padding-top: {{ section.settings.padding_top }}px;
+--section-padding-bottom: {{ section.settings.padding_bottom }}px;
+      --heading-alignment: {%- liquid
+    case  section.settings.heading_alignment
+        when 'left'
+         echo 'start'
+        when 'right'
+         echo 'end'
+        else
+         echo 'center'
+    endcase
+-%};
+      --padding-content-y: {{ section.settings.top_bottom_padding | default: 24 }}px;
+      --padding-content-x: {{ section.settings.left_right_padding | default: 24 }}px;
+  }
+</style>
+<link rel="stylesheet" type="text/css" href="{{ 'smi-layout-grid.min.css' | asset_url }}" media="screen" onload="this.onload=null;this.media='all'">
+<link rel="stylesheet" type="text/css" href="{{ 'smi-collection-list-item-2.min.css' | asset_url }}" media="screen" onload="this.onload=null;this.media='all'">
+<div
+  id="smi-{{ section.id }}"
+  class="smi-{{ section.id }} smi-section__inner smi-gradient smi-section-collection-list-12 smi-color-{{ section.settings.color_scheme }}"
+  data-section="collection-list-12"
+  data-name="✧Collection list 12"
+>
+  
+  {% liquid
+    assign background_block = section.blocks | where: 'type', 'background' | first
+    if background_block
+      render 'smi-background'
+    endif
+  %}
+  <div class="smi-container">{%-liquid
+    if settings.smi_animations_reveal_on_scroll != nil
+        assign animation_scroll = settings.smi_animations_reveal_on_scroll
+    else
+        assign global_settings = shop.metafields.smind.settings.value
+        assign animation_scroll = global_settings.revealOnScroll
+    endif
+-%}
+<div class="smi-heading-component smi-heading-component--align-{{section.settings.heading_alignment}} smi-link-wrapper" {{- block.shopify_attributes -}}    >
+  {% liquid
+    assign heading = section.settings.heading | strip
+    assign sub_heading = section.settings.sub_heading | strip
+    assign description = section.settings.description | strip
+  %}
+  <div class="smi-heading-inner
+    {%- if animation_scroll %} smi-scroll-trigger smi-animate--slide-in{% endif -%}
+    {%- if heading != blank or sub_heading != blank or description != blank %} smi-mb-xxl{% endif -%}
+    ">
+        {%- assign sub_heading = section.settings.sub_heading | strip -%}
+{% if sub_heading != blank %}
+    <p class="smi-text-sub smi-mb-xxs smi-heading-component__subheading" data-type="subheading" data-key="s.subheading">{{- sub_heading -}}</p>
+{% endif %} 
+        {%- assign description = section.settings.description | strip -%}
+{%- assign heading = section.settings.heading | strip -%}
+{% if heading != blank %}
+    <h2 class="{{ section.settings.heading_size }} {% if description != blank %}smi-mb-sm{% endif %} smi-heading-component__heading" data-type="heading" data-key="s.heading">{{- heading -}}</h2>
+{% endif %} 
+        {%- assign description = section.settings.description | strip -%}
+{% if description != blank %}
+    <div class="smi-text-md smi-heading-component__description smi-format-content" data-type="description" data-key="s.description">{{ description }}</div>
+{% endif %}
+    </div>
+</div>
+</div>
+  <div
+    class="{%- liquid
+      echo "smi-section-collection-list-12__main"
+      echo ' smi-' | append: section.settings.full_width
+    -%}
+    "
+  >
+    {%-liquid
+    if settings.smi_animations_reveal_on_scroll != nil
+        assign animation_scroll = settings.smi_animations_reveal_on_scroll
+    else
+        assign global_settings = shop.metafields.smind.settings.value
+        assign animation_scroll = global_settings.revealOnScroll
+    endif
+-%}
+{% liquid
+    assign st = section.settings
+    case section.settings.media_height
+        when 'xxs'
+            assign media_height_md = '370px'
+            assign media_height_xs = '200px'
+        when 'xs'
+            assign media_height_md = '420px'
+            assign media_height_xs = '260px'
+        when 's'
+            assign media_height_md = '480px'
+            assign media_height_xs = '330px'
+        when 'm'
+            assign media_height_md = '560px'
+            assign media_height_xs = '410px'
+        when 'l'
+            assign media_height_md = '680px'
+            assign media_height_xs = '490px'
+    endcase
+    assign index = 0
+%}
+<style>
+    #shopify-section-{{ section.id }}{
+        --media-height-xs: {{ media_height_xs }};
+        --media-height-md: {{ media_height_md }};
+    }
+</style>
+<div
+  class="
+    {%- liquid
+      echo ' smi-layout-grid-freedom--4 smi-grid-flex smi-media-wrapper'
+      if section.settings.enable_spacing_between_items == false
+          echo ' smi-layout-grid-freedom--gap-0'
+      endif
+      if animation_scroll
+        echo ' smi-scroll-trigger smi-animate--slide-in smi-animate-order-1'
+      endif
+    -%}
+  "
+>
+  <div class="smi-grid-100 smi-lgf-h-100 smi-lgf-h-xs-auto smi-grid-flex">
+    <div class="smi-lgf-item smi-grid-100 smi-grid-md-60 smi-lgf-h-50 smi-border smi-shadow">{%- if object_loop[index] %}
+  {% render 'smi-collection-list-item-2',
+          forloop: forloop,
+          block: object_loop[index],
+          classes_position_button: classes_position_button,
+          image_width: image_width,
+          sizes: sizes,
+          content_color: content_color,
+          shopify_attributes: block.shopify_attributes,
+          media_height: false
+  %}
+  {% assign index = index | plus: 1 %}
+{% endif -%}</div>
+    <div class="{%- liquid
+      echo 'smi-lgf-item smi-grid-100 smi-grid-md-40 smi-lgf-h-50 smi-border smi-shadow'
+      if st.layout_style == '2'
+        echo ' smi-order-first'
+      endif
+    -%}">{%- if object_loop[index] %}
+  {% render 'smi-collection-list-item-2',
+          forloop: forloop,
+          block: object_loop[index],
+          classes_position_button: classes_position_button,
+          image_width: image_width,
+          sizes: sizes,
+          content_color: content_color,
+          shopify_attributes: block.shopify_attributes,
+          media_height: false
+  %}
+  {% assign index = index | plus: 1 %}
+{% endif -%}</div>
+    <div class="{%- liquid
+      echo 'smi-lgf-item smi-grid-100 smi-grid-md-40 smi-lgf-h-50 smi-border smi-shadow'
+      if st.layout_style == '2'
+        echo ' smi-order-last'
+      endif
+    -%}">{%- if object_loop[index] %}
+  {% render 'smi-collection-list-item-2',
+          forloop: forloop,
+          block: object_loop[index],
+          classes_position_button: classes_position_button,
+          image_width: image_width,
+          sizes: sizes,
+          content_color: content_color,
+          shopify_attributes: block.shopify_attributes,
+          media_height: false
+  %}
+  {% assign index = index | plus: 1 %}
+{% endif -%}</div>
+    <div class="smi-lgf-item smi-grid-100 smi-grid-md-60 smi-lgf-h-50 smi-border smi-shadow">{%- if object_loop[index] %}
+  {% render 'smi-collection-list-item-2',
+          forloop: forloop,
+          block: object_loop[index],
+          classes_position_button: classes_position_button,
+          image_width: image_width,
+          sizes: sizes,
+          content_color: content_color,
+          shopify_attributes: block.shopify_attributes,
+          media_height: false
+  %}
+  {% assign index = index | plus: 1 %}
+{% endif -%}</div>
+  </div>
+</div>
+<script type="text/javascript">
+  window.smind?.initializeWhenReady(()=>{
+    const sectionEl = document.getElementById('smi-{{ section.id }}')
+    const element = sectionEl.querySelector('.smi-layout-grid-freedom--gap-0')
+    if(element){
+      window.smind.isBorderRadius(element)
+    }
+  },['isBorderRadius'])
+</script>
+  </div>
+</div>{%comment%}#includeFile#assets/smi-layout-grid.min.css,assets/smi-collection-list-item-2.min.css,snippets/smi-collection-list-item-2.liquid#endIncludeFile#{%endcomment%}
+<div class="smi-d-none smi-basdico-iftem">&nbsp; </div>
+{% schema %}
+{
+	"name": "✧Collection list 12-3",
+	"tag": "section",
+	"class": "smi-section smi-pofds-itegm smi-collection-list-12",
+	"enabled_on": {
+		"templates": [
+			"*"
+		],
+		"groups": [
+			"custom.template"
+		]
+	},
+	"settings": [
+		{
+			"type": "select",
+			"id": "full_width",
+			"label": "Layout",
+			"options": [
+				{
+					"value": "container",
+					"label": "Boxed"
+				},
+				{
+					"value": "container-fluid",
+					"label": "Full width"
+				},
+				{
+					"value": "container-fluid-no-padding",
+					"label": "Full width (no padding)"
+				}
+			],
+			"default": "container"
+		},
+		{
+			"type": "checkbox",
+			"id": "enable_spacing_between_items",
+			"label": "Enable spacing between items",
+			"default": true
+		},
+		{
+			"type": "inline_richtext",
+			"id": "sub_heading",
+			"label": "Subheading",
+			"default": "URNA CRAS MAURIS"
+		},
+		{
+			"type": "inline_richtext",
+			"id": "heading",
+			"label": "Heading",
+			"default": "Happy Customers Say"
+		},
+		{
+			"type": "select",
+			"id": "heading_size",
+			"label": "Heading size",
+			"options": [
+				{
+					"value": "smi-h4",
+					"label": "XS"
+				},
+				{
+					"value": "smi-h3",
+					"label": "S"
+				},
+				{
+					"value": "smi-h2",
+					"label": "M"
+				},
+				{
+					"value": "smi-h1",
+					"label": "L"
+				}
+			],
+			"default": "smi-h2"
+		},
+		{
+			"type": "richtext",
+			"id": "description",
+			"label": "Description",
+			"default": "<p>Commodo lorem morbi aliquam dui turpis. Iaculis pretium posuere nulla tincidunt blandit. A at elementum faucibus integer.</p>"
+		},
+		{
+			"type": "text_alignment",
+			"id": "heading_alignment",
+			"label": "Heading alignment",
+			"default": "center"
+		},
+		{
+			"type": "select",
+			"id": "media_height",
+			"label": "Media height",
+			"options": [
+				{
+					"value": "xxs",
+					"label": "XXS"
+				},
+				{
+					"value": "xs",
+					"label": "XS"
+				},
+				{
+					"value": "s",
+					"label": "S"
+				},
+				{
+					"value": "m",
+					"label": "M"
+				},
+				{
+					"value": "l",
+					"label": "L"
+				}
+			],
+			"default": "m"
+		},
+		{
+			"type": "header",
+			"content": "Content padding"
+		},
+		{
+			"type": "range",
+			"id": "left_right_padding",
+			"min": 10,
+			"max": 60,
+			"step": 2,
+			"default": 24,
+			"unit": "px",
+			"label": "Left-right padding"
+		},
+		{
+			"type": "range",
+			"id": "top_bottom_padding",
+			"min": 10,
+			"max": 60,
+			"step": 2,
+			"default": 24,
+			"unit": "px",
+			"label": "Top-bottom padding"
+		},
+		{
+			"type": "select",
+			"id": "layout_style",
+			"label": "Layout style",
+			"options": [
+				{
+					"value": "1",
+					"label": "1"
+				},
+				{
+					"value": "2",
+					"label": "2"
+				}
+			],
+			"default": "1"
+		},
+		{
+			"type": "header",
+			"content": "Color"
+		},
+		{
+			"type": "select",
+            "options": [
+                {
+                    "value": "scheme_1",
+                    "label": "Scheme 1"
+                },
+                {
+                    "value": "scheme_2",
+                    "label": "Scheme 2"
+                },
+                {
+                    "value": "scheme_3",
+                    "label": "Scheme 3"
+                },
+                {
+                    "value": "scheme_4",
+                    "label": "Scheme 4"
+                },
+                {
+                    "value": "scheme_5",
+                    "label": "Scheme 5"
+                },
+                {
+                    "value": "scheme_6",
+                    "label": "Scheme 6"
+                },
+                {
+                    "value": "scheme_7",
+                    "label": "Scheme 7"
+                },
+                {
+                    "value": "scheme_8",
+                    "label": "Scheme 8"
+                },
+                {
+                    "value": "scheme_9",
+                    "label": "Scheme 9"
+                },
+                {
+                    "value": "scheme_10",
+                    "label": "Scheme 10"
+                }
+            ],
+			"id": "color_scheme",
+			"label": "Section color scheme",
+			"info": "This color scheme applies to the border and shadow of cards. [Learn more](https://docs.smind.io/guides/color-block-and-color-scheme#how-to-configure-border-and-shadow-colors-in-sections-with-two-color-schemes)"
+		},
+		{
+			"type": "select",
+            "options": [
+                {
+                    "value": "scheme_1",
+                    "label": "Scheme 1"
+                },
+                {
+                    "value": "scheme_2",
+                    "label": "Scheme 2"
+                },
+                {
+                    "value": "scheme_3",
+                    "label": "Scheme 3"
+                },
+                {
+                    "value": "scheme_4",
+                    "label": "Scheme 4"
+                },
+                {
+                    "value": "scheme_5",
+                    "label": "Scheme 5"
+                },
+                {
+                    "value": "scheme_6",
+                    "label": "Scheme 6"
+                },
+                {
+                    "value": "scheme_7",
+                    "label": "Scheme 7"
+                },
+                {
+                    "value": "scheme_8",
+                    "label": "Scheme 8"
+                },
+                {
+                    "value": "scheme_9",
+                    "label": "Scheme 9"
+                },
+                {
+                    "value": "scheme_10",
+                    "label": "Scheme 10"
+                }
+            ],
+			"id": "content_color_scheme",
+			"label": "Content color scheme",
+			"info": "How to use “Color block” and “Color scheme” [learn more](https://docs.smind.io/guides/color-block-and-color-scheme)"
+		},
+		{
+			"type": "header",
+			"content": "Section padding"
+		},
+		{
+			"type": "range",
+			"id": "padding_top",
+			"min": 0,
+			"max": 200,
+			"step": 2,
+			"unit": "px",
+			"label": "Top padding",
+			"default": 50
+		},
+		{
+			"type": "range",
+			"id": "padding_bottom",
+			"min": 0,
+			"max": 200,
+			"step": 2,
+			"unit": "px",
+			"label": "Bottom padding",
+			"default": 50
+		}
+	],
+	"blocks": [
+		{
+			"name": "Collection",
+			"type": "collection",
+			"limit": 4,
+			"settings": [
+				{
+					"type": "collection",
+					"id": "collection",
+					"label": "Collection"
+				},
+				{
+					"type": "image_picker",
+					"id": "image",
+					"label": "Image",
+					"info": "Defaults by collection image"
+				},
+				{
+					"type": "color_background",
+					"id": "image_overlay",
+					"label": "Image overlay"
+				},
+				{
+					"type": "header",
+					"content": "Content"
+				},
+				{
+					"type": "inline_richtext",
+					"id": "subheading",
+					"label": "Subheading"
+				},
+				{
+					"type": "inline_richtext",
+					"id": "heading",
+					"label": "Heading",
+					"info": "Defaults by collection title"
+				},
+				{
+					"type": "select",
+					"id": "heading_size",
+					"label": "Heading size",
+					"options": [
+						{
+							"value": "smi-h6",
+							"label": "XS"
+						},
+						{
+							"value": "smi-h5",
+							"label": "S"
+						},
+						{
+							"value": "smi-h4",
+							"label": "M"
+						},
+						{
+							"value": "smi-h3",
+							"label": "L"
+						}
+					],
+					"default": "smi-h4"
+				},
+				{
+					"type": "richtext",
+					"id": "description",
+					"label": "Description"
+				},
+				{
+					"type": "select",
+					"id": "desktop_content_position",
+					"label": "Desktop content position",
+					"options": [
+						{
+							"value": "start_start",
+							"label": "Top left"
+						},
+						{
+							"value": "start_center",
+							"label": "Top center"
+						},
+						{
+							"value": "start_end",
+							"label": "Top right"
+						},
+						{
+							"value": "center_start",
+							"label": "Middle left"
+						},
+						{
+							"value": "center_center",
+							"label": "Middle center"
+						},
+						{
+							"value": "center_end",
+							"label": "Middle right"
+						},
+						{
+							"value": "end_start",
+							"label": "Bottom left"
+						},
+						{
+							"value": "end_center",
+							"label": "Bottom center"
+						},
+						{
+							"value": "end_end",
+							"label": "Bottom right"
+						}
+					],
+					"default": "center_start"
+				},
+				{
+					"type": "select",
+					"id": "mobile_content_position",
+					"label": "Mobile content position",
+					"options": [
+						{
+							"value": "start_start",
+							"label": "Top left"
+						},
+						{
+							"value": "start_center",
+							"label": "Top center"
+						},
+						{
+							"value": "start_end",
+							"label": "Top right"
+						},
+						{
+							"value": "center_start",
+							"label": "Middle left"
+						},
+						{
+							"value": "center_center",
+							"label": "Middle center"
+						},
+						{
+							"value": "center_end",
+							"label": "Middle right"
+						},
+						{
+							"value": "end_start",
+							"label": "Bottom left"
+						},
+						{
+							"value": "end_center",
+							"label": "Bottom center"
+						},
+						{
+							"value": "end_end",
+							"label": "Bottom right"
+						}
+					],
+					"default": "center_start"
+				},
+				{
+					"type": "url",
+					"id": "link",
+					"label": "Link",
+					"info": "Default to collection URL"
+				},
+				{
+					"type": "header",
+					"content": "Button"
+				},
+				{
+					"type": "text",
+					"id": "button_label",
+					"label": "Button label",
+					"info": "Leave the label blank to hide the button."
+				},
+				{
+					"type": "select",
+					"id": "button_style",
+					"label": "Button style",
+					"options": [
+						{
+							"value": "solid",
+							"label": "Solid"
+						},
+						{
+							"value": "solid_arrow",
+							"label": "Solid & arrow"
+						},
+						{
+							"value": "outline",
+							"label": "Outline"
+						},
+						{
+							"value": "outline_arrow",
+							"label": "Outline & arrow"
+						},
+						{
+							"value": "text",
+							"label": "Text"
+						},
+						{
+							"value": "text_arrow",
+							"label": "Text & arrow"
+						}
+					],
+					"default": "solid"
+				}
+			]
+		},
+		{
+			"name": "Color",
+			"limit": 1,
+			"type": "color",
+			"settings": [
+				{
+					"type": "paragraph",
+					"content": "How to use “Color block” and “Color scheme” [learn more](https://docs.smind.io/guides/color-block-and-color-scheme)"
+				},
+				{
+					"type": "header",
+					"content": "Section"
+				},
+				{
+					"type": "color",
+					"id": "background_color",
+					"default": "#F3F3F3",
+					"label": "Background"
+				},
+				{
+					"type": "color_background",
+					"id": "background_gradient_color",
+					"label": "Background gradient",
+					"info": "Background gradient replaces background where possible."
+				},
+				{
+					"type": "color",
+					"id": "text_color",
+					"default": "#121212",
+					"label": "Text"
+				},
+				{
+					"type": "color",
+					"id": "subtext_color",
+					"default": "#121212",
+					"label": "Subtext"
+				},
+				{
+					"type": "color",
+					"id": "shadow_color",
+					"default": "#121212",
+					"label": "Shadow"
+				},
+				{
+					"type": "paragraph",
+					"content": "This color scheme applies to the border and shadow of cards. [Learn more](https://docs.smind.io/guides/color-block-and-color-scheme#how-to-configure-border-and-shadow-colors-in-sections-with-two-color-schemes)"
+				},
+				{
+					"type": "header",
+					"content": "Content"
+				},
+				{
+					"type": "color",
+					"id": "content_text_color",
+					"default": "#121212",
+					"label": "Text"
+				},
+				{
+					"type": "color",
+					"id": "content_subtext_color",
+					"default": "#121212",
+					"label": "Subtext"
+				},
+				{
+					"type": "color",
+					"id": "content_solid_background_button_color",
+					"default": "#121212",
+					"label": "Solid button background"
+				},
+				{
+					"type": "color",
+					"id": "content_solid_button_label_color",
+					"default": "#FFFFFF",
+					"label": "Solid button label"
+				},
+				{
+					"type": "color",
+					"id": "content_outline_button_color",
+					"default": "#121212",
+					"label": "Outline buttton"
+				},
+				{
+					"type": "color",
+					"id": "content_shadow_color",
+					"default": "#121212",
+					"label": "Shadow"
+				}
+			]
+		},
+		{
+			"name": "Background",
+			"limit": 1,
+			"type": "background",
+			"settings": [
+				{
+					"type": "color",
+					"id": "background_simple",
+					"label": "Background section"
+				},
+				{
+					"type": "image_picker",
+					"id": "image",
+					"label": "Image"
+				},
+				{
+					"type": "image_picker",
+					"id": "image_mobile",
+					"label": "Mobile image (optional)"
+				},
+				{
+					"type": "select",
+					"id": "animation",
+					"label": "Image animation",
+					"options": [
+						{
+							"label": "None",
+							"value": "none"
+						},
+						{
+							"label": "Ambient movement",
+							"value": "ambient_movement"
+						},
+						{
+							"label": "Parallax",
+							"value": "parallax"
+						}
+					],
+					"default": "none"
+				},
+				{
+					"type": "header",
+					"content": "Video background"
+				},
+				{
+					"type": "video",
+					"id": "video",
+					"label": "Upload video"
+				},
+				{
+					"type": "video_url",
+					"id": "video_url",
+					"label": "Video URL",
+					"accept": [
+						"youtube",
+						"vimeo"
+					]
+				},
+				{
+					"type": "color_background",
+					"id": "background_overlay",
+					"label": "Overlay background"
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "✧Collection list 12-3",
+			"settings": {
+				"full_width": "container",
+				"enable_spacing_between_items": true,
+				"sub_heading": "",
+				"heading": "Shop by categories",
+				"heading_size": "smi-h2",
+				"description": "",
+				"heading_alignment": "center",
+				"media_height": "l",
+				"left_right_padding": 24,
+				"top_bottom_padding": 24,
+				"layout_style": "2",
+				"padding_top": 50,
+				"padding_bottom": 50,
+				"color_scheme": "scheme_2",
+				"content_color_scheme": "scheme_4"
+			},
+			"blocks": [
+				{
+					"type": "collection",
+					"settings": {
+						"collection": "swim",
+						"image": "",
+						"image_overlay": "",
+						"subheading": "",
+						"heading": "Timeless classics, modern twists",
+						"heading_size": "smi-h4",
+						"description": "<p><em>10 products</em></p>",
+						"desktop_content_position": "center_center",
+						"mobile_content_position": "center_center",
+						"link": null,
+						"button_label": "Shop now",
+						"button_style": "text"
+					}
+				},
+				{
+					"type": "collection",
+					"settings": {
+						"collection": "swimsuit",
+						"image": "",
+						"image_overlay": "",
+						"subheading": "",
+						"heading": "Shop the trends",
+						"heading_size": "smi-h4",
+						"description": "<p><em>6 products</em></p>",
+						"desktop_content_position": "center_center",
+						"mobile_content_position": "center_center",
+						"link": null,
+						"button_label": "Shop now",
+						"button_style": "text"
+					}
+				},
+				{
+					"type": "collection",
+					"settings": {
+						"collection": "swimsuit",
+						"image": "",
+						"image_overlay": "",
+						"subheading": "",
+						"heading": "Be the trendsetter",
+						"heading_size": "smi-h4",
+						"description": "<p><em>5 products</em></p>",
+						"desktop_content_position": "center_center",
+						"mobile_content_position": "center_center",
+						"link": null,
+						"button_label": "Shop now",
+						"button_style": "text"
+					}
+				},
+				{
+					"type": "collection",
+					"settings": {
+						"collection": "swim",
+						"image": "",
+						"image_overlay": "",
+						"subheading": "",
+						"heading": "Your body, your canvas",
+						"heading_size": "smi-h4",
+						"description": "<p><em>8 products</em></p>",
+						"desktop_content_position": "center_center",
+						"mobile_content_position": "center_center",
+						"link": null,
+						"button_label": "Shop now",
+						"button_style": "text"
+					}
+				},
+				{
+					"type": "color",
+					"settings": {
+						"background_color": "#fcf8f5",
+						"background_gradient_color": "",
+						"text_color": "#000000",
+						"subtext_color": "#000000",
+						"shadow_color": "#000000",
+						"content_text_color": "#ffffff",
+						"content_subtext_color": "#ffffff",
+						"content_solid_background_button_color": "#ffffff",
+						"content_solid_button_label_color": "#63513f",
+						"content_outline_button_color": "#ffffff",
+						"content_shadow_color": "#ffffff"
+					}
+				}
+			]
+		}
+	]
+}
+{% endschema %}
+

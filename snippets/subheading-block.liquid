@@ -1,0 +1,15 @@
+{% comment %}
+    Renders a subheading block
+
+    Accepts:
+    - block: {Object} Block object
+    - class: {String} Additional classes to add to the block
+    - index: {Integer} Block position. Used for step in animations
+
+    Usage:
+    {%- render 'subheading-block', block: block, class: 'class-name', index: forloop.index -%}
+{% endcomment %}
+
+<h3 class="subheading-block {{ class }} type--accent container--copy-max-width copy--{{ block.settings.subheading_size }} {% if block.settings.subheading_bold %}copy--bold{% endif %}" style="--i: {{ index }}" {{ block.shopify_attributes }}>
+  {{ block.settings.subheading | escape }}
+</h3>

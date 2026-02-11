@@ -1,0 +1,24 @@
+{% comment %}
+    Renders the content from a announcement bar block
+
+    Accepts:
+    - block: {Object} Block object
+    - link_is_hidden: {Boolean} If the link should be hidden for accessibility because it's a repeated block for marquees
+
+    Usage:
+    {%- render 'announcement-block-content', block: block, link_is_hidden: true -%}
+{% endcomment %}
+
+{%- if block.settings.link != blank -%}
+  <a
+    href="{{ block.settings.link }}"
+    class="announcement-bar__link link--with-arrow line-height--heading display--block" {% if link_is_hidden %}tabindex="-1"{% endif %}
+  >
+    {{ block.settings.heading | escape }}
+    {%- render 'icons', icon: 'arrow', size: '1em', class: 'link__arrow' -%}
+  </a>
+{%- else -%}
+  <span class="line-height--heading display--block">
+    {{ block.settings.heading | escape }}
+  </span>
+{%- endif -%}

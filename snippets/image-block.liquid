@@ -1,0 +1,34 @@
+{% comment %}
+    Renders an image block
+
+    Accepts:
+    - block: {Object} Block object
+    - class: {String} Additional classes to add to the block
+    - index: {Integer} Block position. Used for step in animations
+
+    Usage:
+    {%- render 'image-block', block: block, class: 'class-name', index: forloop.index -%}
+{% endcomment %}
+
+{%- liquid
+  assign image_style = 'max-width: ' | append: block.settings.image_max_width | append: 'px;'
+  assign image_class = 'display--inline-block element--full-width'
+-%}
+<div class="image-block {{ class }}" style="--i: {{ index }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.image -%}
+    {%- if block.settings.image_text and block.settings.image_text_title -%}
+      <h2 class="display--hidden">
+        {{ block.settings.image_text }}
+      </h2>
+    {%- elsif block.settings.image_text -%}
+      <h3 class="display--hidden">
+        {{ block.settings.image_text }}
+      </h3>
+    {%- endif -%}
+    {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: style: image_style, class: image_class, alt: block.settings.image.alt, loading: 'lazy' }}
+  {%- else -%}
+    <div class="{{ image_class }}" style="{{ image_style }}">
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+  {%- endif -%}
+</div>

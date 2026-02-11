@@ -1,0 +1,670 @@
+{{ 'styles-component-countdown-timer.css' | asset_url | stylesheet_tag }}
+
+<div class="js-countdown-timer-wrapper color--underneath-{{ section.settings.background_color_scheme }}">
+  {%- if section.settings.edge_style contains "top" -%}
+    <div class="element--edge-wrapper">
+      <div class="element--{{ section.settings.edge_style }} color--bg-{{ section.settings.color_scheme }}"></div>
+    </div>
+  {%- endif -%}
+  <div class="color--bg-{{ section.settings.color_scheme }}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+    <div class="countdown-timer countdown-timer--{{ section.id }} animate animate--{{ section.settings.text_animation }}">
+      <div class="countdown-timer__container {% if section.settings.layout == 'stacked' %}countdown-timer__container--stacked{% elsif section.settings.layout == 'timer-on-right' %}countdown-timer__container--timer-on-right{% else %}countdown-timer__container--timer-on-left{% endif %} content-box content-box--text-align-{{ section.settings.text_alignment_desktop }} content-box--text-align-{{ section.settings.text_alignment_mobile }}--medium-down container--page">
+        <div class="countdown-timer__blocks countdown-timer__blocks--stacked {% unless section.settings.layout == 'stacked' %}display--none--medium-up{% endunless %}">
+          {%- liquid 
+            assign timer_block_classes = 'flex--align-' | append: section.settings.text_alignment_desktop | append: ' flex-align--' | append: section.settings.text_alignment_mobile | append: '--medium-down'
+            for block in section.blocks
+              case block.type
+                when 'buttons'
+                  render 'buttons-block', block: block, index: forloop.index
+                when 'heading'
+                  render 'heading-block', block: block, index: forloop.index
+                when 'image'
+                  render 'image-block', block: block, index: forloop.index
+                when 'link'
+                  render 'link-block', block: block, index: forloop.index
+                when 'subheading'
+                  render 'subheading-block', block: block, index: forloop.index
+                when 'text'
+                  render 'text-block', block: block, index: forloop.index
+                when 'timer'
+                  render 'timer-block', block: block, class: timer_block_classes, layout: section.settings.layout, section_id: section.id
+              endcase
+            endfor 
+          -%}
+        </div>
+        {%- unless section.settings.layout == 'stacked' -%}
+          <div class="countdown-timer__blocks countdown-timer__blocks--2-columns display--none--medium-down">
+            {%- liquid 
+              for block in section.blocks
+                case block.type
+                  when 'buttons'
+                    render 'buttons-block', block: block, index: forloop.index
+                  when 'heading'
+                    render 'heading-block', block: block, index: forloop.index
+                  when 'image'
+                    render 'image-block', block: block, index: forloop.index
+                  when 'link'
+                    render 'link-block', block: block, index: forloop.index
+                  when 'subheading'
+                    render 'subheading-block', block: block, index: forloop.index
+                  when 'text'
+                    render 'text-block', block: block, index: forloop.index
+                endcase
+              endfor 
+            -%}
+          </div>
+          {%- liquid
+            for block in section.blocks
+              if block.type == 'timer'
+                render 'timer-block', block: block, class: 'display--none--medium-down', layout: section.settings.layout, section_id: section.id
+              endif
+            endfor
+          -%}
+        {%- endunless -%}
+      </div>
+    </div>
+  </div>
+  {%- if section.settings.edge_style contains 'bottom' -%}
+    <div class="element--edge-wrapper">
+      <div class="element--{{ section.settings.edge_style }} color--bg-{{ section.settings.color_scheme }}"></div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:countdown_timer.name",
+  "tag": "section",
+  "class": "section--countdown-timer",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:countdown_timer.paragraph"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "t:countdown_timer.settings.layout.option_stacked"
+        },
+        {
+          "value": "timer-on-left",
+          "label": "t:countdown_timer.settings.layout.option_timer_on_left"
+        },
+        {
+          "value": "timer-on-right",
+          "label": "t:countdown_timer.settings.layout.option_timer_on_right"
+        }
+      ],
+      "default": "timer-on-right",
+      "label": "t:countdown_timer.settings.layout.label",
+      "info": "t:countdown_timer.settings.layout.info"
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment_desktop",
+      "label": "t:text.settings.text_alignment.label_desktop",
+      "default": "left"
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment_mobile",
+      "label": "t:text.settings.text_alignment.label_mobile",
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:animations.settings.text_animation.option_none"
+        },
+        {
+          "value": "fade-in",
+          "label": "t:animations.settings.text_animation.option_fade_in"
+        }
+      ],
+      "default": "fade-in",
+      "label": "t:animations.settings.text_animation.label"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:color_scheme.option_default"
+        },
+        {
+          "value": "inverse",
+          "label": "t:color_scheme.option_inverse"
+        },
+        {
+          "value": "primary",
+          "label": "t:color_scheme.option_accent_1"
+        },
+        {
+          "value": "secondary",
+          "label": "t:color_scheme.option_accent_2"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:color_scheme.option_accent_3"
+        },
+        {
+          "value": "quaternary",
+          "label": "t:color_scheme.option_accent_4"
+        },
+        {
+          "value": "quinary",
+          "label": "t:color_scheme.option_accent_5"
+        },
+        {
+          "value": "senary",
+          "label": "t:color_scheme.option_accent_6"
+        }
+      ],
+      "default": "default",
+      "label": "t:color_scheme.label"
+    },
+    {
+      "type": "header",
+      "content": "t:borders.name"
+    },
+    {
+      "type": "select",
+      "id": "edge_style",
+      "options": [
+        {
+          "value": "edge-solid-angle-top-up",
+          "label": "t:borders.settings.border_style.option_angled_up_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-angle-top-down",
+          "label": "t:borders.settings.border_style.option_angled_down_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-waves-angle-top-up",
+          "label": "t:borders.settings.border_style.option_waves_angled_up_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-waves-angle-top-down",
+          "label": "t:borders.settings.border_style.option_waves_angled_down_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-even-waves-top-1",
+          "label": "t:borders.settings.border_style.option_even_waves_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-even-waves-top-1-reverse",
+          "label": "t:borders.settings.border_style.option_even_waves_reverse_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-uneven-waves-top-1",
+          "label": "t:borders.settings.border_style.option_uneven_waves_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-uneven-waves-top-1-reverse",
+          "label": "t:borders.settings.border_style.option_uneven_waves_reverse_top",
+          "group": "t:borders.settings.border_style.group_top"
+        },
+        {
+          "value": "edge-solid-angle-bottom-up",
+          "label": "t:borders.settings.border_style.option_angled_up_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-angle-bottom-down",
+          "label": "t:borders.settings.border_style.option_angled_down_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-waves-angle-bottom-up",
+          "label": "t:borders.settings.border_style.option_waves_angled_up_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-waves-angle-bottom-down",
+          "label": "t:borders.settings.border_style.option_waves_angled_down_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-even-waves-bottom-1",
+          "label": "t:borders.settings.border_style.option_even_waves_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-even-waves-bottom-1-reverse",
+          "label": "t:borders.settings.border_style.option_even_waves_reverse_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-uneven-waves-bottom-1",
+          "label": "t:borders.settings.border_style.option_uneven_waves_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-uneven-waves-bottom-1-reverse",
+          "label": "t:borders.settings.border_style.option_uneven_waves_reverse_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-center-point-bottom",
+          "label": "t:borders.settings.border_style.option_center_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "edge-solid-center-pinch-bottom",
+          "label": "t:borders.settings.border_style.option_pinch_bottom",
+          "group": "t:borders.settings.border_style.group_bottom"
+        },
+        {
+          "value": "none",
+          "label": "t:borders.settings.border_style.option_none"
+        }
+      ],
+      "default": "none",
+      "label": "t:borders.settings.border_style.label"
+    },
+    {
+      "type": "select",
+      "id": "background_color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:color_scheme.option_default"
+        },
+        {
+          "value": "inverse",
+          "label": "t:color_scheme.option_inverse"
+        },
+        {
+          "value": "primary",
+          "label": "t:color_scheme.option_accent_1"
+        },
+        {
+          "value": "secondary",
+          "label": "t:color_scheme.option_accent_2"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:color_scheme.option_accent_3"
+        },
+        {
+          "value": "quaternary",
+          "label": "t:color_scheme.option_accent_4"
+        },
+        {
+          "value": "quinary",
+          "label": "t:color_scheme.option_accent_5"
+        },
+        {
+          "value": "senary",
+          "label": "t:color_scheme.option_accent_6"
+        },
+        {
+          "value": "site-header-bg",
+          "label": "t:color_scheme.option_header_bg"
+        },
+        {
+          "value": "site-footer-bg",
+          "label": "t:color_scheme.option_footer_bg"
+        }
+      ],
+      "default": "default",
+      "label": "t:borders.settings.background_color_scheme.label",
+      "info": "t:borders.settings.background_color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "t:spacing.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "t:spacing.settings.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "timer",
+      "name": "t:countdown_timer.blocks.timer.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:countdown_timer.paragraph"
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "t:countdown_timer.blocks.timer.settings.end_date.label",
+          "info": "t:countdown_timer.blocks.timer.settings.end_date.info"
+        },
+        {
+          "type": "text",
+          "id": "end_time",
+          "label": "t:countdown_timer.blocks.timer.settings.end_time.label",
+          "info": "t:countdown_timer.blocks.timer.settings.end_time.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_after_end",
+          "default": false,
+          "label": "t:countdown_timer.settings.hide_after_end.label"
+        },
+        {
+          "type": "richtext",
+          "id": "message_after_end",
+          "label": "t:countdown_timer.settings.message_after_end.label",
+          "info": "t:countdown_timer.settings.message_after_end.info"
+        },
+        {
+          "type": "select",
+          "id": "numbers_to_display",
+          "options": [
+            {
+              "value": "all",
+              "label": "t:countdown_timer.blocks.timer.settings.numbers_to_display.option_all"
+            },
+            {
+              "value": "days_hours_minutes",
+              "label": "t:countdown_timer.blocks.timer.settings.numbers_to_display.option_days_hours_minutes"
+            },
+            {
+              "value": "days_hours",
+              "label": "t:countdown_timer.blocks.timer.settings.numbers_to_display.option_days_hours"
+            },
+            {
+              "value": "days",
+              "label": "t:countdown_timer.blocks.timer.settings.numbers_to_display.option_days"
+            }
+          ],
+          "default": "all",
+          "label": "t:countdown_timer.blocks.timer.settings.numbers_to_display.label"
+        },
+        {
+          "type": "font_picker",
+          "id": "type_numbers_font",
+          "default": "karla_n4",
+          "label": "t:countdown_timer.blocks.timer.settings.numbers_font.label"
+        },
+        {
+          "type": "range",
+          "id": "type_numbers_size",
+          "min": 1.6,
+          "max": 3,
+          "step": 0.2,
+          "unit": "x",
+          "default": 2,
+          "label": "t:countdown_timer.blocks.timer.settings.numbers_font_size.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "t:text.settings.text_size.option_small"
+            },
+            {
+              "value": "xsmall",
+              "label": "t:text.settings.text_size.option_xsmall"
+            }
+          ],
+          "default": "xsmall",
+          "label": "t:text.settings.text_size.label"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "t:heading.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Announce a limited time offer",
+          "label": "t:heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "large",
+              "label": "t:heading.settings.heading_size.option_large"
+            },
+            {
+              "value": "medium",
+              "label": "t:heading.settings.heading_size.option_medium"
+            },
+            {
+              "value": "small",
+              "label": "t:heading.settings.heading_size.option_small"
+            }
+          ],
+          "default": "medium",
+          "label": "t:heading.settings.heading_size.label"
+        }
+      ]
+    },
+    {
+      "type": "subheading",
+      "name": "t:subheading.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "subheading",
+          "default": "Subheading",
+          "label": "t:subheading.label"
+        },
+        {
+          "type": "select",
+          "id": "subheading_size",
+          "options": [
+            {
+              "value": "xlarge",
+              "label": "t:subheading.settings.subheading_size.option_xlarge"
+            },
+            {
+              "value": "large",
+              "label": "t:subheading.settings.subheading_size.option_large"
+            },
+            {
+              "value": "medium",
+              "label": "t:subheading.settings.subheading_size.option_medium"
+            },
+            {
+              "value": "small",
+              "label": "t:subheading.settings.subheading_size.option_small"
+            },
+            {
+              "value": "xsmall",
+              "label": "t:subheading.settings.subheading_size.option_xsmall"
+            }
+          ],
+          "default": "medium",
+          "label": "t:subheading.settings.subheading_size.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "subheading_bold",
+          "default": false,
+          "label": "t:text.settings.text_bold.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:text.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Share details about the limited time offer or promotion.</p>",
+          "label": "t:text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "large",
+              "label": "t:text.settings.text_size.option_large"
+            },
+            {
+              "value": "medium",
+              "label": "t:text.settings.text_size.option_medium"
+            },
+            {
+              "value": "small",
+              "label": "t:text.settings.text_size.option_small"
+            },
+            {
+              "value": "xsmall",
+              "label": "t:text.settings.text_size.option_xsmall"
+            }
+          ],
+          "default": "medium",
+          "label": "t:text.settings.text_size.label"
+        }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "t:buttons.name",
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:buttons.settings.button_1.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "default": "Button label",
+          "label": "t:buttons.settings.button_label.first_button_label",
+          "info": "t:buttons.settings.button_label.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "t:buttons.settings.button_link.first_button_link"
+        },
+        {
+          "type": "header",
+          "content": "t:buttons.settings.button_2.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_2",
+          "default": "Button label",
+          "label": "t:buttons.settings.button_label.second_button_label",
+          "info": "t:buttons.settings.button_label.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link_2",
+          "label": "t:buttons.settings.button_link.second_button_link"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "t:image.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:image.label"
+        },
+        {
+          "type": "range",
+          "id": "image_max_width",
+          "min": 10,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "label": "t:image.settings.max_width.label",
+          "default": 200
+        },
+        {
+          "type": "text",
+          "id": "image_text",
+          "label": "t:image.settings.image_text.label",
+          "info": "t:image.settings.image_text.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "image_text_title",
+          "label": "t:image.settings.image_text_title.label",
+          "default": false,
+          "info": "t:image.settings.image_text_title.info"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "t:link.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "t:link.settings.link_text.label",
+          "default": "Add a link"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "t:link.settings.link_url.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:countdown_timer.name",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "timer"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

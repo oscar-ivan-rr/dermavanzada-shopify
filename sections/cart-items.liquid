@@ -1,0 +1,50 @@
+{{ 'styles-component-cart-item.css' | asset_url | stylesheet_tag }}
+{{ 'styles-component-line-items.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  if settings.cart_icon == "icon_cart"
+    assign cart_empty = 'cart.empty_cart' | t
+  elsif settings.cart_icon == "icon_bag"
+    assign cart_empty = 'cart.empty_bag' | t
+  else
+    assign cart_empty = 'cart.empty_basket' | t
+  endif
+-%}
+
+<cart-items class="cart-items" id="cart-items">
+  <div class="js-cart-contents">
+    <div id="cart-items-loader" class="cart-item__new-item-loader space--pv--small display--hidden">
+      {% render 'loader', location: 'cart-item', size: '80px' %}
+    </div>
+    {% comment %} Empty cart {% endcomment %}
+    <div id="cart-empty-message" class="align--text-center space--mv--medium {% unless cart == empty %}display--hidden{% endunless %}">
+      <h3 class="copy--large">
+        {{ cart_empty }}
+      </h3>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <p class="cart-items__account-login">
+          {{ 'cart.login.title' | t }}
+          <a href="{{ routes.account_login_url }}" {% unless cart == empty %}tabindex="-1"{% endunless %}>
+            {{- 'cart.login.label' | t -}}
+          </a>
+          {{ 'cart.login.paragraph' | t }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    {% comment %} Cart with items {% endcomment %}
+    <form action="{{ routes.cart_url }}" method="post" id="cart" class="js-cart-form {% if cart == empty %}display--hidden{% endif %}">
+      <div id="cart-items">
+        <ul class="js-cart-items-list list--unstyled">
+          {%- for item in cart.items -%}
+            {%- render 'cart-item', item: item -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <p class="display--hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
+      <p class="display--hidden" id="shopping-cart-item-status" aria-live="polite" aria-hidden="true" role="status">{{ 'accessibility.loading' | t }}</p>
+    </form>
+  </div>
+</cart-items>

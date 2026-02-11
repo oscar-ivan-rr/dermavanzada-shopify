@@ -1,0 +1,43 @@
+{% comment %}
+    Renders a product card placeholder
+    Accepts:
+    - center_text: {Boolean} Center align the text in the card
+    - name_font_size: {String} Font size of the product name
+
+    Usage:
+    {% render 'product-card-placeholder' %}
+{% endcomment %}
+
+{%- liquid
+  assign min = 1
+  assign max = 6
+  assign diff = max | minus: min
+  assign random_number = "now" | date: "%N" | modulo: diff | plus: min
+  assign placeholder_svg = "product-" | append: random_number
+-%}
+
+<div class="product-card">
+  <div class="image-container image-container--product fade-in-image">
+    {{ placeholder_svg | placeholder_svg_tag: 'placeholder-svg object-fit__image--cover' }}
+  </div>
+  <div class="product-card__info space--mt--small {% if center_text %}align--text-center{% else %}align--text-left{% endif %}">
+    <h3 class="product-card__title type--{{ settings.product_title_font_style }} copy--{{ name_font_size }} copy--{{ settings.product_card_title_size }} line-height--heading space--mb--xsmall">
+      {{ 'onboarding.product_title' | t }}
+    </h3>
+    {%- if settings.product_card_show_rating -%}
+      <div class="flex space--gap--small flex--wrap space--mv--xsmall {% if center_text %}flex--justify-center{% endif %}">
+        <span class="product-card__reviews-rating" style="color: {{ settings.product_card_reviews_color }}">
+          {%- render 'icons', icon: 'star_review_empty', size: '0.95em' -%}
+          {%- render 'icons', icon: 'star_review_empty', size: '0.95em' -%}
+          {%- render 'icons', icon: 'star_review_empty', size: '0.95em' -%}
+          {%- render 'icons', icon: 'star_review_empty', size: '0.95em' -%}
+          {%- render 'icons', icon: 'star_review_empty', size: '0.95em' -%}
+        </span>
+        <span class="product-card__reviews-count">
+          {{ 'products.product.reviews_count.other' | t: count: '0' }}
+        </span>
+      </div>
+    {%- endif -%}
+    {% render 'price' %}
+  </div>
+</div>

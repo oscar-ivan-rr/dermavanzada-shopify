@@ -1,0 +1,34 @@
+{% comment %}
+    Renders product price within a section block
+
+    Accepts:
+    - block: {Object} The block object the snippet is being rendered in
+    - main_product: {Boolean} Whether the title is being rendered within the main product template
+    - product: {Object} The product object
+    - heading_type: {String} The heading type to use for the product title
+
+    Usage:
+    {%- render 'product-block-title', block: block, product: product, heading_type: 'h1' -%}
+{% endcomment %}
+
+<div {{ block.shopify_attributes }}>
+  {%- render 'product-badges',
+    class: 'featured-product__block-spacing badge--floating',
+    product: product
+  -%}
+  <div class="featured-product__block-spacing">
+    {%- if product.url and main_product == false -%}
+      <a href="{{ product.url }}" class="featured-product__product-title-link link--no-underline display--inline-block">
+    {%- endif -%}
+      <{{ heading_type }} class="featured-product__product-title title--{{ block.settings.heading_size }} type--{{ settings.product_title_font_style }} type--hyphenate line-height--heading">
+        {%- if product.title != blank -%}
+          {{ product.title | escape }}
+        {%- else -%}
+          {{ 'onboarding.product_title' | t }}
+        {%- endif -%}
+      </{{ heading_type }}>
+    {%- if product.url and main_product == false -%}
+      </a>
+    {%- endif -%}
+  </div>
+</div>

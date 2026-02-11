@@ -1,0 +1,114 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header Group",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_0": {
+          "type": "announcement",
+          "settings": {
+            "heading": "Bienvenido a Dermavanzada",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_0"
+      ],
+      "settings": {
+        "color_bg": "linear-gradient(335deg, rgba(81, 149, 152, 1) 3%, rgba(81, 149, 152, 1) 56%)",
+        "color_text": "#ffffff",
+        "font_style": "heading",
+        "text_size": "medium",
+        "font_bold": false,
+        "animation_style": "slideshow",
+        "autoplay_speed": 5,
+        "transition_style": "slide",
+        "transition_speed": 1,
+        "show_arrows": false,
+        "marquee_speed": 5,
+        "marquee_gap": 50,
+        "marquee_scroll_direction": "right",
+        "heading": "Welcome to our store",
+        "link": "",
+        "padding_top_bottom": 5
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_ELrVCf": {
+          "type": "mega_menu",
+          "disabled": true,
+          "settings": {
+            "menu_title": "",
+            "menu_max_width": 1600,
+            "grid_column_size": 25,
+            "menu_text_alignment": "left",
+            "promos_section_width": 25,
+            "promos_position": "right",
+            "promos_image_shape": "square",
+            "promo_1_link": "",
+            "promo_1_title": "Promo title",
+            "promo_1_text": "Promo text"
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_ELrVCf"
+      ],
+      "settings": {
+        "header_logo": "shopify://shop_images/Logo_naranja_nuevo_1.png",
+        "header_logo_mobile": "shopify://shop_images/Logo_naranja_nuevo_1.png",
+        "header_logo_width": 210,
+        "header_logo_width_mobile": 150,
+        "header_logo_position": "middle-center",
+        "enable_sticky_header": true,
+        "transparent_header": false,
+        "transparent_header_text_color": "#ffffff",
+        "header_menu": "menu-categorias",
+        "show_search": true,
+        "show_cart": false,
+        "header_menu_font": "heading",
+        "header_menu_text_size": "medium",
+        "header_bold_links": false,
+        "dropdown_menu_font": "heading",
+        "dropdown_menu_text_size": "medium",
+        "dropdown_menu_bold_links": true,
+        "mega_menu_title_font": "heading",
+        "mega_menu_title_size": "medium",
+        "mega_menu_title_bold": true,
+        "padding_top_bottom": 10
+      }
+    },
+    "menu-drawer": {
+      "type": "menu-drawer",
+      "settings": {
+        "mobile_menu": "menu-categorias",
+        "mobile_menu_text": "<p><a href=\"https://wa.me/524492735651\" title=\"https://wa.me/524492735651\">Whatsapp</a></p>",
+        "mobile_menu_show_socials": true,
+        "mobile_menu_drawer_style": "default"
+      }
+    },
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "menu-drawer",
+    "cart-drawer"
+  ]
+}

@@ -1,0 +1,27 @@
+{% comment %}
+    Renders a button in a product block
+
+    Accepts:
+    - block: {Object} The block object the snippet is being rendered in
+
+    Usage:
+    {%- render 'product-block-button', block: block -%}
+{% endcomment %}
+
+<div {{ block.shopify_attributes }}>
+  {%- if block.settings.button_text != blank -%}
+    <style>
+      .featured-product__custom-button--{{ block.id }} {
+        --button-background-color: {{ block.settings.button_background_color }};
+        --button-background-color-raw: {{ block.settings.button_background_color.hue }}, {{ block.settings.button_background_color.saturation }}%, {{ block.settings.button_background_color.lightness }}%;
+        --button-foreground-color: {{ block.settings.button_text_color }};
+        --button-foreground-color-raw: {{ block.settings.button_text_color.hue }}, {{ block.settings.button_text_color.saturation }}%, {{ block.settings.button_text_color.lightness }}%;
+      }
+    </style>
+    <div class="featured-product__block-spacing">
+      <a href="{{ block.settings.button_url }}" class="button featured-product__custom-button featured-product__custom-button--{{ block.id }}">
+        {{ block.settings.button_text | escape }}
+      </a>
+    </div>
+  {%- endif -%}
+</div>

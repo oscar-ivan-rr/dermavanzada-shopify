@@ -1,0 +1,379 @@
+{% comment %}
+  Shop the Look – Servicios con Hotspots
+  - Si el bloque tiene enlace -> <a> navega
+  - Si no tiene enlace -> <button> abre tooltip
+  - Posiciones independientes desktop/mobile
+  - ✅ Layout invertido SOLO en desktop (mobile queda como antes)
+{% endcomment %}
+
+<section id="shop-the-look-{{ section.id }}"
+  class="stl-servicios color-{{ section.settings.color_scheme }} layout-{{ section.settings.layout }}"
+  style="
+    --panel-bg: {{ section.settings.panel_bg }};
+    --panel-color: {{ section.settings.panel_text }};
+    --dot-size: {{ section.settings.dot_size }}px;
+    --dot-color: {{ section.settings.dot_color }};
+    --ring-style: {% if section.settings.dot_style == 'ring' %}1{% else %}0{% endif %};
+    --media-height-desktop: {{ section.settings.media_height_desktop }}px;
+    --media-height-mobile: {{ section.settings.media_height_mobile }}px;
+    --gutter: clamp(16px, 3vw, 40px);
+  "
+>
+  <div class="stl-grid">
+    {%- assign image_desktop = section.settings.image_desktop -%}
+    {%- assign image_mobile = section.settings.image_mobile | default: section.settings.image_desktop -%}
+
+    <!-- Media + Hotspots -->
+    <div class="stl-media">
+      <div class="stl-media__inner">
+        <picture>
+          {% if image_mobile %}
+            <source media="(max-width: 749px)" srcset="{{ image_mobile | image_url: width: 1100 }}">
+          {% endif %}
+          {% if image_desktop %}
+            <img
+              class="stl-media__img"
+              src="{{ image_desktop | image_url: width: 2000 }}"
+              srcset="
+                {{ image_desktop | image_url: width: 800 }} 800w,
+                {{ image_desktop | image_url: width: 1200 }} 1200w,
+                {{ image_desktop | image_url: width: 1600 }} 1600w,
+                {{ image_desktop | image_url: width: 2000 }} 2000w
+              "
+              sizes="(max-width: 990px) 100vw, 56vw"
+              alt="{{ section.settings.image_alt | escape }}"
+              loading="lazy"
+              width="{{ image_desktop.width }}"
+              height="{{ image_desktop.height }}"
+            >
+          {% endif %}
+        </picture>
+
+        {% if section.blocks.size > 0 %}
+          <div class="stl-hotspots" aria-label="Puntos interactivos de servicios">
+            {% for block in section.blocks %}
+              {% if block.type == 'hotspot' %}
+
+                {% if block.settings.link != blank %}
+                  <!-- Punto con ENLACE -->
+                  <a
+                    class="stl-dot stl-dot--link"
+                    style="
+                      --x: {{ block.settings.x }}%;
+                      --y: {{ block.settings.y }}%;
+                      --xm: {{ block.settings.x_m }}%;
+                      --ym: {{ block.settings.y_m }}%;
+                      --dot-color-local: {{ block.settings.dot_color_override | default: section.settings.dot_color }};
+                    "
+                    href="{{ block.settings.link }}"
+                    aria-label="{{ block.settings.title | default: 'Servicio' | escape }}"
+                    {% if block.settings.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+                    {{ block.shopify_attributes }}
+                  >
+                    <span class="visually-hidden">{{ block.settings.title | default: 'Servicio' }}</span>
+                  </a>
+
+                {% else %}
+                  <!-- Punto SIN enlace -> abre tooltip -->
+                  <button
+                    class="stl-dot"
+                    style="
+                      --x: {{ block.settings.x }}%;
+                      --y: {{ block.settings.y }}%;
+                      --xm: {{ block.settings.x_m }}%;
+                      --ym: {{ block.settings.y_m }}%;
+                      --dot-color-local: {{ block.settings.dot_color_override | default: section.settings.dot_color }};
+                    "
+                    data-hotspot
+                    aria-controls="stl-tip-{{ block.id }}"
+                    aria-expanded="false"
+                    {{ block.shopify_attributes }}
+                  >
+                    <span class="visually-hidden">{{ block.settings.title | default: 'Servicio' }}</span>
+                  </button>
+
+                  {% if section.settings.show_tooltips %}
+                    <div id="stl-tip-{{ block.id }}" class="stl-tooltip" data-tooltip hidden>
+                      {% if block.settings.badge_block != blank %}
+                        <span class="stl-tooltip__badge">{{ block.settings.badge_block }}</span>
+                      {% endif %}
+                      {% if block.settings.title != blank %}
+                        <h4 class="stl-tooltip__title">{{ block.settings.title }}</h4>
+                      {% endif %}
+                      {% if block.settings.content != blank %}
+                        <div class="stl-tooltip__text">{{ block.settings.content }}</div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                {% endif %}
+
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Panel de contenido -->
+    <aside class="stl-panel">
+      <div class="stl-panel__inner">
+        {% if section.settings.badge != blank %}
+          <span class="stl-badge">{{ section.settings.badge }}</span>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="stl-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.subheading != blank %}
+          <div class="stl-subheading rte">{{ section.settings.subheading }}</div>
+        {% endif %}
+        {% if section.settings.button_label != blank and section.settings.button_url != blank %}
+          <a class="stl-btn" href="{{ section.settings.button_url }}">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+
+  <style>
+    /* ====== Layout (mobile como antes, desktop invierte) ====== */
+    /* ✅ Mobile-first: SIEMPRE apilado (como antes) */
+    #shop-the-look-{{ section.id }} .stl-grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "media"
+        "panel";
+      align-items: stretch;
+      gap: 0;
+    }
+
+    /* Asignación de áreas (no cambia la estructura en mobile) */
+    #shop-the-look-{{ section.id }} .stl-media{ grid-area: media; min-width: 0; }
+    #shop-the-look-{{ section.id }} .stl-panel{ grid-area: panel; min-width: 0; }
+
+    /* ✅ SOLO DESKTOP: columnas e inversión izquierda/derecha */
+    @media (min-width: 991px){
+      #shop-the-look-{{ section.id }}.layout-image-left .stl-grid{
+        grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+        grid-template-areas: "media panel";
+        gap: 0; /* sin línea blanca */
+      }
+      #shop-the-look-{{ section.id }}.layout-image-right .stl-grid{
+        grid-template-columns: minmax(0,1fr) minmax(0,1.1fr);
+        grid-template-areas: "panel media";
+        gap: 0; /* sin línea blanca */
+      }
+
+      /* Anti-seam 1px (por subpíxeles) SOLO desktop */
+      #shop-the-look-{{ section.id }}.layout-image-left .stl-panel{ margin-left: -1px; }
+      #shop-the-look-{{ section.id }}.layout-image-right .stl-media{ margin-left: -1px; }
+    }
+
+    /* ====== Media ====== */
+    #shop-the-look-{{ section.id }} .stl-media{ position:relative; overflow:hidden; }
+    #shop-the-look-{{ section.id }} .stl-media__inner{ position:relative; height: var(--media-height-desktop); }
+    @media (max-width: 749px){
+      #shop-the-look-{{ section.id }} .stl-media__inner{ height: var(--media-height-mobile); }
+    }
+    #shop-the-look-{{ section.id }} .stl-media__img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* ====== Panel (asegura que el texto NO se pierda) ====== */
+    #shop-the-look-{{ section.id }} .stl-panel{
+      background: var(--panel-bg, #0E1620);
+      color: var(--panel-color, #FFFFFF);
+      display:flex;
+    }
+    #shop-the-look-{{ section.id }} .stl-panel a{ color: inherit; }
+    #shop-the-look-{{ section.id }} .stl-panel__inner,
+    #shop-the-look-{{ section.id }} .stl-panel__inner *{ color: inherit; }
+
+    #shop-the-look-{{ section.id }} .stl-panel__inner{
+      padding: clamp(24px, 4vw, 64px);
+      display:flex; flex-direction:column; gap: clamp(12px, 1.2vw, 16px);
+      justify-content:center;
+      min-height: var(--media-height-desktop);
+    }
+    @media (max-width: 990px){
+      #shop-the-look-{{ section.id }} .stl-panel__inner{ min-height: auto; }
+    }
+
+    #shop-the-look-{{ section.id }} .stl-badge{
+      display:inline-block; font-size: 12px; letter-spacing:.08em; text-transform:uppercase;
+      padding: 8px 12px; border-radius: 6px;
+      background: color-mix(in srgb, var(--panel-color) 10%, transparent); color: var(--panel-color);
+    }
+    #shop-the-look-{{ section.id }} .stl-heading{ margin:0; font-size: clamp(24px, 3.2vw, 40px); line-height:1.1; }
+    #shop-the-look-{{ section.id }} .stl-subheading{ opacity:.9; font-size: clamp(14px, 1.4vw, 16px); }
+    #shop-the-look-{{ section.id }} .stl-btn{
+      margin-top: clamp(6px, .8vw, 12px); display:inline-block; padding: 12px 18px;
+      border: 1px solid currentColor; border-radius: 6px; text-decoration:none; color: inherit;
+    }
+
+    /* ====== Hotspots ====== */
+    #shop-the-look-{{ section.id }} .stl-hotspots{ position:absolute; inset:0; }
+
+    #shop-the-look-{{ section.id }} .stl-dot{
+      position:absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+      width: var(--dot-size); height: var(--dot-size); aspect-ratio: 1 / 1; border-radius: 999px;
+      padding: 0; line-height: 1; box-sizing: border-box;
+      display:inline-flex; align-items:center; justify-content:center;
+      background: var(--dot-color-local);
+      border: {% if section.settings.dot_style == 'ring' %}2px solid #fff{% else %}0{% endif %};
+      box-shadow: 0 0 0 calc(var(--dot-size) * 0.6) color-mix(in srgb, var(--dot-color-local) 28%, transparent);
+      cursor: pointer; outline: none; text-decoration: none;
+    }
+    #shop-the-look-{{ section.id }} .stl-dot::after{
+      content:''; width: calc(var(--dot-size) * .35); height: calc(var(--dot-size) * .35);
+      border-radius:50%; background:#fff; opacity: var(--ring-style);
+    }
+    @media (max-width: 749px){
+      #shop-the-look-{{ section.id }} .stl-dot{ left: var(--xm); top: var(--ym); }
+    }
+
+    /* ====== Tooltip ====== */
+    #shop-the-look-{{ section.id }} .stl-tooltip{
+      position:absolute; z-index:3; min-width: 220px; max-width: 280px;
+      padding: 14px 14px 12px; background: rgba(15, 22, 28, .92); color:#fff;
+      border-radius: 8px; transform: translate(-50%, calc(-100% - 16px));
+      pointer-events: auto; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    #shop-the-look-{{ section.id }} [data-tooltip]{ left: var(--x); top: var(--y); }
+    @media (max-width: 749px){ #shop-the-look-{{ section.id }} [data-tooltip]{ left: var(--xm); top: var(--ym); } }
+    #shop-the-look-{{ section.id }} .stl-tooltip[hidden]{ display:none !important; }
+    #shop-the-look-{{ section.id }} .stl-tooltip__badge{ display:inline-block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; opacity:.85; margin-bottom:4px; }
+    #shop-the-look-{{ section.id }} .stl-tooltip__title{ margin:0 0 6px 0; font-size:16px; line-height:1.25; }
+    #shop-the-look-{{ section.id }} .stl-tooltip__text{ font-size:14px; opacity:.9; }
+
+    /* ====== Utilidades ====== */
+    #shop-the-look-{{ section.id }} .visually-hidden{
+      position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+  </style>
+
+  {% if section.settings.show_tooltips %}
+    <script>
+      (function(){
+        const root = document.getElementById('shop-the-look-{{ section.id }}');
+        if(!root) return;
+
+        const dots = root.querySelectorAll('[data-hotspot]');
+        const tips = root.querySelectorAll('[data-tooltip]');
+
+        function closeAll(){
+          tips.forEach(t => t.hidden = true);
+          dots.forEach(d => d.setAttribute('aria-expanded', 'false'));
+        }
+
+        dots.forEach(dot => {
+          const id = dot.getAttribute('aria-controls');
+          const tip = id ? root.querySelector('#' + id) : null;
+          if(!tip) return;
+
+          const style = getComputedStyle(dot);
+          tip.style.setProperty('--x', style.getPropertyValue('--x'));
+          tip.style.setProperty('--y', style.getPropertyValue('--y'));
+          tip.style.setProperty('--xm', style.getPropertyValue('--xm'));
+          tip.style.setProperty('--ym', style.getPropertyValue('--ym'));
+
+          dot.addEventListener('click', (e) => {
+            const isOpen = dot.getAttribute('aria-expanded') === 'true';
+            closeAll();
+            if(!isOpen){
+              tip.hidden = false;
+              dot.setAttribute('aria-expanded', 'true');
+            }
+            e.stopPropagation();
+          });
+
+          tip.addEventListener('click', (e) => e.stopPropagation());
+        });
+
+        document.addEventListener('click', () => closeAll());
+        document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeAll(); });
+      })();
+    </script>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Shop the Look – Servicios",
+  "tag": "section",
+  "class": "section-shop-the-look-servicios",
+  "settings": [
+    { "type": "image_picker", "id": "image_desktop", "label": "Imagen (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Imagen (mobile) (opcional)" },
+    { "type": "text", "id": "image_alt", "label": "Alt text de la imagen", "default": "Tratamientos corporales" },
+
+    { "type": "select", "id": "layout", "label": "Disposición", "default": "image-left",
+      "options": [
+        { "value": "image-left", "label": "Imagen izquierda / Panel derecha" },
+        { "value": "image-right", "label": "Imagen derecha / Panel izquierda" }
+      ]
+    },
+
+    { "type": "text", "id": "badge", "label": "Etiqueta superior (badge)", "default": "Corporal" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Contorno, firmeza y autoestima en equilibrio" },
+    { "type": "richtext", "id": "subheading", "label": "Descripción",
+      "default": "<p>Combinamos equipos de última generación y protocolos exclusivos para modelar, afirmar y cuidar tu cuerpo de forma segura y eficaz — sin perder tu esencia.</p>"
+    },
+
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Ver tratamientos corporales" },
+    { "type": "url", "id": "button_url", "label": "Enlace del botón" },
+
+    { "type": "checkbox", "id": "show_tooltips", "label": "Mostrar tarjetas (tooltips) en los puntos", "default": true },
+    { "type": "text", "id": "tooltip_cta_label", "label": "Texto del CTA en tooltip", "default": "Ver tratamiento" },
+
+    { "type": "range", "id": "media_height_desktop", "min": 420, "max": 900, "step": 10, "unit": "px", "label": "Alto del bloque en desktop", "default": 680 },
+    { "type": "range", "id": "media_height_mobile", "min": 360, "max": 860, "step": 10, "unit": "px", "label": "Alto del bloque en mobile", "default": 540 },
+
+    { "type": "color", "id": "panel_bg", "label": "Fondo del panel", "default": "#0E1620" },
+    { "type": "color", "id": "panel_text", "label": "Color de texto del panel", "default": "#FFFFFF" },
+
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color (si tu tema lo usa)", "default": "scheme-1" },
+
+    { "type": "range", "id": "dot_size", "min": 8, "max": 26, "step": 1, "unit": "px", "label": "Tamaño del punto", "default": 14 },
+    { "type": "select", "id": "dot_style", "label": "Estilo del punto", "default": "ring",
+      "options": [
+        { "value": "ring", "label": "Anillo" },
+        { "value": "solid", "label": "Sólido" }
+      ]
+    },
+    { "type": "color", "id": "dot_color", "label": "Color base del punto", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Punto de servicio",
+      "settings": [
+        { "type": "text", "id": "badge_block", "label": "Badge corto (opcional)" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Radiofrecuencia corporal" },
+        { "type": "richtext", "id": "content", "label": "Descripción breve", "default": "<p>Modela, reafirma y mejora la textura de la piel.</p>" },
+        { "type": "url", "id": "link", "label": "Enlace (opcional)" },
+        { "type": "checkbox", "id": "open_in_new_tab", "label": "Abrir enlace en nueva pestaña", "default": false },
+
+        { "type": "range", "id": "x", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Posición X (Desktop)", "default": 55 },
+        { "type": "range", "id": "y", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Posición Y (Desktop)", "default": 40 },
+
+        { "type": "range", "id": "x_m", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Posición X (Mobile)", "default": 54 },
+        { "type": "range", "id": "y_m", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Posición Y (Mobile)", "default": 42 },
+
+        { "type": "color", "id": "dot_color_override", "label": "Color del punto (opcional)" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Shop the Look – Servicios",
+      "blocks": [
+        { "type": "hotspot" },
+        { "type": "hotspot" },
+        { "type": "hotspot" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
+

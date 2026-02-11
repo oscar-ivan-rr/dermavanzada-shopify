@@ -1,0 +1,24 @@
+{% comment %}
+    Renders a button block
+
+    Accepts:
+    - block: {Object} Block object
+    - class: {String} Additional classes to add to the block
+    - index: {Integer} Block position. Used for step in animations
+
+    Usage:
+    {%- render 'button-block', block: block, class: 'class-name', index: forloop.index -%}
+{% endcomment %}
+
+<div class="buttons-block {{ class }} content-box__buttons" style="--i: {{ index }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.button_label_1 != blank -%}
+    <a{% if block.settings.button_link_1 != blank %} href="{{ block.settings.button_link_1 }}"{% endif %} class="button"{% if block.settings.button_link_1 == blank %} aria-disabled="true"{% endif %}>
+      {{ block.settings.button_label_1 | escape }}
+    </a>
+  {%- endif -%}
+  {%- if block.settings.button_label_2 != blank -%}
+    <a{% if block.settings.button_link_2 != blank %} href="{{ block.settings.button_link_2 }}"{% endif %} class="button button--secondary"{% if block.settings.button_link_2 == blank %} aria-disabled="true"{% endif %}>
+      {{ block.settings.button_label_2 | escape }}
+    </a>
+  {%- endif -%}
+</div>

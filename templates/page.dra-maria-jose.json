@@ -1,0 +1,225 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_banner_8GcPJa": {
+      "type": "image-banner",
+      "disabled": true,
+      "name": "t:image_banner.name",
+      "settings": {
+        "first_section": false,
+        "image_desktop": "shopify://shop_images/Dra._Majo.jpg",
+        "banner_height_desktop": 85,
+        "image_mobile": "shopify://shop_images/Dra._Majo.jpg",
+        "banner_height_mobile": 20,
+        "show_content_box": true,
+        "text_animation": "none",
+        "text_box_position_desktop": "bottom-left",
+        "text_box_adjustment_desktop": 0,
+        "banner_box_width_desktop": 50,
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "content_box_shape": "half-arch",
+        "text_box_position_mobile": 140,
+        "transparent_bg_text_color": "#ffffff",
+        "transparent_bg_text_color_contrast": "#000000",
+        "overlay_on": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 10,
+        "edge_style": "none",
+        "background_color_scheme_top": "default",
+        "background_color_scheme_bottom": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_image_standalone_wEMPtQ": {
+      "type": "sp-image-standalone",
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/Dra_Majo.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2048,
+        "mobile_image": "shopify://shop_images/Dra_Majo.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2048,
+        "link": "",
+        "media_radius": 0,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_zFXmmp": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_p6Ht84": {
+          "type": "heading",
+          "settings": {
+            "heading": " Dra. María José ",
+            "heading_size": "large"
+          }
+        },
+        "subheading_9MpEVA": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Deramatóloga Certificada Especialista en Tricología",
+            "subheading_size": "medium",
+            "subheading_bold": false
+          }
+        },
+        "subheading_rLRijf": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Ced. Fed. Esp. 14570126 / D.G.P. 11471982",
+            "subheading_size": "medium",
+            "subheading_bold": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_p6Ht84",
+        "subheading_9MpEVA",
+        "subheading_rLRijf"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_3aiWB9": {
+      "type": "rich-text",
+      "blocks": {
+        "text_kE3J74": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Soy dermatóloga certificada por el Consejo Mexicano de Dermatología, con formación especializada en Tricología y Enfermedades Ampollosas, avalada por un diplomado del CILAD. Además, cursé el Diplomado en Pelo y Uñas en la Universidad Nacional Autónoma de México.</p><p>Estudié la carrera de Medicina en la Universidad Anáhuac México Norte y realicé la especialidad en Dermatología en el Hospital Civil Fray Antonio Alcalde. A lo largo de mi trayectoria, he tenido la oportunidad de publicar diversos artículos científicos en revistas especializadas en dermatología.</p><p>Mi práctica profesional se ha enfocado principalmente en la dermatología clínica, con especial interés en tricología, enfermedades ampollosas y dermatología estética. Actualmente formo parte del equipo de la clínica DermAvanzada, donde me esfuerzo por brindar una atención cercana, empática y profundamente humana. Creo firmemente en combinar la calidez en el trato con la experiencia médica para ofrecer soluciones seguras y efectivas, siempre centradas en las necesidades reales de cada paciente.</p>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "text_kE3J74"
+      ],
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "rich_text_7hXddc": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_rywYKH": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Redes Sociales",
+            "subheading_size": "medium",
+            "subheading_bold": false
+          }
+        },
+        "text_VEUatd": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Instagram:</strong> <a href=\"https://www.instagram.com/dra.majoderma?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==\" title=\"https://www.instagram.com/dra.majoderma?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==\">dra.majoderma</a></p>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_rywYKH",
+        "text_VEUatd"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_banner_8GcPJa",
+    "sp_image_standalone_wEMPtQ",
+    "rich_text_zFXmmp",
+    "rich_text_3aiWB9",
+    "rich_text_7hXddc"
+  ]
+}

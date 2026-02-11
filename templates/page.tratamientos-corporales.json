@@ -1,0 +1,112 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "sp_image_standalone_NUcjeg": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "media_aspect_ratio": "16 / 9",
+        "desktop_image_width": 1100,
+        "mobile_media_aspect_ratio": "16 / 9",
+        "mobile_image_width": 800,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "<strong>Sample Headline</strong>",
+        "text": "Use this block to add a description. Leave blank to remove.",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_JawBqd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_LCM4U4": {
+          "type": "heading",
+          "settings": {
+            "heading": "Tratamientos corporales",
+            "heading_size": "large"
+          }
+        },
+        "text_MeyTay": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En Clínica <strong>DermAvanzada</strong>, ofrecemos una variedad de tratamientos corporales diseñados para mejorar la apariencia, firmeza y contorno de tu cuerpo de manera segura y efectiva.</p><p>Nuestros tratamientos incluyen:</p><p><a href=\"/pages/depilacion-laser-diodo\" title=\"Depilación Láser Diodo\"><strong>Depilación láser diodo</strong></a></p><p><a href=\"/pages/enzimas\" title=\"Enzimas\"><strong>Enzimas corporales</strong></a></p><p><a href=\"/pages/tratamientos-lpg-endermologie®\" title=\"Tratamientos LPG Endermologie®\"><strong>LPG Endermologie</strong></a></p><p><a href=\"/pages/sculpt\" title=\"Sculpt\"><strong>Sculpt</strong></a></p><p>Todos los procedimientos se realizan con tecnología de vanguardia y bajo la supervisión dermatológica, garantizando resultados visibles, naturales y personalizados según las necesidades de cada paciente.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_LCM4U4",
+        "text_MeyTay"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sp_image_standalone_NUcjeg",
+    "rich_text_JawBqd"
+  ]
+}

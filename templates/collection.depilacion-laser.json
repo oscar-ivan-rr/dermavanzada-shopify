@@ -1,0 +1,212 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_image": true,
+        "banner_height_desktop": 70,
+        "banner_image_position_desktop": "middle-center",
+        "banner_height_mobile": 85,
+        "banner_image_position_mobile": "middle-center",
+        "collection_show_breadcrumbs": true,
+        "show_collection_description": true,
+        "heading_size": "large",
+        "text_size": "medium",
+        "text_bold": false,
+        "text_animation": "none",
+        "text_box_position_desktop": "bottom-right",
+        "text_box_adjustment_desktop": 0,
+        "banner_box_width_desktop": 50,
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "content_box_shape": "half-arch",
+        "text_box_position_mobile": 140,
+        "transparent_bg_text_color": "#202122",
+        "overlay_on": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 10,
+        "edge_style": "edge-angle-bottom-down",
+        "background_color_scheme_top": "default",
+        "background_color_scheme_bottom": "default",
+        "show_bottom_border": true
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "disabled": true,
+      "settings": {
+        "products_per_page": 24,
+        "products_per_row": "4",
+        "enable_sorting": true,
+        "enable_filtering": true,
+        "collapse_on_larger_devices": false,
+        "show_filter_counts": true,
+        "show_swatch_name": true,
+        "filter_image_ratio": "square",
+        "show_vendor": false,
+        "show_product_subtitle": true
+      }
+    },
+    "smi_collection_list_1_6_GMGqkg": {
+      "type": "smi-collection-list-1-6",
+      "blocks": {
+        "collection_PNcmXm": {
+          "type": "collection",
+          "settings": {
+            "collection": "servicios-mujer",
+            "image": "shopify://shop_images/portada_depilacion_mujer.jpg",
+            "subheading": "",
+            "heading": "Sesiones Mujer",
+            "description": "",
+            "link": "shopify://collections/servicios-mujer",
+            "button_label": "VER SERVICIOS",
+            "button_style": "text_arrow"
+          }
+        },
+        "collection_EUdi9A": {
+          "type": "collection",
+          "settings": {
+            "collection": "paquete-mujer",
+            "image": "shopify://shop_images/portada_paquetes_mujer.jpg",
+            "subheading": "",
+            "heading": "Paquetes Mujer",
+            "description": "",
+            "link": "shopify://collections/paquete-mujer",
+            "button_label": "VER PAQUETES",
+            "button_style": "text_arrow"
+          }
+        },
+        "color_QWUUHa": {
+          "type": "color",
+          "settings": {
+            "background_color": "#ffffff",
+            "background_gradient_color": "",
+            "text_color": "#000000",
+            "subtext_color": "#000000",
+            "solid_background_button_color": "#000000",
+            "solid_button_label_color": "#ffffff",
+            "outline_button_color": "#000000",
+            "shadow_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "collection_PNcmXm",
+        "collection_EUdi9A",
+        "color_QWUUHa"
+      ],
+      "name": "✧Collection list 1-6",
+      "settings": {
+        "container_full_width": false,
+        "sub_heading": "",
+        "heading": "DEPILACION LASER",
+        "heading_size": "smi-h2",
+        "description": "",
+        "heading_alignment": "center",
+        "content_alignment": "center",
+        "content_heading_size": "smi-h3",
+        "media_ratio": "auto",
+        "media_shape": "default",
+        "arrow_style": "arr-circle-style-3",
+        "sticky_page_dot_style": "line-style-4",
+        "auto_rotate_slides": false,
+        "change_slides_every": 5,
+        "number_of_columns_on_desktop": "2",
+        "number_of_columns_on_mobile": "1",
+        "slider_overflow": false,
+        "color_scheme": "scheme_1",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "smi_collection_list_1_6_kc8PPk": {
+      "type": "smi-collection-list-1-6",
+      "blocks": {
+        "collection_PM9rN3": {
+          "type": "collection",
+          "settings": {
+            "collection": "servicios-hombre",
+            "image": "shopify://shop_images/portada_depilacion_hombre_18006541-3f1a-4808-9694-678034a0ed43.jpg",
+            "subheading": "",
+            "heading": "Sesiones Hombre",
+            "description": "",
+            "link": "shopify://collections/servicios-hombre",
+            "button_label": "VER SERVICIOS",
+            "button_style": "text_arrow"
+          }
+        },
+        "collection_8fxikQ": {
+          "type": "collection",
+          "settings": {
+            "collection": "paquete-hombre",
+            "image": "shopify://shop_images/portada_paquete_hombes_1d5d99e5-eef2-4244-a5a5-4a664c05b83e.jpg",
+            "subheading": "",
+            "heading": "Paquetes Hombre",
+            "description": "",
+            "link": "shopify://collections/paquete-hombre",
+            "button_label": "VER PAQUETES",
+            "button_style": "text_arrow"
+          }
+        },
+        "color_WWT4xM": {
+          "type": "color",
+          "settings": {
+            "background_color": "#ffffff",
+            "background_gradient_color": "",
+            "text_color": "#000000",
+            "subtext_color": "#000000",
+            "solid_background_button_color": "#000000",
+            "solid_button_label_color": "#ffffff",
+            "outline_button_color": "#000000",
+            "shadow_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "collection_PM9rN3",
+        "collection_8fxikQ",
+        "color_WWT4xM"
+      ],
+      "name": "✧Collection list 1-6",
+      "settings": {
+        "container_full_width": false,
+        "sub_heading": "",
+        "heading": "",
+        "heading_size": "smi-h2",
+        "description": "",
+        "heading_alignment": "center",
+        "content_alignment": "center",
+        "content_heading_size": "smi-h3",
+        "media_ratio": "auto",
+        "media_shape": "default",
+        "arrow_style": "arr-circle-style-3",
+        "sticky_page_dot_style": "line-style-4",
+        "auto_rotate_slides": false,
+        "change_slides_every": 5,
+        "number_of_columns_on_desktop": "2",
+        "number_of_columns_on_mobile": "1",
+        "slider_overflow": false,
+        "color_scheme": "scheme_1",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "header",
+    "product-grid",
+    "smi_collection_list_1_6_GMGqkg",
+    "smi_collection_list_1_6_kc8PPk"
+  ]
+}

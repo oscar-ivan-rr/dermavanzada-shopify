@@ -1,0 +1,225 @@
+{%- if section.settings.text != blank -%}
+  {% capture text_marquee_copy %}
+    {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" class="display--block link--no-underline-ever">
+          {{ section.settings.text }}
+        </a>
+      {%- else -%}
+      <span>
+        {{ section.settings.text }}
+      </span>
+    {%- endif -%}
+  {% endcapture %}
+
+  {%- if section.settings.link != blank -%}
+    {%  capture text_marquee_copy_link_hidden %}
+      <a href="{{ section.settings.link }}" class="display--block link--no-underline-ever" tabindex="-1">
+        {{ section.settings.text }}
+      </a>
+    {% endcapture %}
+  {%- endif -%}
+
+  {%- liquid 
+    assign marquee_speed = section.settings.marquee_speed | times: 30
+  -%}
+
+  {% style %}
+    .text-marquee--{{ section.id }}  .text-marquee__container {
+      display: block;
+      position: relative;
+      width: var(--viewport-width);
+    }
+
+    .text-marquee--{{ section.id }} .marquee {
+      --marquee-speed: {{ marquee_speed }}s;
+      --marquee-gap: {{ section.settings.marquee_gap }}px;
+    }
+  {% endstyle %}
+
+  <div class="text-marquee text-marquee--{{ section.id }}">
+    <full-width-element id="text-marquee-container--{{ section.id }}" class="text-marquee__container color--bg-{{ section.settings.color_scheme }} {% if section.settings.font_style == 'heading' %}type--heading{% elsif section.settings.font_style == 'accent' %}type--accent{% endif %} {% if section.settings.font_bold %}copy--bold{% endif %}" style="font-size: {{ section.settings.font_size }}px; padding-top: {{ section.settings.padding_top_bottom }}px; padding-bottom: {{ section.settings.padding_top_bottom }}px;">
+      <div class="text-marquee__marquee marquee marquee--pause-on-hover {% if section.settings.marquee_scroll_direction == 'left' %}marquee--reverse{% endif %}">
+        <div class="marquee__content">
+          {{ text_marquee_copy }}
+          {{ text_marquee_copy }}
+          {{ text_marquee_copy }}
+          {{ text_marquee_copy }}
+          {{ text_marquee_copy }}
+          {{ text_marquee_copy }}
+          {{ text_marquee_copy }}
+        </div>
+        <div class="marquee__content" aria-hidden="true">
+          {%- if section.settings.link == blank -%}
+            {{ text_marquee_copy }}
+            {{ text_marquee_copy }}
+            {{ text_marquee_copy }}
+            {{ text_marquee_copy }}
+            {{ text_marquee_copy }}
+            {{ text_marquee_copy }}
+            {{ text_marquee_copy }}
+          {%- else -%}
+            {{ text_marquee_copy_link_hidden }}
+            {{ text_marquee_copy_link_hidden }}
+            {{ text_marquee_copy_link_hidden }}
+            {{ text_marquee_copy_link_hidden }}
+            {{ text_marquee_copy_link_hidden }}
+            {{ text_marquee_copy_link_hidden }}
+            {{ text_marquee_copy_link_hidden }}
+          {%- endif -%}
+        </div>
+      </div>
+    </full-width-element>
+  </div>
+  <script src="{{ 'full-width-element.js' | asset_url }}" async></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:text_marquee.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "default": "Marquee text goes here",
+      "label": "t:text.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:text_marquee.settings.link.label",
+      "info": "t:text_marquee.settings.link.info"
+    },
+    {
+      "type": "select",
+      "id": "font_style",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:typography.settings.font_style.option_body"
+        },
+        {
+          "value": "heading",
+          "label": "t:typography.settings.font_style.option_heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:typography.settings.font_style.option_accent"
+        }
+      ],
+      "default": "body",
+      "label": "t:typography.settings.font_style.label"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 14,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "t:text.settings.text_size.label",
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "font_bold",
+      "default": false,
+      "label": "t:typography.settings.bold_font.label"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:color_scheme.option_default"
+        },
+        {
+          "value": "inverse",
+          "label": "t:color_scheme.option_inverse"
+        },
+        {
+          "value": "primary",
+          "label": "t:color_scheme.option_accent_1"
+        },
+        {
+          "value": "secondary",
+          "label": "t:color_scheme.option_accent_2"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:color_scheme.option_accent_3"
+        },
+        {
+          "value": "quaternary",
+          "label": "t:color_scheme.option_accent_4"
+        },
+        {
+          "value": "quinary",
+          "label": "t:color_scheme.option_accent_5"
+        },
+        {
+          "value": "senary",
+          "label": "t:color_scheme.option_accent_6"
+        }
+      ],
+      "default": "secondary",
+      "label": "t:color_scheme.label"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "label": "t:marquee.settings.marquee_speed.label",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "marquee_gap",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "label": "t:marquee.settings.marquee_gap.label"
+    },
+    {
+      "type": "select",
+      "id": "marquee_scroll_direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:marquee.settings.scroll_direction.option_left"
+        },
+        {
+          "value": "right",
+          "label": "t:marquee.settings.scroll_direction.option_right"
+        }
+      ],
+      "default": "right",
+      "label": "t:marquee.settings.scroll_direction.label"
+    },
+    {
+      "type": "header",
+      "content": "t:spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_bottom",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 10,
+      "label": "t:spacing.settings.padding_top_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:text_marquee.name"
+    }
+  ]
+}
+{% endschema %}

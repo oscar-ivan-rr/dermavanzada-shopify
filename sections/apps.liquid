@@ -1,0 +1,71 @@
+<div class="{% if section.settings.width == 'page-width' %}container--page{% elsif section.settings.width == 'skinny-width' %}container--page container--large{% endif %}" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  {%- for block in section.blocks -%}
+    <div {{ block.shopify_attributes }}>
+      {% render block %}
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:apps.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "width",
+      "options": [
+        {
+          "value": "full-width",
+          "label": "t:apps.settings.width.option_full_width"
+        },
+        {
+          "value": "page-width",
+          "label": "t:apps.settings.width.option_page_width"
+        },
+        {
+          "value": "skinny-width",
+          "label": "t:apps.settings.width.option_skinny_width"
+        }
+      ],
+      "default": "full-width",
+      "label": "t:apps.settings.width.label",
+      "info": "t:apps.settings.width.info"
+    },
+    {
+      "type": "header",
+      "content": "t:spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "t:spacing.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "t:spacing.settings.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:apps.name"
+    }
+  ]
+}
+{% endschema %}

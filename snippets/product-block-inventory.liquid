@@ -1,0 +1,79 @@
+{% comment %}
+    Renders product inventory within a section block
+
+    Accepts:
+    - block: {Object} The block object the snippet is being rendered in
+    - product: {Object} The product object
+    - section_id: {String} The section ID
+
+    Usage:
+    {%- render 'product-block-inventory', block: block, product: product, section_id: section.id -%}
+{% endcomment %}
+
+{%- liquid 
+  if product.selected_or_first_available_variant.inventory_management == 'shopify'
+    assign product_has_variant_with_inventory = true
+  else
+    for variant in product.variants
+      if variant.inventory_management == 'shopify'
+        assign product_has_variant_with_inventory = true
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if product_has_variant_with_inventory -%}
+  <style>
+    .inventory--half-full {
+      color: {{ block.settings.low_stock_color }};
+    }
+
+    .inventory--full {
+      color: {{ block.settings.in_stock_color }};
+    }
+
+    .inventory--empty {
+      color: {{ block.settings.out_of_stock_color }};
+    }
+  </style>
+  <div id="Inventory-{{ section_id }}" role="status" {{ block.shopify_attributes }}>
+    <div class="type--{{ block.settings.font_style }} copy--{{ block.settings.text_size }} {% if block.settings.copy_bold %}copy--bold{% endif %} featured-product__block-spacing">
+      {%- if product.selected_or_first_available_variant.inventory_management == 'shopify' -%}
+        {%- if product.selected_or_first_available_variant.inventory_quantity > 0 -%}
+          {%- if product.selected_or_first_available_variant.inventory_quantity <= block.settings.inventory_threshold -%}
+            <span class="flex flex--align-center space--gap--xsmall inventory--half-full">
+              {%- render 'icons', icon: 'inventory_half_full', size: '0.9rem' -%}
+              {%- if block.settings.show_inventory_quantity -%}
+                {{- 'products.product.inventory_low_stock_show_count' | t: quantity: product.selected_or_first_available_variant.inventory_quantity -}}
+              {%- else -%}
+                {{- 'products.product.inventory_low_stock' | t -}}
+              {%- endif -%}
+            </span>
+          {%- elsif block.settings.show_status == 'always' -%}
+            <span class="flex flex--align-center space--gap--xsmall inventory--full">
+              {%- render 'icons', icon: 'inventory_full', size: '0.9rem' -%}
+              {%- if block.settings.show_inventory_quantity -%}
+                {{- 'products.product.inventory_in_stock_show_count' | t: quantity: product.selected_or_first_available_variant.inventory_quantity -}}
+              {%- else -%}
+                {{- 'products.product.inventory_in_stock' | t -}}
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+        {%- else -%}
+          {%- if product.selected_or_first_available_variant.inventory_policy == 'continue' and block.settings.show_status == 'always' -%}
+            <span class="flex flex--align-center space--gap--xsmall inventory--full">
+              {%- render 'icons', icon: 'inventory_full', size: '0.9rem' -%}
+              {{- 'products.product.inventory_out_of_stock_continue_selling' | t -}}
+            </span>
+          {%- elsif block.settings.show_status != 'low_only' -%}
+            <span class="flex flex--align-center space--gap--xsmall inventory--empty">
+              {%- render 'icons', icon: 'inventory_empty', size: '0.9rem' -%}
+                {{- 'products.product.inventory_out_of_stock' | t -}}
+            </span>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

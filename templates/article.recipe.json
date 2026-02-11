@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article-recipe",
+      "blocks": {
+        "content": {
+          "type": "content",
+          "settings": {
+          }
+        },
+        "recipe": {
+          "type": "recipe",
+          "settings": {
+            "add_top_margin": false,
+            "recipe_accent_color": "primary",
+            "bullet_style": "—",
+            "type_numbers_font": "karla_n4",
+            "type_numbers_size": 2,
+            "list_marker_accent_color": false
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "show_facebook_share": true,
+            "show_twitter_share": true,
+            "show_x_share": false,
+            "show_linkedin_share": true,
+            "show_pinterest_share": true,
+            "add_top_margin": true
+          }
+        }
+      },
+      "block_order": [
+        "content",
+        "recipe",
+        "share"
+      ],
+      "settings": {
+        "blog_show_breadcrumbs": true,
+        "blog_show_date": true,
+        "blog_show_author": true,
+        "blog_show_excerpt": true,
+        "image_shape": "half-arch",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

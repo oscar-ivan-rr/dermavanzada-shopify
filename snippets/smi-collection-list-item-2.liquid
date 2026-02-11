@@ -1,0 +1,140 @@
+{% comment %}#component#["settings/image","settings/button-without-url"]#endcomponent#{% endcomment %}
+{% liquid
+  assign placeholder_image = 'collection-1'
+  assign collection = block.settings.collection
+  if block.settings.link != blank
+    assign link = block.settings.link
+  elsif collection != blank
+    assign link = collection.url
+  endif
+  if block.settings.heading != blank
+    assign heading = block.settings.heading
+  elsif collection != blank
+    assign heading = collection.title
+  else
+    assign heading = ''
+  endif
+  assign content_position_md = block.settings.desktop_content_position | split: '_'
+  assign content_position = block.settings.mobile_content_position | split: '_'
+%}
+<div
+  class="
+    {%- liquid
+      echo ' smi-collection-item-2 '
+      echo content_color
+      echo settings.smi_animations_hover_image | default: shop.metafields.smind.settings.value.imageHoverEffect | default: 'none' | prepend: ' smi-hover-image-'
+    -%}
+  "
+  {{ shopify_attributes }}
+  style="{% if block.settings.image_overlay != blank %}--image-overlay: {{ block.settings.image_overlay }};{% endif %}"
+>
+  <div
+    class="
+      {%- liquid
+          echo ' smi-collection-item-2__media smi-lh-0 smi-mh-100'
+          if media_height == false
+              echo ' smi-h-100'
+          else
+              echo ' smi-media-h-' | append: section.settings.media_height
+          endif
+      -%}
+    "
+  >
+    {% if block.settings.image != blank %}
+      {% assign image_object = block.settings.image %}
+      {% assign image_classes = 'smi-bg-image' %}
+{{
+  image_object
+  | image_url: width: image_width
+  | image_tag: class: image_classes, widths: '400,500,600,700,800,1000,1200,1400,1600,1900,2500', sizes: sizes
+}}
+    {% elsif collection.image != blank %}
+      {% assign image_object = collection.image %}
+      {% assign image_classes = 'smi-bg-image' %}
+{{
+  image_object
+  | image_url: width: image_width
+  | image_tag: class: image_classes, widths: '400,500,600,700,800,1000,1200,1400,1600,1900,2500', sizes: sizes
+}}
+    {% else %}
+      {{ placeholder_image | placeholder_svg_tag: 'smi-bg-image smi-placeholder-dark' }}
+    {% endif %}
+  </div>
+  <div
+    draggable="false"
+    class="
+      {{- 'smi-collection-item-2__content' -}}
+      {{- ' smi-justify-content-' | append: content_position.last -}}
+      {{- ' smi-justify-content-md-' | append: content_position_md.last -}}
+      {{- ' smi-align-items-' | append: content_position.first -}}
+      {{- ' smi-align-items-md-' | append: content_position_md.first -}}
+    "
+    {% if link != blank %}
+      onclick="window.location.href='{{- link -}}';"
+    {% endif %}
+  >
+    <div
+      class="
+        {{- '__smi-inner smi-justify-content-inherit' -}}
+        {{- ' smi-text-' | append: content_position.last -}}
+        {{- ' smi-text-md-' | append: content_position_md.last -}}
+      "
+    >
+      {%- if block.settings.subheading != blank %}
+        <div class="__smi-subheading smi-text-sub smi-color-subtext smi-link-wrapper" data-type="item-subheading">
+          {{ block.settings.subheading }}
+        </div>
+      {% endif %}
+      {% if heading != blank %}
+        <div
+          class="__smi-heading {{ section.settings.content_heading_size | default: block.settings.heading_size | default: 'smi-h4' }} smi-link-wrapper"
+          data-type="item-heading" 
+        >
+          {{ heading }}
+        </div>
+      {% endif %}
+      {% if block.settings.description != blank %}
+        <div
+          class="__smi-description smi-mt-xxs smi-text-md smi-color-text-75 smi-link-wrapper"
+          data-type="item-description"
+        >
+          {{ block.settings.description }}
+        </div>
+      {% endif %}
+      {% if block.settings.button_label != blank %}
+        <div class="smi-mt-sm smi-mw-100 smi-d-flex smi-justify-content-inherit">
+{% liquid
+  assign button_label = block.settings.button_label
+  assign button_style = block.settings.button_style
+%}
+<div class="smi-component-button-without-link smi-button-wrapper">
+  {% if button_label != blank %}
+    <a
+      href="{{ button_link | default: '#' }}"
+      class="
+        {%- liquid
+          echo 'smi-button smi-text-button smi-border smi-shadow'
+          echo button_style | split: '_' | first | prepend: ' smi-button--'
+          if button_style contains 'arrow'
+            echo ' smi-has-icon'
+          endif
+          echo settings.smi_animations_hover_elements | default: shop.metafields.smind.settings.value.buttonHoverEffect | default: 'none' | prepend: ' smi-hover-'
+        -%}
+      "
+    >
+      <span>
+        {{- button_label | escape -}}
+      </span>
+      {% if button_style contains 'arrow' %}
+        <div class="smi-d-flex smi-align-content-center">
+          {% render 'smi-icons', icon: 'arrow-right-2' %}
+        </div>
+      {% endif %}
+    </a>
+  {% endif %}
+</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>{%comment%}#includeFile#snippets/smi-icons#endIncludeFile#{%endcomment%}

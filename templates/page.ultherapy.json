@@ -1,0 +1,277 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p>Texto corto.</p>",
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_yNECFH": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:video.name",
+      "settings": {
+        "full_width": true,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "enable_video_looping": true,
+        "hosted_video": "shopify://files/videos/Meso Ox y Bica Ox.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Ultherapy",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<h2><strong>Lifting sin cirugía con tecnología de ultrasonido en una ÚNICA sesión</strong></h2><p><strong>Ultherapy </strong>es un tratamiento innovador que utiliza energía de ultrasonido microfocalizado para llegar a las mismas profundidades que normalmente se abordan en procedimientos quirúrgicos estéticos, pero sin cortes, sin agujas y sin alterar la superficie de la piel.</p><h3><strong>¿Cómo funciona?</strong></h3><p><strong>Ultherapy </strong>estimula la formación de nuevo colágeno, fortaleciendo tanto la piel como los tejidos profundos. Gracias a su tecnología avanzada, permite aplicar energía de forma precisa a la profundidad, temperatura y ubicación óptimas, logrando una reafirmación progresiva y natural.</p><p>Una de las características únicas de <strong>Ultherapy </strong>es su sistema de imágenes por ultrasonido en tiempo <strong>REAL</strong>, que permite al especialista visualizar las capas del tejido durante el procedimiento y asegurar una aplicación exacta y efectiva.</p><h3><strong>Ultherapy puede usarse en diferentes áreas del cuerpo:</strong></h3><p>Este tratamiento no solo está indicado para el rostro, también puede adaptarse a diversas zonas con flacidez o signos de envejecimiento:</p><p><strong>Ultherapy Boost:</strong> es el tratamiento preventivo ideal para personas entre <strong>25 y 35 años</strong> que desean mantener su piel firme, luminosa y saludable a lo largo del tiempo. <br/></p><p><strong>Duración del procedimiento:</strong> 75 minutos. </p><p><strong>Ceja:</strong> eleva y define la mirada al tensar la piel en la zona superior de los ojos.  <br/></p><p><strong>Duración del procedimiento:</strong> 30 minutos.</p><p><strong>Peribucal:</strong> suaviza las arrugas alrededor de los labios y mejora la firmeza.  <br/></p><p><strong>Duración del procedimiento:</strong> 30 minutos.</p><p><strong>Cuello:</strong> reafirma la piel flácida y mejora el contorno del cuello. <br/></p><p><strong>Duración del procedimiento:</strong> 75 minutos.</p><p><strong>Escote y busto:</strong> mejora la textura y firmeza de la piel del escote, disminuyendo líneas y arrugas. <br/></p><p><strong>Duración del procedimiento:</strong> 60 minutos.</p><p><strong>Mirada impactante:</strong> tratamiento enfocado en ojos y cejas para abrir y rejuvenecer la expresión facial. <br/></p><p><strong>Duración del procedimiento:</strong> 50 minutos.</p><p><strong>Rostro completo:</strong> tratamiento facial total que redefine el óvalo facial y combate la flacidez general. <br/></p><p><strong>Duración del procedimiento:</strong> 120 minutos.</p><p><strong>Tercio inferior:</strong> redefine el contorno del rostro en la zona mandibular y debajo del mentón. </p><p><strong>Duración del procedimiento:</strong> 75 minutos. </p><p><strong>Ventajas de Ultherapy</strong></p><p>Los resultados óptimos aparecen entre 2 y 3 meses después del tratamiento, cuando el nuevo colágeno se ha generado completamente.</p><p>Sin agujas ni bisturí</p><p>Recuperación inmediata</p><p>Con solo una sesión</p><p>Seguro para todos los tonos de piel</p><p><strong>¿Es Ultherapy para ti?</strong></p><p><strong>Ultherapy </strong>puede ser ideal si alguna vez te has:</p><p>Mirado al espejo deseando estirar la piel hacia arriba</p><p>Sentido incómodo(a) por los signos de cansancio en tu rostro</p><p>Levantado la piel del mentón que comienza a colgar</p><p>Ocultado el cuello o escote con pañuelos o collares</p><p>Si buscas una solución eficaz, sin cirugía y con resultados naturales, Ultherapy es para ti.</p><p><strong>Agenda tu cita en Clínica DermAvanzada</strong> y descubre cómo <strong>Ultherapy </strong>puede ayudarte a recuperar una apariencia firme y rejuvenecida. Contáctanos y <strong>agenda tu cita</strong> ¡Tu piel merece lo mejor!.</p><p><strong>Requiere anestesia:</strong> Si </p><p><strong>Duración del procedimiento:</strong> Dependiendo la zona </p><p><strong>Con qué frecuencia se recomienda realizar:</strong> Cada 12 a 18 meses </p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "services_flowww_daN6Fc": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_t8exdK": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "Ultherapy Boost",
+            "doctor_1_flowww_id": "2127",
+            "doctor_2_name": "Ultherapy Ceja",
+            "doctor_2_flowww_id": "2125",
+            "doctor_3_name": "Ultherapy Codigo de Barras o Peribucal",
+            "doctor_3_flowww_id": "2124",
+            "doctor_4_name": "Ultherapy Cuello",
+            "doctor_4_flowww_id": "2128",
+            "doctor_5_name": "Ultherapy Escote",
+            "doctor_5_flowww_id": "2129",
+            "doctor_6_name": "Ultherapy Mirada Impactante",
+            "doctor_6_flowww_id": "2126",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_t8exdK"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#111111",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "right",
+        "fab_vertical": "bottom",
+        "fab_bottom": 18,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "video_yNECFH",
+    "sp_image_standalone_qBHHaY",
+    "rich_text_rDdtqx",
+    "services_flowww_daN6Fc"
+  ]
+}

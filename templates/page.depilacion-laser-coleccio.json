@@ -1,0 +1,286 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "rich_text_DxP3bH": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_iTdQfn": {
+          "type": "heading",
+          "settings": {
+            "heading": "Depilación Láser Diodo",
+            "heading_size": "large"
+          }
+        },
+        "text_p3fiXU": {
+          "type": "text",
+          "settings": {
+            "text": "<h2></h2><p><strong>Di adiós al vello ¡sin dolor!</strong></p><p>Descubre la depilación láser más cómoda y efectiva con nuestra<strong> Tecnología Láser Diodo</strong> de última generación,<strong> aprobada por COFEPRIS y la FDA</strong>. Gracias a su exclusivo <strong>modo SmoothPulse</strong>, el proceso es<strong> indoloro, rápido y seguro</strong>, ¡necesitarás menos sesiones para ver resultados!</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_iTdQfn",
+        "text_p3fiXU"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "smi_collection_list_1_6_hyFVpz": {
+      "type": "smi-collection-list-1-6",
+      "blocks": {
+        "collection_B7pBcr": {
+          "type": "collection",
+          "settings": {
+            "collection": "servicios-mujer",
+            "image": "shopify://shop_images/portada_depilacion_mujer.jpg",
+            "subheading": "",
+            "heading": "Sesiones Mujer",
+            "description": "",
+            "link": "shopify://collections/servicios-mujer",
+            "button_label": "Ver servicios",
+            "button_style": "solid_arrow"
+          }
+        },
+        "collection_brheR6": {
+          "type": "collection",
+          "settings": {
+            "collection": "paquete-mujer",
+            "image": "shopify://shop_images/portada_paquetes_mujer.jpg",
+            "subheading": "",
+            "heading": "Paquetes Mujer",
+            "description": "",
+            "link": "shopify://collections/paquete-mujer",
+            "button_label": "Ver paquetes",
+            "button_style": "solid_arrow"
+          }
+        },
+        "color_mGaLWX": {
+          "type": "color",
+          "settings": {
+            "background_color": "#ffffff",
+            "background_gradient_color": "",
+            "text_color": "#000000",
+            "subtext_color": "#000000",
+            "solid_background_button_color": "#de8b5f",
+            "solid_button_label_color": "#1c1f24",
+            "outline_button_color": "#000000",
+            "shadow_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "collection_B7pBcr",
+        "collection_brheR6",
+        "color_mGaLWX"
+      ],
+      "name": "✧Collection list 1-6",
+      "settings": {
+        "container_full_width": false,
+        "sub_heading": "",
+        "heading": "",
+        "heading_size": "smi-h2",
+        "description": "",
+        "heading_alignment": "center",
+        "content_alignment": "center",
+        "content_heading_size": "smi-h4",
+        "media_ratio": "auto",
+        "media_shape": "default",
+        "arrow_style": "arr-circle-style-3",
+        "sticky_page_dot_style": "line-style-4",
+        "auto_rotate_slides": false,
+        "change_slides_every": 5,
+        "number_of_columns_on_desktop": "2",
+        "number_of_columns_on_mobile": "2",
+        "slider_overflow": false,
+        "color_scheme": "scheme_1",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "smi_collection_list_1_6_GyMX9H": {
+      "type": "smi-collection-list-1-6",
+      "blocks": {
+        "collection_wp34dE": {
+          "type": "collection",
+          "settings": {
+            "collection": "servicios-hombre",
+            "image": "shopify://shop_images/portada_depilacion_hombre_18006541-3f1a-4808-9694-678034a0ed43.jpg",
+            "subheading": "",
+            "heading": "Sesiones Hombre",
+            "description": "",
+            "link": "shopify://collections/servicios-hombre",
+            "button_label": "Ver servicios",
+            "button_style": "solid_arrow"
+          }
+        },
+        "collection_tdVT4d": {
+          "type": "collection",
+          "settings": {
+            "collection": "paquete-hombre",
+            "image": "shopify://shop_images/portada_paquete_hombes_1d5d99e5-eef2-4244-a5a5-4a664c05b83e.jpg",
+            "subheading": "",
+            "heading": "Paquetes Hombre",
+            "description": "",
+            "link": "shopify://collections/paquete-hombre",
+            "button_label": "Ver paquetes",
+            "button_style": "solid_arrow"
+          }
+        },
+        "color_bwmHAw": {
+          "type": "color",
+          "settings": {
+            "background_color": "#ffffff",
+            "background_gradient_color": "",
+            "text_color": "#000000",
+            "subtext_color": "#000000",
+            "solid_background_button_color": "#de8b5f",
+            "solid_button_label_color": "#1c1f24",
+            "outline_button_color": "#000000",
+            "shadow_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "collection_wp34dE",
+        "collection_tdVT4d",
+        "color_bwmHAw"
+      ],
+      "name": "✧Collection list 1-6",
+      "settings": {
+        "container_full_width": false,
+        "sub_heading": "",
+        "heading": "",
+        "heading_size": "smi-h2",
+        "description": "",
+        "heading_alignment": "center",
+        "content_alignment": "center",
+        "content_heading_size": "smi-h4",
+        "media_ratio": "auto",
+        "media_shape": "default",
+        "arrow_style": "arr-circle-style-3",
+        "sticky_page_dot_style": "line-style-4",
+        "auto_rotate_slides": false,
+        "change_slides_every": 5,
+        "number_of_columns_on_desktop": "2",
+        "number_of_columns_on_mobile": "2",
+        "slider_overflow": false,
+        "color_scheme": "scheme_1",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "rich_text_iPYi8K": {
+      "type": "rich-text",
+      "blocks": {
+        "text_D7zL7y": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica Dermavanzada</strong> te brindamos la confianza de un respaldo médico profesional, para que vivas una experiencia de cuidado total.</p><p><strong>Lo que debes saber antes de agendar:</strong></p><p>Se recomiendan entre<strong> 6 y 12 sesiones, según la zona y tu tipo de vello</strong>.</p><p><strong>Si tienes tatuajes,</strong> <strong>avísanos </strong>para darte un mejor seguimiento. </p><p>El láser<strong> no es efectivo en vello rubio, pelirrojo o canas</strong>.          </p><p>No se recomienda durante el embarazo o lactancia.</p><p>¡Consulta nuestros paquetes especiales y encuentra el ideal para ti en<strong> Clínica Dermavanzada</strong>!<br/><br/></p><p><strong>Requiere anestesia:</strong> No</p><p><strong>Duración del procedimiento:</strong> De 15 a 20 minutos dependiendo la zona</p><p><strong>Con qué frecuencia se recomienda realizarse:</strong> Dependerá la zona</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "text_D7zL7y"
+      ],
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 33
+      }
+    },
+    "sp_video_standalone_EqMqFT": {
+      "type": "sp-video-standalone",
+      "name": "🚀 Video Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 400,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "video": "shopify://files/videos/Depilación láser.mov",
+        "video_inline": true,
+        "video_autoplay": false,
+        "video_loop": true,
+        "video_controls": true,
+        "video_muted": false,
+        "big_play_pause_button": true,
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_DxP3bH",
+    "smi_collection_list_1_6_hyFVpz",
+    "smi_collection_list_1_6_GyMX9H",
+    "rich_text_iPYi8K",
+    "sp_video_standalone_EqMqFT"
+  ]
+}

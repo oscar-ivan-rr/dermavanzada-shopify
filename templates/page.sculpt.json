@@ -1,0 +1,385 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "video_YmfLKw": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:video.name",
+      "settings": {
+        "full_width": true,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "enable_video_looping": true,
+        "hosted_video": "shopify://files/videos/Sculpt.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_video_standalone_W4gLE4": {
+      "type": "sp-video-standalone",
+      "disabled": true,
+      "name": "🚀 Video Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "video": "shopify://files/videos/Sculpt.MOV",
+        "video_inline": true,
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_controls": true,
+        "video_muted": false,
+        "big_play_pause_button": true,
+        "media_radius": 0,
+        "media_shadow": false,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sculpt",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<h2><strong>Esculpe tu cuerpo sin cirugía ni esfuerzo físico</strong></h2><p>En DermAvanzada, te presentamos Sculpt, una innovadora tecnología basada en energía electromagnética de alta intensidad (HIFEM) que redefine el entrenamiento muscular desde la estética avanzada. Sculpt es el primer tratamiento no invasivo que desarrolla músculo y reduce grasa de forma simultánea, permitiéndote esculpir tu cuerpo sin dolor ni tiempo de recuperación.</p><h4><strong>¿Qué es Sculpt y cómo funciona?</strong></h4><p>Sculpt utiliza ondas electromagnéticas que provocan contracciones musculares supramáximas, es decir, más intensas que las que se pueden lograr mediante el ejercicio físico convencional. Estas contracciones profundas estimulan el crecimiento del músculo, mejoran su firmeza y, al mismo tiempo, queman grasa localizada.</p><p>Cada sesión de 30 minutos equivale, en términos de contracción muscular, a realizar 20.000 abdominales o sentadillas, sin necesidad de esfuerzo físico ni daño muscular.</p><h4><strong>¿Para qué sirve Sculpt?</strong></h4><p>Moldear y tonificar zonas como abdomen, glúteos, y piernas</p><p>Aumentar masa muscular</p><p>Reducir grasa localizada</p><p>Elevar los glúteos sin cirugía</p><p>Fortalecer el CORE y mejorar la postura</p><p>Mejorar dolores lumbares y musculares crónicos</p><p>Optimizar el metabolismo</p><p>Estimular el drenaje linfático y circulación</p><h4><strong>Beneficios destacados</strong></h4><p>Desarrollo muscular efectivo</p><p>Reducción de grasa resistente al ejercicio</p><p>Tonificación y firmeza de la piel</p><p>Mejora en la condición física general</p><p>Estímulo del metabolismo y el gasto calórico</p><p>Efecto reafirmante y elevador en zonas como glúteos</p><p>Sin dolor, sin agujas, sin efectos secundarios</p><p>Resultados visibles desde la primera sesión</p><h4><strong>¿Para quién está recomendado?</strong></h4><p>Sculpt está indicado para personas que desean:</p><p>Mejorar su figura corporal sin cirugía</p><p>Reforzar grupos musculares específicos (como el abdomen o glúteos)</p><p>Complementar su rutina de ejercicio o recuperarse tras lesiones</p><p>Combatir la flacidez en zonas específicas</p><p>Reducir grasa sin perder masa muscular</p><p>Ideal tanto para mujeres como para hombres, y seguro en la mayoría de los tipos de cuerpo, siempre que no existan contraindicaciones médicas.</p><h4><strong>¿Cuántas sesiones se recomiendan?</strong></h4><p>Cada sesión dura 30 minutos por grupo muscular.</p><p>Se recomiendan entre 4 y 8 sesiones por zona, distribuidas en 2 sesiones semanales.</p><p>Los resultados continúan mejorando durante las siguientes semanas gracias a la regeneración muscular activa.</p><h4><strong>Sensaciones durante el tratamiento</strong></h4><p>Durante la sesión, sentirás una serie de contracciones musculares intensas pero indoloras. No produce molestias posteriores, ya que no hay ruptura de fibras musculares, lo que lo hace cómodo y seguro.</p><h4><strong>Contraindicaciones</strong></h4><p>Este tratamiento no está recomendado para personas que:</p><p>Tengan implantes metálicos en la zona a tratar</p><p>Usen marcapasos u otros dispositivos electrónicos implantados</p><p>Presenten hernias discales</p><p>Estén en periodo de embarazo o lactancia</p><p>Sufran de epilepsia u otras condiciones neurológicas no controladas</p><p><strong>Sculpt en Clínica DermAvanzada </strong>es la solución perfecta para quienes desean mejorar su figura de forma inteligente, rápida y sin complicaciones. Ya sea que busques definir tu abdomen, levantar glúteos o simplemente sentirte más fuerte y tonificado, este tratamiento es para ti. <strong>Agenda tu cita para Sculpt. </strong></p><p><strong>Requiere anestesia: </strong>No <strong><br/>Duración del procedimiento: </strong>30 minutos <br/><strong>Con qué frecuencia se recomienda realizar:</strong> 6<strong> </strong>sesiones con intervalos de 1 día entre cada sesión</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_with_text_9JbGrh": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_TGtPii": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sculpt",
+            "heading_size": "large"
+          }
+        },
+        "text_tq6nk7": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<h3><strong>Esculpe tu cuerpo sin cirugía ni esfuerzo físico</strong></h3><p><strong>Sculpt es un tratamiento no invasivo</strong> que utiliza energía electromagnética de alta intensidad para <strong>desarrollar músculo y reducir grasa</strong> simultáneamente, <strong>moldeando abdomen, glúteos y piernas.</strong> Cada sesión de 30 minutos equivale a 20,000 contracciones musculares, tonifica la piel, mejora postura y estimula el metabolismo, con<strong> resultados visibles desde la primera sesión y sin dolor ni recuperación.</strong></p><p><strong>Requiere anestesia: </strong>No </p><p><strong><br/>Duración del procedimiento: </strong>30 minutos </p><p><br/><strong>Con qué frecuencia se recomienda realizar:</strong> 6<strong> </strong>sesiones con intervalos de 1 día entre cada sesión</p>",
+            "text": "<h4><strong>Esculpe tu cuerpo sin cirugía ni esfuerzo físico</strong></h4><p>En DermAvanzada, te presentamos Sculpt, una innovadora tecnología basada en energía electromagnética de alta intensidad (HIFEM) que redefine el entrenamiento muscular desde la estética avanzada. Sculpt es el primer tratamiento no invasivo que desarrolla músculo y reduce grasa de forma simultánea, permitiéndote esculpir tu cuerpo sin dolor ni tiempo de recuperación.</p><h4><strong>¿Qué es Sculpt y cómo funciona?</strong></h4><p>Sculpt utiliza ondas electromagnéticas que provocan contracciones musculares supramáximas, es decir, más intensas que las que se pueden lograr mediante el ejercicio físico convencional. Estas contracciones profundas estimulan el crecimiento del músculo, mejoran su firmeza y, al mismo tiempo, queman grasa localizada.</p><p>Cada sesión de 30 minutos equivale, en términos de contracción muscular, a realizar 20.000 abdominales o sentadillas, sin necesidad de esfuerzo físico ni daño muscular.</p><h4><strong>¿Para qué sirve Sculpt?</strong></h4><p>Moldear y tonificar zonas como abdomen, glúteos, y piernas</p><p>Aumentar masa muscular</p><p>Reducir grasa localizada</p><p>Elevar los glúteos sin cirugía</p><p>Fortalecer el CORE y mejorar la postura</p><p>Mejorar dolores lumbares y musculares crónicos</p><p>Optimizar el metabolismo</p><p>Estimular el drenaje linfático y circulación</p><h4><strong>Beneficios destacados</strong></h4><p>Desarrollo muscular efectivo</p><p>Reducción de grasa resistente al ejercicio</p><p>Tonificación y firmeza de la piel</p><p>Mejora en la condición física general</p><p>Estímulo del metabolismo y el gasto calórico</p><p>Efecto reafirmante y elevador en zonas como glúteos</p><p>Sin dolor, sin agujas, sin efectos secundarios</p><p>Resultados visibles desde la primera sesión</p><h4><strong>¿Para quién está recomendado?</strong></h4><p>Sculpt está indicado para personas que desean:</p><p>Mejorar su figura corporal sin cirugía</p><p>Reforzar grupos musculares específicos (como el abdomen o glúteos)</p><p>Complementar su rutina de ejercicio o recuperarse tras lesiones</p><p>Combatir la flacidez en zonas específicas</p><p>Reducir grasa sin perder masa muscular</p><p>Ideal tanto para mujeres como para hombres, y seguro en la mayoría de los tipos de cuerpo, siempre que no existan contraindicaciones médicas.</p><h4><strong>¿Cuántas sesiones se recomiendan?</strong></h4><p>Cada sesión dura 30 minutos por grupo muscular.</p><p>Se recomiendan entre 4 y 8 sesiones por zona, distribuidas en 2 sesiones semanales.</p><p>Los resultados continúan mejorando durante las siguientes semanas gracias a la regeneración muscular activa.</p><h4><strong>Sensaciones durante el tratamiento</strong></h4><p>Durante la sesión, sentirás una serie de contracciones musculares intensas pero indoloras. No produce molestias posteriores, ya que no hay ruptura de fibras musculares, lo que lo hace cómodo y seguro.</p><h4><strong>Contraindicaciones</strong></h4><p>Este tratamiento no está recomendado para personas que:</p><p>Tengan implantes metálicos en la zona a tratar</p><p>Usen marcapasos u otros dispositivos electrónicos implantados</p><p>Presenten hernias discales</p><p>Estén en periodo de embarazo o lactancia</p><p>Sufran de epilepsia u otras condiciones neurológicas no controladas</p><p><strong>Sculpt en Clínica DermAvanzada </strong>es la solución perfecta para quienes desean mejorar su figura de forma inteligente, rápida y sin complicaciones. Ya sea que busques definir tu abdomen, levantar glúteos o simplemente sentirte más fuerte y tonificado, este tratamiento es para ti. <strong>Agenda tu cita para Sculpt. </strong></p><p><strong>Requiere anestesia: </strong>No </p><p><strong><br/>Duración del procedimiento: </strong>30 minutos </p><p><br/><strong>Con qué frecuencia se recomienda realizar:</strong> 6<strong> </strong>sesiones con intervalos de 1 día entre cada sesión</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_TGtPii",
+        "text_tq6nk7"
+      ],
+      "name": "t:video_with_text.name",
+      "settings": {
+        "first_section": false,
+        "play_inline": true,
+        "autoplay": false,
+        "enable_video_looping": true,
+        "show_video_controls": true,
+        "mute_video": false,
+        "show_big_play_button": true,
+        "media_border_radius": 0,
+        "video_width": "half-width",
+        "layout": "media-first",
+        "video_overlap_bottom_edge": true,
+        "hosted_video": "shopify://files/videos/Sculpt.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "services_flowww_ifTdxp": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_AghqhL": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "Sculpt",
+            "doctor_1_flowww_id": "2112",
+            "doctor_2_name": "",
+            "doctor_2_flowww_id": "",
+            "doctor_3_name": "",
+            "doctor_3_flowww_id": "",
+            "doctor_4_name": "",
+            "doctor_4_flowww_id": "",
+            "doctor_5_name": "",
+            "doctor_5_flowww_id": "",
+            "doctor_6_name": "",
+            "doctor_6_flowww_id": "",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_AghqhL"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#111111",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "right",
+        "fab_vertical": "bottom",
+        "fab_bottom": 18,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "sp_image_standalone_qBHHaY",
+    "video_YmfLKw",
+    "sp_video_standalone_W4gLE4",
+    "rich_text_rDdtqx",
+    "video_with_text_9JbGrh",
+    "services_flowww_ifTdxp"
+  ]
+}

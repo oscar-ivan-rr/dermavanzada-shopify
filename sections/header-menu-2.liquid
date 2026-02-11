@@ -1,0 +1,417 @@
+
+{% comment %}
+  Header + Menú Drawer (estructura tipo feliperivera.com)
+  - Barra de anuncio (2 textos)
+  - Header con: hamburger / logo / menú desktop / iconos (search, account, cart)
+  - Drawer móvil con:
+    1) Accesos rápidos
+    2) Menú principal con subniveles (2 niveles) usando <details> + "Ver más"
+    3) Utilidades (login, registro, buscar)
+{% endcomment %}
+
+<section id="fr-header-{{ section.id }}" class="fr-header-wrap">
+  <style>
+    .fr-header-wrap { position: relative; z-index: 40; font-family: inherit; }
+    .fr-announce {
+      display:flex; justify-content:center; gap:18px; flex-wrap:wrap;
+      padding:10px 14px; font-size:12px; letter-spacing:.02em;
+      background:#111; color:#fff; text-align:center;
+    }
+
+    .fr-header {
+      position: sticky; top: 0; background: #fff;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .fr-header__inner {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:12px 14px;
+      max-width: 1280px; margin: 0 auto;
+    }
+
+    .fr-btn {
+      appearance:none; border:0; background:transparent; padding:10px;
+      display:inline-flex; align-items:center; justify-content:center;
+      cursor:pointer; border-radius:10px;
+    }
+    .fr-btn:focus-visible { outline: 2px solid rgba(0,0,0,.6); outline-offset: 2px; }
+
+    .fr-logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; }
+    .fr-logo img { max-height: 34px; width:auto; display:block; }
+    .fr-logo__text { font-weight:600; letter-spacing:.02em; }
+
+    .fr-nav { display:none; }
+    .fr-nav ul { list-style:none; display:flex; gap:18px; margin:0; padding:0; }
+    .fr-nav a { text-decoration:none; color:#111; font-weight:600; font-size:13px; letter-spacing:.02em; }
+    .fr-nav a:hover { opacity:.75; }
+
+    .fr-icons { display:flex; align-items:center; gap:6px; }
+    .fr-iconlink {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:40px; height:40px; border-radius:10px; text-decoration:none; color:#111;
+    }
+    .fr-iconlink:hover { background: rgba(0,0,0,.05); }
+    .fr-cartcount {
+      position:absolute; top:8px; right:8px;
+      min-width:18px; height:18px; padding:0 5px;
+      border-radius:999px; background:#111; color:#fff;
+      font-size:11px; display:flex; align-items:center; justify-content:center;
+      line-height:1;
+    }
+    .fr-iconwrap { position:relative; }
+
+    /* Drawer */
+    .fr-drawer[hidden] { display:none !important; }
+    .fr-drawer { position: fixed; inset: 0; z-index: 999; }
+    .fr-drawer__overlay {
+      position:absolute; inset:0; background: rgba(0,0,0,.45);
+    }
+    .fr-drawer__panel {
+      position:absolute; top:0; left:0; height:100%;
+      width:min(420px, 92vw);
+      background:#fff;
+      transform: translateX(-100%);
+      transition: transform .28s ease;
+      display:flex; flex-direction:column;
+      border-right: 1px solid rgba(0,0,0,.08);
+    }
+    .fr-drawer.is-open .fr-drawer__panel { transform: translateX(0); }
+
+    .fr-drawer__top {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 14px 10px;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .fr-drawer__close {
+      display:inline-flex; align-items:center; gap:10px;
+      border:0; background:transparent; cursor:pointer;
+      font-weight:700; letter-spacing:.02em; font-size:13px;
+      padding:10px; border-radius:10px;
+    }
+    .fr-drawer__close:hover { background: rgba(0,0,0,.05); }
+
+    .fr-drawer__content { padding: 8px 14px 16px; overflow:auto; }
+
+    .fr-quicklinks { list-style:none; margin:8px 0 14px; padding:0; }
+    .fr-quicklinks a {
+      display:block; padding:12px 10px; border-radius:12px;
+      text-decoration:none; color:#111; font-weight:700;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .fr-quicklinks li + li { margin-top:10px; }
+    .fr-quicklinks a:hover { background: rgba(0,0,0,.03); }
+
+    .fr-menulist { list-style:none; margin:0; padding:0; }
+    .fr-menulist > li { border-top: 1px solid rgba(0,0,0,.08); }
+    .fr-menulist > li:first-child { border-top: 0; }
+
+    .fr-link {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 6px; text-decoration:none; color:#111;
+      font-weight:700; letter-spacing:.02em;
+    }
+    .fr-link:hover { opacity:.75; }
+
+    .fr-disclosure summary {
+      list-style:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 6px;
+      font-weight:800; letter-spacing:.02em;
+    }
+    .fr-disclosure summary::-webkit-details-marker { display:none; }
+
+    .fr-more {
+      display:inline-flex; align-items:center; gap:8px;
+      font-weight:600; font-size:12px; opacity:.75;
+    }
+    .fr-chevron { transition: transform .18s ease; }
+    details[open] > summary .fr-chevron { transform: rotate(180deg); }
+
+    .fr-sub { padding: 0 0 12px 10px; }
+    .fr-sub ul { list-style:none; margin:0; padding:0; }
+    .fr-sub a {
+      display:flex; padding:10px 6px;
+      text-decoration:none; color:#111; font-weight:600;
+      border-radius:10px;
+    }
+    .fr-sub a:hover { background: rgba(0,0,0,.04); }
+
+    .fr-sub .fr-disclosure { margin-top: 6px; }
+    .fr-sub .fr-disclosure summary { font-weight:800; padding:10px 6px; }
+
+    .fr-utility {
+      list-style:none; margin:14px 0 0; padding:0;
+      border-top: 1px solid rgba(0,0,0,.08);
+    }
+    .fr-utility a {
+      display:block; padding:12px 6px;
+      text-decoration:none; color:#111; font-weight:700;
+    }
+    .fr-utility a:hover { opacity:.75; }
+
+    /* Helpers */
+    .visually-hidden{
+      position:absolute !important;
+      height:1px; width:1px;
+      overflow:hidden;
+      clip:rect(1px,1px,1px,1px);
+      white-space:nowrap;
+    }
+
+    /* Desktop */
+    @media (min-width: 990px){
+      .fr-nav { display:block; }
+      .fr-only-mobile { display:none !important; }
+      .fr-announce { font-size:12px; }
+    }
+  </style>
+
+  {% assign desktop_menu = section.settings.desktop_menu %}
+  {% assign drawer_menu  = section.settings.drawer_menu %}
+  {% assign quick_menu   = section.settings.quick_links_menu %}
+
+  {% if section.settings.announce_left != blank or section.settings.announce_right != blank %}
+    <div class="fr-announce">
+      {% if section.settings.announce_left != blank %}
+        <span>{{ section.settings.announce_left }}</span>
+      {% endif %}
+      {% if section.settings.announce_right != blank %}
+        <span>{{ section.settings.announce_right }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <header class="fr-header" role="banner">
+    <div class="fr-header__inner">
+      <button class="fr-btn fr-only-mobile"
+        type="button"
+        aria-controls="frDrawer-{{ section.id }}"
+        aria-expanded="false"
+        data-fr-open>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="visually-hidden">Abrir menú</span>
+      </button>
+
+      <a class="fr-logo" href="{{ routes.root_url }}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ shop.name | escape }}">
+        {% else %}
+          <span class="fr-logo__text">{{ shop.name }}</span>
+        {% endif %}
+      </a>
+
+      {% if desktop_menu != blank %}
+        <nav class="fr-nav" aria-label="Menú principal">
+          <ul>
+            {% for link in desktop_menu.links %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+
+      <div class="fr-icons">
+        <a class="fr-iconlink" href="{{ routes.search_url }}" aria-label="Abrir búsqueda">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a class="fr-iconlink" href="{{ routes.account_url }}" aria-label="Mi cuenta">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a class="fr-iconlink fr-iconwrap" href="{{ routes.cart_url }}" aria-label="Carrito">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 7h15l-1.5 9h-12L6 7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6 7 5 3H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+              fill="currentColor"/>
+          </svg>
+          {% if cart.item_count > 0 %}
+            <span class="fr-cartcount" aria-hidden="true">{{ cart.item_count }}</span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer -->
+  <div id="frDrawer-{{ section.id }}" class="fr-drawer" hidden>
+    <div class="fr-drawer__overlay" data-fr-close tabindex="-1" aria-hidden="true"></div>
+
+    <div class="fr-drawer__panel" role="dialog" aria-modal="true" aria-label="Menú">
+      <div class="fr-drawer__top">
+        <button class="fr-drawer__close" type="button" data-fr-close>
+          <span aria-hidden="true">✕</span>
+          <span>Cerrar menú</span>
+        </button>
+      </div>
+
+      <div class="fr-drawer__content">
+        {% if quick_menu != blank %}
+          <ul class="fr-quicklinks" aria-label="Accesos rápidos">
+            {% for link in quick_menu.links %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if drawer_menu != blank %}
+          <nav aria-label="Navegación del drawer">
+            <ul class="fr-menulist">
+              {% for link in drawer_menu.links %}
+                <li>
+                  {% if link.links != blank %}
+                    <details class="fr-disclosure">
+                      <summary>
+                        <span>{{ link.title }}</span>
+                        <span class="fr-more">
+                          Ver más
+                          <svg class="fr-chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                          </svg>
+                        </span>
+                      </summary>
+
+                      <div class="fr-sub">
+                        <ul>
+                          {% for child in link.links %}
+                            <li>
+                              {% if child.links != blank %}
+                                <details class="fr-disclosure">
+                                  <summary>
+                                    <span>{{ child.title }}</span>
+                                    <span class="fr-more">
+                                      Ver más
+                                      <svg class="fr-chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                      </svg>
+                                    </span>
+                                  </summary>
+                                  <div class="fr-sub">
+                                    <ul>
+                                      {% for grand in child.links %}
+                                        <li><a href="{{ grand.url }}">{{ grand.title }}</a></li>
+                                      {% endfor %}
+                                    </ul>
+                                  </div>
+                                </details>
+                              {% else %}
+                                <a href="{{ child.url }}">{{ child.title }}</a>
+                              {% endif %}
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                    </details>
+                  {% else %}
+                    <a class="fr-link" href="{{ link.url }}">{{ link.title }}</a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        {% endif %}
+
+        <ul class="fr-utility" aria-label="Utilidades">
+          <li><a href="{{ routes.account_login_url }}">Iniciar sesión</a></li>
+          <li><a href="{{ routes.account_register_url }}">Crear una cuenta</a></li>
+          <li><a href="{{ routes.search_url }}">Buscar</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const root = document.getElementById('fr-header-{{ section.id }}');
+      if (!root) return;
+
+      const openBtn = root.querySelector('[data-fr-open]');
+      const drawer  = root.querySelector('#frDrawer-{{ section.id }}');
+      const closeEls = drawer ? drawer.querySelectorAll('[data-fr-close]') : [];
+      let lastFocus = null;
+
+      function openDrawer(){
+        if (!drawer) return;
+        lastFocus = document.activeElement;
+        drawer.hidden = false;
+        requestAnimationFrame(() => drawer.classList.add('is-open'));
+        document.documentElement.style.overflow = 'hidden';
+        if (openBtn) openBtn.setAttribute('aria-expanded','true');
+
+        const closeBtn = drawer.querySelector('.fr-drawer__close');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeDrawer(){
+        if (!drawer) return;
+        drawer.classList.remove('is-open');
+        document.documentElement.style.overflow = '';
+        if (openBtn) openBtn.setAttribute('aria-expanded','false');
+
+        setTimeout(() => { drawer.hidden = true; }, 220);
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      closeEls.forEach(el => el.addEventListener('click', closeDrawer));
+
+      document.addEventListener('keydown', (e) => {
+        if (!drawer || drawer.hidden) return;
+        if (e.key === 'Escape') closeDrawer();
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "FR Header Drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announce_left",
+      "label": "Texto anuncio 1",
+      "default": "Envío Gratis en compras superiores a $999"
+    },
+    {
+      "type": "text",
+      "id": "announce_right",
+      "label": "Texto anuncio 2",
+      "default": "Hasta 6 MSI con Paypal"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "desktop_menu",
+      "label": "Menú desktop",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "drawer_menu",
+      "label": "Menú del drawer (con subniveles)",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "quick_links_menu",
+      "label": "Accesos rápidos (drawer)"
+    }
+  ],
+  "presets": [
+    { "name": "FR Header Drawer" }
+  ]
+}
+{% endschema %}

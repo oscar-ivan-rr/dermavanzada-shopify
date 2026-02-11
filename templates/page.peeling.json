@@ -1,0 +1,388 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_with_text_Q6zfGh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QXWB9g": {
+          "type": "heading",
+          "settings": {
+            "heading": "TRATAMIENTOS INYECTABLES",
+            "heading_size": "large"
+          }
+        },
+        "text_UhzayB": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<p>Texto corto.</p>",
+            "text": "<p>En <strong>Clínica DermAvanzada</strong>, ofrecemos una amplia gama de <strong>tratamientos inyectables</strong> diseñados para rejuvenecer, embellecer y armonizar el rostro de manera segura y natural.</p><p>Los tratamientos inyectables consisten en la aplicación de sustancias como <strong>ácido hialurónico, toxina botulínica (Botox), bioestimuladores, enzimas y otros compuestos dermoestéticos</strong> a través de microinyecciones. Esta técnica mínimamente invasiva permite <strong>mejorar la calidad de la piel, suavizar arrugas, recuperar volumen perdido, redefinir contornos faciales</strong> y tratar afecciones como la <strong>hiperhidrosis (sudoración excesiva)</strong>.</p><p>En nuestra clínica, trabajamos con productos de última generación y personal altamente cualificado para asegurar resultados naturales, personalizados y duraderos.</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QXWB9g",
+        "text_UhzayB"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "/* Justificar todo el texto en párrafos */p {text-align: justify;}",
+        " /* Justificar el texto solo en descripciones de productos */.product-single__description {text-align: justify;}",
+        " /* Justificar títulos y subtítulos en secciones específicas */h1,h2,h3 {text-align: justify;}",
+        " /* Justificar textos de bloques de contenido en la página de inicio */.rte {text-align: justify;}"
+      ],
+      "name": "t:image_with_text.name",
+      "settings": {
+        "first_section": false,
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "center",
+        "image": "shopify://shop_images/inyectables.jpg",
+        "layout": "media-first",
+        "image_width": "half-width",
+        "image_overlap_bottom_edge": true,
+        "shape": "square",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "questions_N6j3mK": {
+      "type": "questions",
+      "blocks": {
+        "section_header_TLtbh9": {
+          "type": "section_header",
+          "settings": {
+            "heading": "Heading",
+            "heading_size": "small",
+            "text": "",
+            "text_size": "medium"
+          }
+        },
+        "collapsible_tab_mUt6Bj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        },
+        "collapsible_tab_MFzJat": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Question",
+            "content": "<p>Add an answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_header_TLtbh9",
+        "collapsible_tab_mUt6Bj",
+        "collapsible_tab_MFzJat"
+      ],
+      "disabled": true,
+      "name": "t:question_answer.name",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_yNECFH": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:video.name",
+      "settings": {
+        "full_width": true,
+        "heading": "",
+        "heading_size": "medium",
+        "text": "",
+        "text_size": "medium",
+        "enable_video_looping": true,
+        "hosted_video": "shopify://files/videos/Meso Ox y Bica Ox.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sp_image_standalone_qBHHaY": {
+      "type": "sp-image-standalone",
+      "disabled": true,
+      "name": "🚀 Imagen Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "image": "shopify://shop_images/faciales.jpg",
+        "media_aspect_ratio": "auto",
+        "desktop_image_width": 2199,
+        "mobile_image": "shopify://shop_images/faciales.jpg",
+        "mobile_media_aspect_ratio": "auto",
+        "mobile_image_width": 2199,
+        "link": "",
+        "media_radius": 5,
+        "media_shadow": true,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "sp_video_standalone_ReCj88": {
+      "type": "sp-video-standalone",
+      "disabled": true,
+      "name": "🚀 Video Independiente",
+      "settings": {
+        "override_fonts": false,
+        "headline_font": "system_ui_n4",
+        "text_font": "system_ui_n4",
+        "override_text_sizes": false,
+        "text_size": 15,
+        "mobile_text_size": 15,
+        "text_line_height": "inherit",
+        "headline_size": 40,
+        "mobile_headline_size": 40,
+        "headline_line_height": "inherit",
+        "override_text_colors": false,
+        "text_color": "#111111",
+        "link_color": "#005bd3",
+        "show_on_device": "all",
+        "section_background_color": "linear-gradient(127deg, rgba(255, 255, 255, 1) 11%, rgba(255, 255, 255, 1) 81%)",
+        "section_background_image_color": "",
+        "section_background_size": "cover",
+        "mobile_section_background_image_color": "",
+        "mobile_section_background_size": "cover",
+        "section_padding_top_bottom": 25,
+        "mobile_section_padding_top_bottom": 25,
+        "section_padding_left_right": 25,
+        "mobile_section_padding_left_right": 25,
+        "container_background_color": "",
+        "container_max_width": 1000,
+        "container_padding_top_bottom": 10,
+        "mobile_container_padding_top_bottom": 10,
+        "container_padding_left_right": 10,
+        "mobile_container_padding_left_right": 10,
+        "element_spacing": 15,
+        "container_radius": 0,
+        "container_shadow": false,
+        "container_border_size": 0,
+        "container_border_color": "#888888",
+        "enable_transport": false,
+        "transport_code": "<div id=\"spro-transport-1\"></div>",
+        "video": "shopify://files/videos/Peeling.mov",
+        "video_inline": true,
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_controls": true,
+        "video_muted": false,
+        "big_play_pause_button": true,
+        "media_radius": 0,
+        "media_shadow": false,
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "headline": "",
+        "text": "",
+        "headline_spacing": 15
+      }
+    },
+    "rich_text_rDdtqx": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UxHaFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Peeling",
+            "heading_size": "large"
+          }
+        },
+        "text_m8DPyh": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Renueva tu piel, revela tu mejor versión</strong></p><p>En <strong>Clínica DermAvanada</strong>, te ofrecemos tratamientos de peeling dermatológico diseñados para mejorar la salud y apariencia de tu piel de manera segura y efectiva.</p><p><strong>¿Qué es el peeling?</strong></p><p>El peeling es un procedimiento dermatológico que consiste en la aplicación de ciertas  sustancias químicas especiales, sobre la piel para provocar una exfoliación controlada. Este proceso estimula la renovación celular y elimina las capas superficiales de la piel, ayudando a tratar diversas condiciones cutáneas.</p><p><strong>¿Para qué sirve?</strong></p><p>El peeling es una herramienta versátil que se utiliza para mejorar:</p><p>Manchas solares</p><p>Marcas de acné o cicatrices leves</p><p>Arrugas finas</p><p>Poros dilatados</p><p>Textura irregular o piel opaca</p><p>Tono desigual</p><p><strong>¿Cómo funciona?</strong></p><p>Dependiendo del tipo de piel y de las necesidades del paciente, se elige un peeling superficial a base de ácido azelaico o tranexámico. El procedimiento es realizado por nuestro staff de enfermería especializado, en un entorno controlado y con productos dermatológicamente seguros.</p><p><strong>¿Qué diferencia hay entre el ácido azelaico y el ácido tranexámico?</strong></p><p>Ambos son ingredientes seguros y efectivos para tratar pigmentaciones, pero actúan de manera distinta:</p><p>Ácido Azelaico:<br/>Tiene propiedades despigmentantes, antiinflamatorias y antibacterianas. Es ideal para pieles con rosácea, acné o hiperpigmentación leve, ya que regula la producción de melanina y calma la piel sensible. Se tolera muy bien y puede usarse en todo tipo de piel.<br/><br/></p><p>Ácido Tranexámico:<br/>Es más específico para el tratamiento del melasma y manchas persistentes. Inhibe la activación de los melanocitos (las células que producen pigmento) y reduce la inflamación vascular. Se usa frecuentemente en protocolos combinados para pigmentaciones profundas o resistentes.</p><p>Nuestros dermatólogos evaluarán tu piel para elegir la mejor opción según tu diagnóstico y objetivos.</p><p><strong>Beneficios del peeling:</strong></p><p>Piel más luminosa y suave</p><p>Reducción visible de manchas y líneas finas</p><p>Estimulación de la producción de colágeno</p><p>Mejora del tono y textura cutánea</p><p>Renovación celular profunda</p><p><strong>¿A quién se recomienda?</strong></p><p>Este tratamiento está indicado para personas con pieles fotoenvejecidas, con acné activo o cicatrices post-acné, manchas, o simplemente quienes desean revitalizar su piel. Antes de iniciar, realizamos una evaluación dermatológica personalizada para preparar la piel y poder determinar el tipo de peeling más adecuado para ti.</p><p><strong>Zonas que se pueden tratar</strong></p><p>Rostro</p><p>Zona periocular</p><p>Espalda</p><p>Tu piel merece un cuidado experto. <strong>Agenda tu consulta en Clínica DermAvada con la Dra. María José Zorrilla, la Dra. Ana Isabel Macías o con la Dra. Gaby Romero</strong> y descubre cómo el peeling puede ayudarte a recuperar una piel más sana, fresca y radiante.</p><p><strong>Requiere anestesia:</strong> No </p><p><strong>Duración del procedimiento:</strong> 15 minutos </p><p><strong>Con qué frecuencia se recomienda realizar:</strong> A reserva de valoración por médico dermatólogo</p>",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UxHaFy",
+        "text_m8DPyh"
+      ],
+      "disabled": true,
+      "name": "t:rich_text.name",
+      "settings": {
+        "text_alignment_desktop": "center",
+        "text_alignment_mobile": "left",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "edge_style": "none",
+        "background_color_scheme": "default",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "video_with_text_aLc6yg": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_YWjDPH": {
+          "type": "heading",
+          "settings": {
+            "heading": "Peeling",
+            "heading_size": "large"
+          }
+        },
+        "text_mgRBTM": {
+          "type": "text",
+          "settings": {
+            "text_preview": "<h4><strong>Renueva tu piel, revela tu mejor versión</strong></h4><p>Es un tratamiento dermatológico que utiliza ácidos especializados para exfoliar la piel de forma controlada, <strong>estimular la renovación celular y mejorar manchas, acné, poros dilatados, líneas finas y textura irregular,</strong> logrando una piel más luminosa, uniforme y saludable de manera segura y personalizada.</p><p><strong>Anestesia:</strong> No<strong>Duración:</strong> 15 minutos<strong>Frecuencia recomendada:</strong> A reserva de valoración médica dermatológica<br/><br/></p>",
+            "text": "<p><strong>Renueva tu piel, revela tu mejor versión</strong></p><p>En <strong>Clínica DermAvanada</strong>, te ofrecemos tratamientos de peeling dermatológico diseñados para mejorar la salud y apariencia de tu piel de manera segura y efectiva.</p><p><strong>¿Qué es el peeling?</strong></p><p>El peeling es un procedimiento dermatológico que consiste en la aplicación de ciertas  sustancias químicas especiales, sobre la piel para provocar una exfoliación controlada. Este proceso estimula la renovación celular y elimina las capas superficiales de la piel, ayudando a tratar diversas condiciones cutáneas.</p><p><strong>¿Para qué sirve?</strong></p><p>El peeling es una herramienta versátil que se utiliza para mejorar:</p><p>Manchas solares</p><p>Marcas de acné o cicatrices leves</p><p>Arrugas finas</p><p>Poros dilatados</p><p>Textura irregular o piel opaca</p><p>Tono desigual</p><p><strong>¿Cómo funciona?</strong></p><p>Dependiendo del tipo de piel y de las necesidades del paciente, se elige un peeling superficial a base de ácido azelaico o tranexámico. El procedimiento es realizado por nuestro staff de enfermería especializado, en un entorno controlado y con productos dermatológicamente seguros.</p><p><strong>¿Qué diferencia hay entre el ácido azelaico y el ácido tranexámico?</strong></p><p>Ambos son ingredientes seguros y efectivos para tratar pigmentaciones, pero actúan de manera distinta:</p><p>Ácido Azelaico:<br/>Tiene propiedades despigmentantes, antiinflamatorias y antibacterianas. Es ideal para pieles con rosácea, acné o hiperpigmentación leve, ya que regula la producción de melanina y calma la piel sensible. Se tolera muy bien y puede usarse en todo tipo de piel.<br/><br/></p><p>Ácido Tranexámico:<br/>Es más específico para el tratamiento del melasma y manchas persistentes. Inhibe la activación de los melanocitos (las células que producen pigmento) y reduce la inflamación vascular. Se usa frecuentemente en protocolos combinados para pigmentaciones profundas o resistentes.</p><p>Nuestros dermatólogos evaluarán tu piel para elegir la mejor opción según tu diagnóstico y objetivos.</p><p><strong>Beneficios del peeling:</strong></p><p>Piel más luminosa y suave</p><p>Reducción visible de manchas y líneas finas</p><p>Estimulación de la producción de colágeno</p><p>Mejora del tono y textura cutánea</p><p>Renovación celular profunda</p><p><strong>¿A quién se recomienda?</strong></p><p>Este tratamiento está indicado para personas con pieles fotoenvejecidas, con acné activo o cicatrices post-acné, manchas, o simplemente quienes desean revitalizar su piel. Antes de iniciar, realizamos una evaluación dermatológica personalizada para preparar la piel y poder determinar el tipo de peeling más adecuado para ti.</p><p><strong>Zonas que se pueden tratar</strong></p><p>Rostro</p><p>Zona periocular</p><p>Espalda</p><p>Tu piel merece un cuidado experto. <strong>Agenda tu consulta en Clínica DermAvada con la Dra. María José Zorrilla, la Dra. Ana Isabel Macías o con la Dra. Gaby Romero</strong> y descubre cómo el peeling puede ayudarte a recuperar una piel más sana, fresca y radiante.</p><p><strong>Requiere anestesia:</strong> No</p><p><strong>Duración del procedimiento:</strong> 15 minutos</p><p><strong>Con qué frecuencia se recomienda realizar:</strong> A reserva de valoración por médico dermatólogo</p>",
+            "read_more_label": "Ver más",
+            "read_less_label": "Ver menos",
+            "text_size": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "heading_YWjDPH",
+        "text_mgRBTM"
+      ],
+      "name": "t:video_with_text.name",
+      "settings": {
+        "first_section": false,
+        "play_inline": true,
+        "autoplay": false,
+        "enable_video_looping": true,
+        "show_video_controls": true,
+        "mute_video": false,
+        "show_big_play_button": true,
+        "media_border_radius": 0,
+        "video_width": "half-width",
+        "layout": "media-first",
+        "video_overlap_bottom_edge": true,
+        "hosted_video": "shopify://files/videos/Peeling.mov",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "aspect_ratio": "16 / 9",
+        "description": "",
+        "text_animation": "none",
+        "color_scheme": "default",
+        "text_alignment_desktop": "left",
+        "text_alignment_mobile": "left",
+        "background_color_scheme": "default",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "services_flowww_8ti9ym": {
+      "type": "services-flowww",
+      "blocks": {
+        "service_gTiBNQ": {
+          "type": "service",
+          "settings": {
+            "title": "",
+            "description": "",
+            "price": "",
+            "duration": "",
+            "doctor_1_name": "Peeling",
+            "doctor_1_flowww_id": "2088",
+            "doctor_2_name": "",
+            "doctor_2_flowww_id": "",
+            "doctor_3_name": "",
+            "doctor_3_flowww_id": "",
+            "doctor_4_name": "",
+            "doctor_4_flowww_id": "",
+            "doctor_5_name": "",
+            "doctor_5_flowww_id": "",
+            "doctor_6_name": "",
+            "doctor_6_flowww_id": "",
+            "button_label": "Agendar cita"
+          }
+        }
+      },
+      "block_order": [
+        "service_gTiBNQ"
+      ],
+      "name": "Servicios Flowww",
+      "settings": {
+        "worker_url": "https://tu-worker.cloudflare.workers.dev",
+        "show_grid": true,
+        "button_alignment": "center",
+        "flowww_btn_bg": "#111111",
+        "flowww_btn_color": "#ffffff",
+        "flowww_btn_border_color": "#111111",
+        "flowww_btn_border_width": 0,
+        "flowww_card_border_color": "#0000000f",
+        "flowww_card_border_width": 1,
+        "enable_floating_button": true,
+        "floating_button_label": "Agendar cita",
+        "fab_side": "right",
+        "fab_vertical": "bottom",
+        "fab_bottom": 18,
+        "fab_top": 18,
+        "fab_side_offset": 18,
+        "fab_enable_drag": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_Q6zfGh",
+    "questions_N6j3mK",
+    "video_yNECFH",
+    "sp_image_standalone_qBHHaY",
+    "sp_video_standalone_ReCj88",
+    "rich_text_rDdtqx",
+    "video_with_text_aLc6yg",
+    "services_flowww_8ti9ym"
+  ]
+}

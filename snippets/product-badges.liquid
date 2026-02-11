@@ -1,0 +1,38 @@
+{% comment %}
+  Renders new, coming soon, sale or sold out product badges
+
+  Accepts:
+  class: {String} Custom CSS class for the component
+  product: {Object} Product (required)
+
+  Usage:
+  {%- render 'product-badges', product: product, class: 'space--ml--medium' -%}
+{% endcomment %}
+ 
+{%- if product.available == false -%}
+  {%- if product.metafields.badges.coming_soon and settings.show_coming_soon_badge -%}
+    <div class="badge badge--coming-soon {{ class }}" aria-hidden="true">
+      <span>
+        {{ 'products.product.coming_soon' | t }}
+      </span>
+    </div>
+  {%- elsif settings.show_sold_out_badge -%}
+    <div class="badge badge--sold-out {{ class }}" aria-hidden="true">
+      <span>
+        {{ 'products.product.sold_out' | t }}
+      </span>
+    </div>
+  {%- endif -%}
+{%- elsif product.compare_at_price > product.price and product.available and settings.show_sale_badge -%}
+  <div class="badge badge--sale {{ class }}" aria-hidden="true">
+    <span>
+      {{ 'products.product.on_sale' | t }}
+    </span>
+  </div>
+{%- elsif product.metafields.badges.new and settings.show_new_badge -%}
+  <div class="badge badge--new {{ class }}" aria-hidden="true">
+    <span>
+      {{ 'products.product.new' | t }}
+    </span>
+  </div>
+{%- endif -%}

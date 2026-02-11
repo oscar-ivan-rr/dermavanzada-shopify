@@ -1,0 +1,43 @@
+{% comment %}
+    Renders product sku and/or barcode within a section block
+
+    Accepts:
+    - block: {Object} The block object the snippet is being rendered in
+    - product: {Object} The product object
+    - section_id: {String} The section ID
+
+    Usage:
+    {%- render 'product-block-sku-barcode', block: block, product: product, section_id: section.id -%}
+{% endcomment %}
+
+{%- liquid 
+  if product.selected_or_first_available_variant.sku != blank or product.selected_or_first_available_variant.barcode != blank
+    assign product_has_variant_with_sku_or_barcode = true
+  else
+    for variant in product.variants
+      if variant.sku != blank or variant.barcode != blank
+        assign product_has_variant_with_sku_or_barcode = true
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if product_has_variant_with_sku_or_barcode -%}
+  <div id="SkuBarcode-{{ section_id }}" role="status" {{ block.shopify_attributes }}>
+    {%- if product.selected_or_first_available_variant.sku != blank or product.selected_or_first_available_variant.barcode != blank -%}
+      <div class="type--{{ block.settings.font_style }} copy--{{ block.settings.text_size }} featured-product__block-spacing">
+        {%- if block.settings.show_sku and product.selected_or_first_available_variant.sku != blank -%}
+          <span class="space--mr--small">
+            {{ 'products.product.sku' | t }}: {{ product.selected_or_first_available_variant.sku }}
+          </span>
+        {%- endif -%}
+        {%- if block.settings.show_barcode and product.selected_or_first_available_variant.barcode != blank -%}
+          <span>
+            {% if block.settings.barcode_prefix != blank %}{{ block.settings.barcode_prefix }}:{% endif %} {{ product.selected_or_first_available_variant.barcode }}
+          </span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

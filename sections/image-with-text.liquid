@@ -1,0 +1,300 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{{ 'styles-component-media-with-text.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  if section.settings.first_section
+    assign image_loading = 'eager'
+  else
+    assign image_loading = 'lazy'
+  endif
+-%}
+
+{%- style -%}
+  .media-with-text--{{ section.id }} .media-with-text__wrapper {
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-top: {{ section.settings.padding_top }}px;
+  }
+
+  @media screen and (min-width: 900px) {
+    .media-with-text--{{ section.id }}.media-with-text--bottom-overlap {
+      padding-bottom: {{ section.settings.padding_bottom | plus: 32 }}px;
+    }
+
+    .media-with-text--{{ section.id }}.media-with-text--bottom-overlap .media-with-text__wrapper {
+      padding-bottom: 0;
+    }
+  }
+
+  /* Read more limpio */
+  .media-with-text--{{ section.id }} .mwt-readmore{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+
+  .media-with-text--{{ section.id }} .mwt-readmore__btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:flex-start;
+    width:fit-content;
+    font:inherit;
+    font-weight:600;
+    padding:0;
+    border:0;
+    background:transparent;
+    color:currentColor;
+    cursor:pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .media-with-text--{{ section.id }} .mwt-readmore__btn:hover{
+    opacity:.75;
+  }
+{%- endstyle -%}
+
+<div class="media-with-text media-with-text--{{ section.id }} color--underneath-{{ section.settings.background_color_scheme }} {% if section.settings.image_overlap_bottom_edge %}media-with-text--bottom-overlap{% endif %}">
+  <div class="media-with-text__wrapper media-with-text--media-{{ section.settings.image_width }} media-with-text--{{ section.settings.layout }} color--bg-{{ section.settings.color_scheme }}">
+    <div class="container--page">
+      <div class="media-with-text__container {% if section.settings.image_overlap_bottom_edge %}media-with-text__container--bottom-overlap{% endif %}">
+
+        <!-- MEDIA -->
+        <div class="media-with-text__media-container {% if section.settings.image_overlap_bottom_edge %}media-with-text__media-container--bottom-overlap{% endif %}">
+          <div class="element--shape-container element--aspect-ratio-{{ section.settings.shape }} element--{{ section.settings.shape }} {% unless section.settings.first_section %}fade-in-image{% endunless %}">
+            {%- if section.settings.image != blank -%}
+              {%- liquid
+                if section.settings.image_width == 'skinny'
+                  assign image_sizes = '(min-width: 768px) 40vw, 100vw'
+                elsif section.settings.image_width == 'wide'
+                  assign image_sizes = '(min-width: 768px) 60vw, 100vw'
+                else
+                  assign image_sizes = '(min-width: 768px) 50vw, 100vw'
+                endif
+              -%}
+              {{ section.settings.image | image_url: width: 3000 | image_tag:
+                loading: image_loading,
+                sizes: image_sizes,
+                widths: '375, 550, 720, 990, 1200, 1500, 2000, 2400, 3000',
+                class: 'object-fit__image--cover'
+              }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg object-fit__image--cover' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="media-with-text__content animate animate--{{ section.settings.text_animation }} {% if section.settings.first_section %}animate--loaded{% endif %} flex flex--align-center--justify-center space--pv--large space--viewport-sides">
+          <div class="animate__step-container flex flex--column flex--justify-center space--gap--medium content-box--text-align-{{ section.settings.text_alignment_desktop }} content-box--text-align-{{ section.settings.text_alignment_mobile }}--medium-down">
+
+            {% for block in section.blocks %}
+              {% case block.type %}
+
+                {% when 'buttons' %}
+                  {% render 'buttons-block', block: block, index: forloop.index %}
+
+                {% when 'heading' %}
+                  {% render 'heading-block', block: block, index: forloop.index %}
+
+                {% when 'image' %}
+                  {% render 'image-block', block: block, index: forloop.index %}
+
+                {% when 'link' %}
+                  {% render 'link-block', block: block, index: forloop.index %}
+
+                {% when 'subheading' %}
+                  {% render 'subheading-block', block: block, index: forloop.index %}
+
+                {% when 'text' %}
+                  {% if block.settings.text_preview != blank and block.settings.text != blank %}
+                    {% assign more_id = 'ReadMoreMore-' | append: section.id | append: '-' | append: block.id %}
+                    {% assign open_label = block.settings.read_more_label | default: 'Ver más' %}
+                    {% assign close_label = block.settings.read_less_label | default: 'Ver menos' %}
+
+                    <div class="mwt-readmore text--{{ block.settings.text_size }}" data-readmore {{ block.shopify_attributes }}>
+                      <div class="mwt-readmore__short rte" data-readmore-short>
+                        {{ block.settings.text_preview }}
+                      </div>
+
+                      <div id="{{ more_id }}" class="mwt-readmore__more rte" data-readmore-more hidden>
+                        {{ block.settings.text }}
+                      </div>
+
+                      <button
+                        type="button"
+                        class="mwt-readmore__btn"
+                        data-readmore-toggle
+                        aria-controls="{{ more_id }}"
+                        aria-expanded="false"
+                        data-open-label="{{ open_label | escape }}"
+                        data-close-label="{{ close_label | escape }}"
+                      >
+                        {{ open_label }}
+                      </button>
+                    </div>
+                  {% else %}
+                    <div class="rte text--{{ block.settings.text_size }}" {{ block.shopify_attributes }}>
+                      {{ block.settings.text }}
+                    </div>
+                  {% endif %}
+
+              {% endcase %}
+            {% endfor %}
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- liquid
+  assign has_readmore = false
+  for block in section.blocks
+    if block.type == 'text' and block.settings.text_preview != blank and block.settings.text != blank
+      assign has_readmore = true
+    endif
+  endfor
+-%}
+
+{%- if has_readmore -%}
+<script>
+(() => {
+  const scope = document.querySelector('.media-with-text--{{ section.id }}');
+  if (!scope) return;
+
+  scope.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-readmore-toggle]');
+    if (!btn) return;
+
+    const wrapper = btn.closest('[data-readmore]');
+    if (!wrapper) return;
+
+    const shortEl = wrapper.querySelector('[data-readmore-short]');
+    const moreEl  = wrapper.querySelector('[data-readmore-more]');
+
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+
+    if (expanded) {
+      if (moreEl) moreEl.hidden = true;
+      if (shortEl) shortEl.hidden = false;
+      btn.textContent = btn.dataset.openLabel || 'Ver más';
+    } else {
+      if (moreEl) moreEl.hidden = false;
+      if (shortEl) shortEl.hidden = true;
+      btn.textContent = btn.dataset.closeLabel || 'Ver menos';
+    }
+  });
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:image_with_text.name",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "first_section", "default": false, "label": "t:first_section.label" },
+    { "type": "select", "id": "text_animation", "default": "none", "label": "t:animations.settings.text_animation.label",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "fade-in", "label": "Fade in" },
+        { "value": "step-in", "label": "Step in" }
+      ]
+    },
+    { "type": "select", "id": "color_scheme", "default": "secondary", "label": "t:color_scheme.label",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Secondary" }
+      ]
+    },
+    { "type": "text_alignment", "id": "text_alignment_desktop", "default": "left", "label": "Desktop text alignment" },
+    { "type": "text_alignment", "id": "text_alignment_mobile", "default": "left", "label": "Mobile text alignment" },
+    { "type": "image_picker", "id": "image", "label": "Imagen" },
+    { "type": "select", "id": "layout", "default": "media-first", "label": "Layout",
+      "options": [
+        { "value": "media-first", "label": "Image first" },
+        { "value": "text-first", "label": "Text first" }
+      ]
+    },
+    { "type": "select", "id": "image_width", "default": "half-width", "label": "Image width",
+      "options": [
+        { "value": "half-width", "label": "Half" },
+        { "value": "skinny", "label": "Portrait" },
+        { "value": "wide", "label": "Landscape" }
+      ]
+    },
+    { "type": "checkbox", "id": "image_overlap_bottom_edge", "default": true, "label": "Overlap bottom edge" },
+    { "type": "select", "id": "shape", "default": "square", "label": "Shape",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "landscape", "label": "Landscape" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "circle", "label": "Circle" }
+      ]
+    },
+    { "type": "select", "id": "background_color_scheme", "default": "default", "label": "Background color scheme",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "inverse", "label": "Inverse" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0, "label": "Padding top" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0, "label": "Padding bottom" }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "heading", "default": "Image with text", "label": "Heading" },
+        { "type": "select", "id": "heading_size", "default": "large", "label": "Heading size",
+          "options": [
+            { "value": "large", "label": "Large" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "small", "label": "Small" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 10,
+      "settings": [
+        { "type": "richtext", "id": "text_preview", "default": "<p>Texto corto.</p>", "label": "Texto corto" },
+        { "type": "richtext", "id": "text", "default": "<p>Texto largo.</p>", "label": "Texto largo" },
+        { "type": "text", "id": "read_more_label", "default": "Ver más", "label": "Texto botón abrir" },
+        { "type": "text", "id": "read_less_label", "default": "Ver menos", "label": "Texto botón cerrar" },
+        { "type": "select", "id": "text_size", "default": "medium", "label": "Text size",
+          "options": [
+            { "value": "large", "label": "Large" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "small", "label": "Small" }
+          ]
+        }
+      ]
+    },
+    { "type": "subheading", "name": "Subheading", "settings": [{ "type": "text", "id": "subheading", "label": "Subheading" }] },
+    { "type": "buttons", "name": "Buttons", "settings": [{ "type": "text", "id": "button_label_1", "label": "Button label" }] },
+    { "type": "image", "name": "Image", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }] },
+    { "type": "link", "name": "Link", "settings": [{ "type": "text", "id": "link_text", "label": "Link text" }] }
+  ],
+  "presets": [
+    {
+      "name": "Image with text",
+      "blocks": [
+        { "type": "heading" },
+        { "type": "text" },
+        { "type": "buttons" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
