@@ -36,7 +36,7 @@
             {{- product.title -}}
           </a>
         </li>
-      {%- when 'collection' and collection.handle -%}
+      {%- when 'collection' -%}
         {%- if current_tags -%}
           <li class="breadcrumbs__item">
             {{- collection.title | link_to: collection.url, class: 'breadcrumbs__link' -}}
@@ -90,3 +90,13 @@
     {%- endcase -%}
   </ol>
 </nav>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- when 'collection' and collection.handle -%}"
+  to: "{%- when 'collection' -%}"
+  position: 1210..1235
+{% endcomment %}
